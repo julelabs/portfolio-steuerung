@@ -276,8 +276,12 @@
   .erfassen:not(.hat-offen) .listen-aktionsleiste button:hover { background: transparent; color: var(--blau); border-bottom-color: var(--blau); }
   .listen-suche { margin-left: auto; align-self: center; width: 220px; background: var(--weiss); border: 1px solid var(--feldkante); border-radius: 6px; color: var(--fg); font-family: var(--body); font-size: 14px; padding: 6px 10px; }
   .listen-suche:focus { outline: 2px solid var(--blau); outline-offset: 1px; border-color: var(--blau); }
+                                                                       
+  .listen-suche-feld { margin-left: auto; align-self: center; }
+  .listen-suche-feld .listen-suche { margin-left: 0; }
                                                                      
-  .erfassen.hat-offen .listen-suche { width: 100%; margin: 6px 0 4px; }
+  .erfassen.hat-offen .listen-suche-feld { width: 100%; margin: 6px 0 4px; }
+  .erfassen.hat-offen .listen-suche { width: 100%; margin: 0; }
   .erfassen:not(.hat-offen) .nav-neu { color: var(--blau); }
   .erfassen:not(.hat-offen) .nav-neu .plus { font-size: 17px; font-weight: 600; }
   .erfassen:not(.hat-offen) .nav-tg { color: var(--fg-2); }
@@ -437,9 +441,13 @@
                                                                           
                                                                               
                                                                    
-  .sb-balken { display: flex; gap: 24px; flex-wrap: wrap; margin-bottom: 8px; }
-  .sb-gruppe { display: flex; flex-direction: column; gap: 5px; }
-  .sb-zellen { display: flex; gap: 2px; }
+                                                                           
+                                                                           
+                                                                             
+                                                       
+  .sb-balken { display: flex; flex-direction: column; gap: 7px; margin-bottom: 8px; }
+  .sb-gruppe { display: flex; align-items: center; gap: 12px; }
+  .sb-zellen { display: flex; gap: 2px; width: 82px; flex-shrink: 0; }
   .sb-zelle { height: 14px; width: 26px; border-radius: 2px; background: var(--lavendel); }
   .sb-zelle.folgen { background: var(--blau); }
   .sb-zelle.nominierung { background: var(--blau-60); }
@@ -1001,7 +1009,7 @@
   }
   .reiter-linse .bild-steuer, .reiter-linse .lz-steuer { margin-bottom: 0; }
                                                                           
-  .reiter-linse .bild-suche { margin-right: 10px; }
+  .reiter-linse .bild-suche-feld { margin-right: 10px; }
 
                                                              
   .mx-scroll { overflow-x: auto; padding-bottom: 4px; }
@@ -1271,7 +1279,7 @@
                                                                              
     .erfassen:not(.hat-offen) .listen-aktionsleiste { flex-direction: column; align-items: stretch; gap: 8px; }
     .erfassen:not(.hat-offen) .listen-aktionsleiste button { width: 100%; }
-    .listen-suche { width: 100%; margin: 0; }
+    .listen-suche, .listen-suche-feld { width: 100%; margin: 0; }
 
                                                                             
                                                                           
@@ -1322,7 +1330,7 @@
     .sichten { flex-wrap: wrap; row-gap: 4px; }
     .reiter-linse { flex-basis: 100%; margin-left: 0; align-self: stretch; padding: 8px 0 0; }
     .reiter-linse .bild-steuer { flex-wrap: wrap; gap: 8px; }
-    .reiter-linse .bild-suche { width: 100%; margin-right: 0; }
+    .reiter-linse .bild-suche-feld, .reiter-linse .bild-suche { width: 100%; margin-right: 0; }
     .pf-richtwert { display: block; margin-left: 0; white-space: normal; }
     .matrix.pf .pt-wrap { flex-basis: 100%; width: 100%; }
   }
@@ -1366,7 +1374,10 @@
                                                                             
                                                                           
                                                                  
-  #bildKoerper .pt-foot-rechts { display: inline-flex; align-items: baseline; gap: 10px; white-space: nowrap; flex: none; }
+                                                                
+                                                                           
+                                                                        
+  #bildKoerper .pt-foot-rechts { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; flex: none; }
                                                                         
                                                             
   #bildKoerper .pt-foot-rechts .pt-vzae { min-width: 54px; text-align: right; }
@@ -1498,6 +1509,9 @@
   .vs-status { display: flex; flex-wrap: wrap; gap: 7px; margin: 16px 0 4px; }
   .vs-status span { background: var(--blau-10); border-radius: 4px; padding: 5px 8px; color: var(--fg-2); font-size: 12.5px; }
                                                                              
+  .vs-status .vs-ziel { display: inline-flex; align-items: baseline; gap: 7px; font-style: normal; }
+  .vs-status span.vs-bisher { background: none; padding: 5px 0; color: var(--fg-muted); }
+                                                                             
                                                                            
              
   .vs-unterzeile { color: var(--fg-muted); font-size: 14px; margin: 16px 0 4px; line-height: 1.4; }
@@ -1543,6 +1557,10 @@
   .vs-link a { color: var(--blau); font-family: var(--display); font-weight: 700; font-size: 13.5px; text-decoration: underline; text-underline-offset: 3px; }
   .vs-landet strong { font-family: var(--display); color: var(--fg); }
   .vs-feld { margin-top: 16px; }
+                                                                       
+                                                          
+  .vs-block .kur-hinweis { margin-top: 4px; font-size: 13.5px; }
+  .vs-feld.kur-feld { margin-top: 10px; }
   .vs-feld label { display: block; font-family: var(--display); font-size: 13.5px; font-weight: 700; color: var(--fg); margin-bottom: 4px; }
   .vs-feld textarea { width: 100%; resize: none; background: var(--weiss); border: 1px solid var(--feldkante); border-radius: 6px; color: var(--fg); font-family: var(--body); font-size: 15px; line-height: 1.4; padding: 9px 12px; }
   .vs-feld textarea:hover { border-color: var(--blau-60); }
@@ -1796,6 +1814,16 @@
   .haus-zahl { color: var(--blau); font-family: var(--display); font-weight: 800; }
   .haus-suche { background: var(--weiss); border: 1px solid var(--feldkante); border-radius: 6px; color: var(--fg); font-family: var(--body); font-size: 14px; padding: 6px 10px; width: 220px; }
   .haus-suche:focus { outline: 2px solid var(--blau); outline-offset: 1px; border-color: var(--blau); }
+                                                                              
+                                                                            
+                                                                          
+  .suche-feld { position: relative; display: inline-flex; align-items: center; }
+  .suche-feld > input { padding-right: 30px; }
+  .suche-feld > input::-webkit-search-cancel-button { -webkit-appearance: none; display: none; }
+  .suche-leeren { position: absolute; right: 5px; top: 50%; transform: translateY(-50%); width: 22px; height: 22px; padding: 0; border: 0; border-radius: 4px; background: transparent; color: var(--fg-2); font: inherit; font-size: 17px; line-height: 1; cursor: pointer; }
+  .suche-leeren:hover { color: var(--blau); background: var(--blau-10); }
+  .suche-leeren:focus-visible { outline: 2px solid var(--blau); outline-offset: 0; }
+  .suche-leeren[hidden] { display: none; }
 
                                                                             
   .haus-zeilen { position: relative; }
@@ -1839,11 +1867,15 @@
   .pt-haus { gap: 3px; padding-top: 8px; padding-bottom: 6px; }
   .pt-haus .pt-name { padding-right: 54px; }
   .pt-haus-info { display: block; font-size: 12px; line-height: 1.3; color: var(--fg-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+                                                                          
+                                                                     
+  .pt-haus .pt-haus-info, .pt-haus .pt-haus-seit { margin-top: auto; }
+  .pt-haus .pt-haus-info + .pt-foot, .pt-haus .pt-haus-seit + .pt-foot { margin-top: 0; }
   .pt-haus .pt-foot-links { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; }
                                                                        
                                                                        
                                    
-  .pt-haus-rechts { display: inline-flex; align-items: baseline; gap: 10px; white-space: nowrap; }
+  .pt-haus-rechts { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; }
   .pt-haus-rechts .pt-stand { min-width: 46px; text-align: right; }
                                                                                
                                                                               
@@ -1901,6 +1933,11 @@
   @media (max-width: 860px) { .haus-lp-koepfe { margin-left: 0; } .haus-lp-koepfe, .haus-lp-spalten { grid-template-columns: 1fr; gap: 6px 0; } .haus-lp-spalte.bleibt, .haus-lp-spalte.neu { border-right: 0; padding-right: 0; } }
 
                                                                            
+                                                                    
+  .ab-vorher { margin-top: 10px; }
+  .ab-vorher .textbtn { font-size: inherit; padding: 0; line-height: inherit; vertical-align: baseline; }
+                                                                   
+                                                
                                                                             
                     
                                                                             
@@ -2018,7 +2055,7 @@
     body.druck-hausportfolio .hs-druck-kopf,
     body.druck-hausportfolio .vorschau-dialog { display: none !important; }
     body.druck-hausportfolio .druck-item.nominiert { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-                                                                         
+                                                                        
     body.druck-hausportfolio .hp-seite2 { break-before: page; }
                                                                             
                                                              
@@ -2252,7 +2289,7 @@
           
           <button class="nav-tg" type="button" id="listeDrucken" title="Die Liste so drucken oder als PDF sichern, wie sie gerade sortiert ist">Liste drucken</button>
           
-          <input type="search" class="listen-suche" id="listeSuche" placeholder="Vorhaben suchen ..." aria-label="Vorhabenliste durchsuchen" autocomplete="off">
+          <span class="suche-feld listen-suche-feld"><input type="search" class="listen-suche" id="listeSuche" placeholder="Vorhaben suchen ..." aria-label="Vorhabenliste durchsuchen" autocomplete="off"><button class="suche-leeren" type="button" aria-label="Suche leeren" title="Suche leeren" hidden>×</button></span>
         </div>
         <div class="navfoot verborgen" id="neuForm">
           <input type="text" id="neuName" placeholder="Name des Vorhabens ..." autocomplete="off" aria-label="Name des neuen Vorhabens">
@@ -2288,7 +2325,8 @@
         <div class="reiter-zeile">
           <div class="sichten">
             <button type="button" data-sicht="portfolio">Portfolio</button>
-            <button type="button" data-sicht="ziele">Ziele</button>
+            
+            <button type="button" data-sicht="ziele">Wirkungsfelder</button>
             <button type="button" data-sicht="laufzeiten">Laufzeiten</button>
             <button type="button" data-sicht="briefing">Briefing</button>
             
@@ -2354,7 +2392,7 @@
     <p>Ein Angebot der Stabsstelle Ziel- und Wirkungssteuerung</p>
     <p>Fachliche Verantwortung: Dr. Celina Gisch</p>
     <p>Konzeption und Entwicklung: Julia Breyer</p>
-    <p class="impressum-version"><span data-version>Version 76 · 16.10.2026</span></p>
+    <p class="impressum-version"><span data-version>Version 82 · 19.10.2026</span></p>
     <form method="dialog"><button type="submit" class="impressum-schliessen">Schließen</button></form>
   </dialog>
   
@@ -2437,7 +2475,7 @@
       <div class="reiter-zeile">
         <div class="haus-sichten" id="hausReiterZeile">
           <button type="button" data-haus-reiter="portfolio">Portfolio</button>
-          <button type="button" data-haus-reiter="ziele">Ziele</button>
+          <button type="button" data-haus-reiter="ziele">Wirkungsfelder</button>
           <button type="button" data-haus-reiter="laufzeiten">Laufzeiten</button>
           <button type="button" data-haus-reiter="liste">Liste</button>
           <button type="button" data-haus-reiter="veraenderung">Veränderung</button>
@@ -2452,6 +2490,8 @@
     <div class="fusszeile">
       <span class="fuss-rechts">
         <button class="textbtn blau verborgen" type="button" id="hausVorbereitungDruck">Vorbereitung drucken</button>
+        
+        <button class="textbtn blau verborgen" type="button" id="hausEntscheidungDruck">Entscheidung drucken</button>
         <button class="textbtn blau" type="button" id="hausPortfolioDruck">Portfolio drucken</button>
         <button class="textbtn blau" type="button" id="hausExport" title="Die Liste so, wie sie dasteht, als Tabelle (CSV) für Excel">Liste exportieren</button>
         <button class="textbtn blau" type="button" id="hausDruck">Liste drucken</button>
@@ -2472,7 +2512,7 @@
         <div id="hpNachAbteilung"></div>
       </section>
       <section class="druck-block hp-seite2">
-        <h2>Nach Zieldimension</h2>
+        <h2>Nach Wirkungsfeld</h2>
         <div id="hpNachZiel"></div>
       </section>
     </div>
@@ -2514,11 +2554,78 @@
 
   const WAEHLEN = 'Bitte wählen';
 
-                                                                                   
-                                                               
-  const ZIELE = ['Die große Entlastung', 'Schlanker, bürgernaher Staat', 'Klar im Gesetz', 'Bestes Netz für alle', 'Der neue Standard', 'Besser KI', 'Einfach Digital', 'Start-Up Germany'];
+                                                                       
+                                                                           
+                                                                           
+                                                     
+  const ZIELE = ['Staatsmodernisierung', 'Digitale Netze', 'Verwaltungsdigitalisierung', 'Souveränität & KI'];
   const OHNE_ZIEL = 'kein Ziel erkennbar';
   const ZIEL_OPTIONEN = [WAEHLEN, ...ZIELE, OHNE_ZIEL];
+
+                                                                       
+                                                                          
+                                                                          
+                                                                            
+                                                                             
+                                                                          
+                                                                           
+  const ZIEL_ENTFALLEN = 'Start-Up Germany (entfallen)';
+  const ZIEL_NACH_ALT = {
+    'Die große Entlastung': 'Staatsmodernisierung',
+    'Schlanker, bürgernaher Staat': 'Staatsmodernisierung',
+    'Klar im Gesetz': 'Staatsmodernisierung',
+    'Bestes Netz für alle': 'Digitale Netze',
+    'Einfach Digital': 'Verwaltungsdigitalisierung',
+    'Besser KI': 'Souveränität & KI',
+    'Der neue Standard': 'Souveränität & KI',
+    'Start-Up Germany': ZIEL_ENTFALLEN
+  };
+                                                                           
+                                                                  
+  const ZIEL_BISHER_SICHTBAR = ['Der neue Standard', 'Start-Up Germany'];
+
+                                                                           
+                                                                           
+                                                                            
+                                                                             
+                                                                          
+  function migriereZiel(v) {
+    if (!v || !Object.prototype.hasOwnProperty.call(ZIEL_NACH_ALT, v.ziel)) return false;
+    if (!String(v.zielBisher || '').trim()) v.zielBisher = v.ziel;
+    v.ziel = ZIEL_NACH_ALT[v.ziel];
+    return true;
+  }
+                                                                            
+                                               
+  function zielSetzen(v, wert) {
+    if (!v) return;
+    if (v.ziel !== wert) v.zielBisher = '';
+    v.ziel = wert;
+  }
+                                                                           
+                                              
+  function zielBisherZeigen(v) {
+    const alt = String((v && v.zielBisher) || '').trim();
+    return ZIEL_BISHER_SICHTBAR.includes(alt) ? alt : '';
+  }
+                                                                            
+                                                                             
+                                                                         
+  function zielOptionen(v) {
+    const wert = v && v.ziel;
+    if (!wert || ZIEL_OPTIONEN.includes(wert)) return ZIEL_OPTIONEN.slice();
+    return [WAEHLEN, wert, ...ZIELE, OHNE_ZIEL];
+  }
+                                                                          
+                                                                             
+                                                                       
+                                                       
+  function zielReihe(werte) {
+    const bekannt = new Set([...ZIELE, OHNE_ZIEL, WAEHLEN]);
+    const fremd = [...new Set((werte || []).filter(w => w && !bekannt.has(w)))]
+      .sort((a, b) => String(a).localeCompare(String(b), 'de'));
+    return [...ZIELE, ...fremd, OHNE_ZIEL, WAEHLEN];
+  }
 
   const RUHEN = [WAEHLEN,
     'eine Frist oder rechtliche Pflicht wird verletzt',
@@ -2599,7 +2706,10 @@
                                                                     
                                                                             
       themen: [],
-      ziel: WAEHLEN, veraenderung: '',
+                                                                   
+                                                                         
+                                                              
+      ziel: WAEHLEN, zielBisher: '', veraenderung: '',
       reichweite: WAEHLEN, wirkungAb: WAEHLEN,
       ruhen: WAEHLEN, chanceKonkret: '', pflichtKonkret: '', zusageKonkret: '', schadenKonkret: '', klaerungKonkret: '',
                                                                           
@@ -2801,11 +2911,20 @@
 
                                                                         
                                                                           
-  function zurueckstellen(v, heute) {
+                                                                              
+                                                                           
+                                                                    
+                                                                
+  const ZURUECKSTELLUNG_GRUND_MAX = 240;
+  function zurueckstellen(v, heute, grund) {
     if (!v || istZurueckgestellt(v)) return null;
     const marke = { am: heuteTag(heute) };
+    const satz = String(grund || '').trim().slice(0, ZURUECKSTELLUNG_GRUND_MAX);
+    if (satz) marke.grund = satz;
     v.zurueckgestellt = marke;
-    return historieFortschreiben(v, 'zurueckgestellt', null, marke, heute);
+    const eintrag = historieFortschreiben(v, 'zurueckgestellt', null, marke, heute);
+    if (satz && eintrag && eintrag.art === 'zurueckgestellt') eintrag.grund = satz;
+    return eintrag;
   }
   function zurueckstellungZuruecknehmen(v, heute) {
     if (!v || !istZurueckgestellt(v)) return null;
@@ -2894,7 +3013,9 @@
     const wort = eintrag.art === 'entscheidung'
       ? HISTORIE_ENTSCHEIDUNG[eintrag.zu] || ''
       : HISTORIE_WORT[eintrag.art] || '';
-    return wort ? tagDeutsch(eintrag.am) + ' · ' + wort : '';
+                                                                        
+    const grund = eintrag.art === 'zurueckgestellt' && eintrag.grund ? ' · „' + eintrag.grund + '“' : '';
+    return wort ? tagDeutsch(eintrag.am) + ' · ' + wort + grund : '';
   }
                                                                          
                           
@@ -2904,10 +3025,22 @@
   }
 
   const ZURUECKGESTELLT_CHIP = 'Nach Leitungsrunde zurückgestellt';
+  function zurueckstellungGrund(v) {
+    return istZurueckgestellt(v) ? String(v.zurueckgestellt.grund || '').trim() : '';
+  }
+                                                                         
+                                                                 
+  function zurueckstellungChip(v) {
+    if (!istZurueckgestellt(v)) return '';
+    const grund = zurueckstellungGrund(v);
+    return ZURUECKGESTELLT_CHIP + (grund ? ' · „' + grund + '“' : '');
+  }
   function zurueckstellungSatz(v) {
     if (!istZurueckgestellt(v)) return '';
+    const grund = zurueckstellungGrund(v);
     return 'Die Hausleitung hat das Vorhaben am ' + tagDeutsch(v.zurueckgestellt.am)
-      + ' in das Abteilungsportfolio zurückgestellt. Eine erneute Nominierung ist möglich.';
+      + ' in das Abteilungsportfolio zurückgestellt' + (grund ? ': „' + grund + '“' + (/[.!?]$/.test(grund) ? '' : '.') : '.')
+      + ' Eine erneute Nominierung ist möglich.';
   }
 
                                                                        
@@ -3273,7 +3406,8 @@
                                                           
   function luecken(v) {
     const fehlt = [];
-    if (v.ziel === WAEHLEN) fehlt.push('Ziel');
+                                                                          
+    if (v.ziel === WAEHLEN) fehlt.push('Wirkungsfeld');
     if (!v.veraenderung.trim()) fehlt.push('Veränderung');
     if (v.ruhen === WAEHLEN || v.ruhen === RUHEN[6]) fehlt.push('Folgen');
     if (v.ruhen === RUHEN[4] && !v.chanceKonkret.trim()) fehlt.push('Chance');
@@ -3371,10 +3505,12 @@
     const folgen = SCORE_FOLGEN[v.ruhen];
     const leitung = SCORE_LEITUNG[v.leitung];
     const ziel = v.ziel === WAEHLEN ? undefined : (v.ziel === OHNE_ZIEL ? 0 : 1);
+                                                                          
+                                                                             
     const teile = [
-      { name: 'Folgen', wert: folgen, max: 3 },
-      { name: 'Nominierung', wert: leitung, max: 1 },
-      { name: 'Ziel', wert: ziel, max: 1 }
+      { name: 'Folgen', art: 'folgen', wert: folgen, max: 3 },
+      { name: 'Nominierung', art: 'nominierung', wert: leitung, max: 1 },
+      { name: 'Wirkungsfeld', art: 'ziel', wert: ziel, max: 1 }
     ];
     const vollstaendig = teile.every(t => t.wert !== undefined);
     const summe = teile.reduce((wert, t) => wert + (t.wert || 0), 0);
@@ -3669,7 +3805,7 @@
                                                                
                                                                            
   const LUECKE_LANG = {
-    'Ziel': 'das Portfolioziel',
+    'Wirkungsfeld': 'das Wirkungsfeld',
     'Veränderung': 'die angestrebte Veränderung',
     'Folgen': 'die Folgen des Ruhenlassens',
     'Chance': 'die konkrete Chance',
@@ -4023,7 +4159,11 @@
                                                                        
                                                                         
                                                                  
-  const SCHEMAVERSION = '8';
+                                                                              
+                                                                        
+                                                                         
+                    
+  const SCHEMAVERSION = '9';
 
   function exportDatum(zeitpunkt) {
     const datum = zeitpunkt === undefined ? new Date() : new Date(zeitpunkt);
@@ -4184,6 +4324,10 @@
     (eingelesen.vorhaben || []).forEach(roh => {
       const e = Object.assign(neuesVorhaben(roh.id, roh.name), roh);
       e.referat = referatNormieren(e.referat);
+                                                                           
+                                                                        
+                                          
+      migriereZiel(e);
       const ePlatzhalter = istPlatzhalter(e);
       if (!ePlatzhalter && e.referat) { referateAnzeige.add(e.referat); referateVergleich.add(norm(e.referat)); }
 
@@ -4807,6 +4951,7 @@
     let sonderDa = false;
     const vorlaeufig = {};
     const unfertig = [];
+    const zielUebersetzt = new Set();
     (zeilen || []).forEach(zeile => {
       const kennung = String(zeile.Kennung || '');
       const eintrag = {
@@ -4852,6 +4997,10 @@
         v.hinweis = 'Eintrag in SharePoint beschädigt, bitte Stab';
       }
       migriereNominierung(v);
+                                                                              
+                                                                           
+                                                                            
+      if (migriereZiel(v)) zielUebersetzt.add(v);
       stand.vorhaben.push(v);
       eintraege.push(eintrag);
     });
@@ -4882,7 +5031,7 @@
     migriereExterneAbhaengigkeiten(stand, kontext);
     const unfertigKennungen = new Set(unfertig.map(v => v.kennung));
     const repariert = stand.vorhaben
-      .filter(v => unfertigKennungen.has(v.kennung) || vorher[v.kennung || v.id] !== JSON.stringify(v.haengtAn || []))
+      .filter(v => unfertigKennungen.has(v.kennung) || zielUebersetzt.has(v) || vorher[v.kennung || v.id] !== JSON.stringify(v.haengtAn || []))
       .map(v => v.kennung);
                                                                           
                                                                            
@@ -5615,9 +5764,11 @@
   }
 
                                                                              
-                                              
+                                                                          
+                                                                             
+                                                                  
   function hausZielBahnen(eintraege) {
-    return [...ZIELE, OHNE_ZIEL, WAEHLEN].map(bahn => {
+    return zielReihe((eintraege || []).map(e => e.ziel)).map(bahn => {
       const drin = (eintraege || []).filter(e => e.ziel === bahn);
       return { ziel: bahn, eintraege: drin, abteilungen: new Set(drin.map(e => e.kuerzel)).size };
     }).filter(bahn => bahn.ziel !== WAEHLEN || bahn.eintraege.length);
@@ -5757,13 +5908,16 @@
     if (u.speicherArt !== 'liste') return false;
     return (u.listen || []).some(l => l.schreiben);
   }
-                                                                 
-                                                                
+                                                                   
+                                                                         
+                                                                   
+                                                                          
+                                                             
   function hausStandName(art, datum) {
     const teile = standDatumAusZeitpunkt(datum);
-    if (!teile) return art === 'quartal' ? 'Quartals-Checkpoint' : 'Portfoliorunde';
+    if (!teile) return art === 'quartal' ? 'Quartals-Checkpoint' : 'Entscheidung';
     if (art === 'quartal') return 'Q' + (Math.floor((Number(teile.monat) - 1) / 3) + 1) + ' ' + teile.jahr;
-    return 'Portfoliorunde ' + teile.tag + '.' + teile.monat + '.';
+    return 'Entscheidung ' + teile.tag + '.' + teile.monat + '.';
   }
                                                                        
                                                                              
@@ -5799,7 +5953,8 @@
                                                                           
                                                                               
                                                                           
-                                                                       
+                                                                             
+                                                                           
   function hausVeraenderungZaehler(abteilungen) {
     return (abteilungen || []).map(a => {
       const stand = (a && a.stand) || {};
@@ -5820,18 +5975,62 @@
       };
     });
   }
-                                                                             
-                                                            
+                                                                            
+                                                                      
+                                                                           
+                                                                          
+                                                                        
+                                                                          
+                                                                       
+  function hausReferenz(abteilungen) {
+    const gruppen = [];
+    const ohneStand = [];
+    hausVeraenderungZaehler(abteilungen).forEach(z => {
+      if (!z.referenz) { ohneStand.push(z.kuerzel); return; }
+      const name = z.referenzName || standNameAusDatum(z.referenz.zeitpunkt);
+      let gruppe = gruppen.find(g => g.name === name);
+      if (!gruppe) { gruppe = { name: name, kuerzel: [], zeitpunkt: '' }; gruppen.push(gruppe); }
+      gruppe.kuerzel.push(z.kuerzel);
+      if (String(z.referenz.zeitpunkt || '') > gruppe.zeitpunkt) gruppe.zeitpunkt = String(z.referenz.zeitpunkt || '');
+    });
+    const gemeinsam = gruppen.slice().sort((a, b) =>
+      b.kuerzel.length - a.kuerzel.length || b.zeitpunkt.localeCompare(a.zeitpunkt))[0] || null;
+    return {
+      name: gemeinsam ? gemeinsam.name : '',
+      abweichend: gruppen.filter(g => g !== gemeinsam).map(g => ({ name: g.name, kuerzel: g.kuerzel })),
+      ohneStand: ohneStand
+    };
+  }
+  function hausAufzaehlung(liste) {
+    return liste.length < 2 ? liste.join('') : liste.slice(0, -1).join(', ') + ' und ' + liste[liste.length - 1];
+  }
+                                                                         
+                                                                     
+  function hausReferenzZusatz(ref) {
+    if (!ref || !ref.name) return 'noch kein Stand';
+    return ref.abweichend.map(g => hausAufzaehlung(g.kuerzel) + ' seit ' + g.name)
+      .concat(ref.ohneStand.length ? [hausAufzaehlung(ref.ohneStand) + ' noch ohne Stand'] : [])
+      .join('; ');
+  }
+  function hausReferenzText(ref) {
+    if (!ref || !ref.name) return 'seit letztem Stand';
+    const zusatz = hausReferenzZusatz(ref);
+    return 'seit ' + ref.name + (zusatz ? '; ' + zusatz : '');
+  }
   function hausReferenzName(abteilungen) {
-    const namen = [...new Set(hausVeraenderungZaehler(abteilungen)
-      .map(z => z.referenzName).filter(Boolean))];
-    if (!namen.length) return '';
-    return namen.length === 1 ? namen[0] : '';
+    return hausReferenz(abteilungen).name;
+  }
+                                                                          
+                                                                          
+           
+  function hausVergleichSatz(ref) {
+    const zusatz = hausReferenzZusatz(ref);
+    return 'Verglichen mit ' + ((ref && ref.name) || 'letztem Stand') + (ref && ref.name && zusatz ? '; ' + zusatz : '');
   }
 
                                                                              
                                                                          
-                                                                             
+                                                                            
                                                  
                                                                               
                                                                            
@@ -5868,9 +6067,12 @@
     const koerper = (eintraege || []).map(e => {
       const nachId = e && jeAbteilung.get(e.kuerzel);
       const zeile = nachId && e.v ? nachId.get(e.v.id) : '';
-      return zeile ? zeile + '\t' + cleanCell(e.seit || '') : '';
+                                                                  
+                                                                           
+                                                                             
+      return zeile ? zeile + '\t' + cleanCell(e.seit || '') + '\t' + cleanCell(e.v.zielBisher || '') : '';
     }).filter(Boolean);
-    return [kopf + '\tVeränderung seit letzter Runde'].concat(koerper).join('\n');
+    return [kopf + '\tVeränderung seit letzter Runde\tWirkungsfeld bisher'].concat(koerper).join('\n');
   }
 
                                                                                   
@@ -5897,14 +6099,19 @@
     });
     return [...nach.values()].sort((a, b) => String(a.kuerzel).localeCompare(String(b.kuerzel), 'de'));
   }
+                                                                        
                                                                             
-                                                                               
-  const HAUS_DRUCK_OHNE_ZIEL = 'Ohne Zieldimension';
+                                                                        
+                                                                    
+                              
+  const HAUS_DRUCK_OHNE_ZIEL = 'Ohne Wirkungsfeld';
   function hausDruckNachZiel(eintraege) {
     const drin = hausDruckEintraege(eintraege);
-    const bahnen = ZIELE.map(ziel => ({ ziel: ziel, eintraege: drin.filter(e => e.ziel === ziel) }))
+    const bahnen = zielReihe(drin.map(e => e.ziel))
+      .filter(ziel => ziel !== OHNE_ZIEL && ziel !== WAEHLEN)
+      .map(ziel => ({ ziel: ziel, eintraege: drin.filter(e => e.ziel === ziel) }))
       .filter(bahn => bahn.eintraege.length);
-    const ohne = drin.filter(e => ZIELE.indexOf(e.ziel) < 0);
+    const ohne = drin.filter(e => e.ziel === OHNE_ZIEL || e.ziel === WAEHLEN || !e.ziel);
     if (ohne.length) bahnen.push({ ziel: HAUS_DRUCK_OHNE_ZIEL, eintraege: ohne });
     return bahnen;
   }
@@ -5975,7 +6182,9 @@
       if (referenz && !ausgang) ausgang = String(referenz.name || '');
       const alt = referenz && Array.isArray(referenz.vorhaben)
         ? referenz.vorhaben.filter(e => korbBekannt(e.korb) === 'haus').map(e => String(e.name || '')) : [];
-      vorher.push({ kuerzel: a.kuerzel, name: a.name, eintraege: alt });
+                                                                            
+                                                           
+      vorher.push({ kuerzel: a.kuerzel, name: a.name, eintraege: alt, ohneStand: !referenz });
       const w = leitungsportfolioWandel(referenz, liste);
       const neuNamen = new Set(w.neu.map(x => x.v.name));
                                                                               
@@ -5993,8 +6202,14 @@
       });
     });
     const summe = l => l.reduce((n, a) => n + a.eintraege.length, 0);
+                                                                            
+                                                                        
+                                                                           
+    const ohneKuerzel = vorher.filter(g => g.ohneStand).map(g => g.kuerzel);
+    const ohneAnzahl = summe(nachher.filter(g => ohneKuerzel.includes(g.kuerzel)));
     return { vorher, nachher, neu, raus, sortiert, ausgang,
-      zahlen: { vorher: summe(vorher), nachher: summe(nachher), neu: neu.length, raus: raus.length } };
+      zahlen: { vorher: summe(vorher), nachher: summe(nachher), neu: neu.length, raus: raus.length,
+        ohneStand: { anzahl: ohneAnzahl, kuerzel: ohneAnzahl ? ohneKuerzel : [] } } };
   }
                 
 
@@ -6109,51 +6324,51 @@
 
   function beispieldaten() {
     const roh = [
-      { name: 'Digitale Antragsstrecke Wohngeld', ziel: 'Einfach Digital', referat: 'X II 2', veraenderung: 'Die häufigsten Wohngeld-Fälle kommen vollständig digital an, die Sachbearbeitung entscheidet ohne Rückfragen.', reichweite: REICHWEITE[4], wirkungAb: WIRKUNG_AB[2], ruhen: RUHEN[3], schadenKonkret: 'Antragstellende warten weiter sechs Wochen auf ihren Bescheid, ein Drittel der Fälle braucht eine Rückfrage.', vzae: '2', vzaeGedeckt: '1', laeuft: LAEUFT[1], endeBis: '2027-03', leitung: 'nominiert', bmWarum: 'Der Livegang hängt an der Reihenfolge mit der Registeranbindung, BM begleitet die Strecke eng.', haengtAn: [{ typ: 'v', id: 'v2' }] },
-      { name: 'Registeranbindung Meldewesen', ziel: 'Der neue Standard', referat: 'X II 1', veraenderung: 'Die Fachverfahren beziehen Meldedaten automatisch, niemand reicht mehr Meldebescheinigungen ein.', reichweite: REICHWEITE[3], wirkungAb: WIRKUNG_AB[3], ruhen: RUHEN[1], pflichtKonkret: 'Gesetzliche Anbindungsfrist Ende März 2027.', vzae: '1,5', vzaeGedeckt: '1,5', laeuft: LAEUFT[1], endeBis: '2027-03', leitung: 'keine', haengtAn: [{ typ: 'x', id: 'x1' }] },
-      { name: 'Interner KI-Leitfaden', ziel: 'Besser KI', referat: 'X I 3', veraenderung: 'Referate nutzen die freigegebenen KI-Werkzeuge für Entwürfe, ohne die Zulässigkeit jedes Mal neu zu prüfen.', reichweite: REICHWEITE[2], wirkungAb: WIRKUNG_AB[1], ruhen: RUHEN[4], chanceKonkret: 'Weniger Schatten-KI: die Freigabe-Anfragen an den Datenschutz sinken, weil der Leitfaden die Standardfälle klärt.', vzae: '0,5', vzaeGedeckt: '0,5', laeuft: LAEUFT[1], endeBis: '2026-12', leitung: 'keine' },
-      { name: 'Datenkooperation mit den Ländern', ziel: 'Der neue Standard', referat: 'X II 1', veraenderung: 'Bund und Länder tauschen Verfahrensdaten über eine gemeinsame Schnittstelle statt über Listen per Mail.', reichweite: REICHWEITE[4], wirkungAb: WIRKUNG_AB[3], ruhen: RUHEN[3], schadenKonkret: 'Die Länder schicken Verfahrensdaten weiter als Listen per Mail, jede Auswertung kostet Wochen.', vzae: '2', laeuft: LAEUFT[2], startAb: '2026-11', endeBis: '2027-10', leitung: 'nominiert', bmWarum: 'Das Betriebsmodell der Schnittstelle ist zwischen Bund und Ländern strittig, ohne Klärung mit BM startet nichts.', entscheidung: 'wartet', bedingung: 'Wird aktiv, sobald die Schnittstellen-Stelle nachbesetzt ist.' },
+      { name: 'Digitale Antragsstrecke Wohngeld', ziel: 'Verwaltungsdigitalisierung', referat: 'X II 2', veraenderung: 'Die häufigsten Wohngeld-Fälle kommen vollständig digital an, die Sachbearbeitung entscheidet ohne Rückfragen.', reichweite: REICHWEITE[4], wirkungAb: WIRKUNG_AB[2], ruhen: RUHEN[3], schadenKonkret: 'Antragstellende warten weiter sechs Wochen auf ihren Bescheid, ein Drittel der Fälle braucht eine Rückfrage.', vzae: '2', vzaeGedeckt: '1', laeuft: LAEUFT[1], endeBis: '2027-03', leitung: 'nominiert', bmWarum: 'Der Livegang hängt an der Reihenfolge mit der Registeranbindung, BM begleitet die Strecke eng.', haengtAn: [{ typ: 'v', id: 'v2' }] },
+      { name: 'Registeranbindung Meldewesen', ziel: 'Verwaltungsdigitalisierung', referat: 'X II 1', veraenderung: 'Die Fachverfahren beziehen Meldedaten automatisch, niemand reicht mehr Meldebescheinigungen ein.', reichweite: REICHWEITE[3], wirkungAb: WIRKUNG_AB[3], ruhen: RUHEN[1], pflichtKonkret: 'Gesetzliche Anbindungsfrist Ende März 2027.', vzae: '1,5', vzaeGedeckt: '1,5', laeuft: LAEUFT[1], endeBis: '2027-03', leitung: 'keine', haengtAn: [{ typ: 'x', id: 'x1' }] },
+      { name: 'Interner KI-Leitfaden', ziel: 'Souveränität & KI', referat: 'X I 3', veraenderung: 'Referate nutzen die freigegebenen KI-Werkzeuge für Entwürfe, ohne die Zulässigkeit jedes Mal neu zu prüfen.', reichweite: REICHWEITE[2], wirkungAb: WIRKUNG_AB[1], ruhen: RUHEN[4], chanceKonkret: 'Weniger Schatten-KI: die Freigabe-Anfragen an den Datenschutz sinken, weil der Leitfaden die Standardfälle klärt.', vzae: '0,5', vzaeGedeckt: '0,5', laeuft: LAEUFT[1], endeBis: '2026-12', leitung: 'keine' },
+      { name: 'Datenkooperation mit den Ländern', ziel: 'Verwaltungsdigitalisierung', referat: 'X II 1', veraenderung: 'Bund und Länder tauschen Verfahrensdaten über eine gemeinsame Schnittstelle statt über Listen per Mail.', reichweite: REICHWEITE[4], wirkungAb: WIRKUNG_AB[3], ruhen: RUHEN[3], schadenKonkret: 'Die Länder schicken Verfahrensdaten weiter als Listen per Mail, jede Auswertung kostet Wochen.', vzae: '2', laeuft: LAEUFT[2], startAb: '2026-11', endeBis: '2027-10', leitung: 'nominiert', bmWarum: 'Das Betriebsmodell der Schnittstelle ist zwischen Bund und Ländern strittig, ohne Klärung mit BM startet nichts.', entscheidung: 'wartet', bedingung: 'Wird aktiv, sobald die Schnittstellen-Stelle nachbesetzt ist.' },
       { name: 'Ausstellungsfläche Digitalprojekte im Foyer', ziel: OHNE_ZIEL, referat: 'X I 3', veraenderung: 'Besuchergruppen sehen im Foyer laufende Digitalprojekte des Hauses.', reichweite: REICHWEITE[3], wirkungAb: WIRKUNG_AB[1], ruhen: RUHEN[5], vzae: '1', laeuft: LAEUFT[1], endeBis: '2026-10', leitung: 'keine' },
-      { name: 'Cloud-Pilot Fachverfahren', ziel: 'Einfach Digital', veraenderung: 'Ein Fachverfahren läuft produktiv in der Verwaltungscloud, Betriebserfahrung liegt vor.', ruhen: RUHEN[6], vzae: '1', laeuft: LAEUFT[2], leitung: 'offen' },
-      { name: 'Servicestandard für Förderanträge', ziel: 'Die große Entlastung', referat: 'X II 2', veraenderung: 'Antragstellende erhalten in allen Förderprogrammen dieselbe Rückmeldefrist und denselben Statusverlauf.', reichweite: REICHWEITE[4], wirkungAb: WIRKUNG_AB[2], ruhen: RUHEN[4], chanceKonkret: 'Die Zahl der Nachfragen zum Bearbeitungsstand sinkt messbar, weil der Status sichtbar ist.', vzae: '1,5', laeuft: LAEUFT[2], startAb: '2026-10', endeBis: '2027-06', leitung: 'keine', hinweis: 'Bisherige BM-Begründung: Der Standard braucht vor Veröffentlichung eine Freigabe durch BM.', haengtAn: [{ typ: 'v', id: 'v4' }] },
-      { name: 'Evaluierung Beteiligungsplattform', ziel: 'Schlanker, bürgernaher Staat', referat: 'X I 3', veraenderung: 'Das Haus weiß belastbar, ob die Plattform genutzt wird und ob sich der Betrieb lohnt.', reichweite: REICHWEITE[2], wirkungAb: WIRKUNG_AB[2], ruhen: RUHEN[4], chanceKonkret: 'Die Entscheidung über Weiterbetrieb oder Abschaltung wird belegbar statt Bauchgefühl.', vzae: '0,5', laeuft: LAEUFT[2], startAb: '2027-01', endeBis: '2027-04', leitung: 'keine' },
-      { name: 'Bundesweites Förderportal', ziel: 'Einfach Digital', referat: 'X II 1', veraenderung: 'Antragstellende finden Förderprogramme, reichen Unterlagen ein und sehen den Bearbeitungsstand an einer Stelle.', reichweite: REICHWEITE[4], wirkungAb: WIRKUNG_AB[3], ruhen: RUHEN[4], chanceKonkret: 'Förderanträge kommen vollständiger an, und Antragstellende fragen seltener nach dem Bearbeitungsstand.', vzae: '1', laeuft: LAEUFT[2], startAb: '2027-01', endeBis: '2028-12', leitung: 'keine', haengtAn: [{ typ: 'v', id: 'v2' }, { typ: 'v', id: 'v4' }] },
-      { name: 'Elektronische Akte Rollout Phase 2', ziel: 'Die große Entlastung', referat: 'X I 1', veraenderung: 'Personalakten liegen vollständig elektronisch vor, niemand pflegt parallel noch eine Papierakte.', reichweite: REICHWEITE[2], wirkungAb: WIRKUNG_AB[1], ruhen: RUHEN[1], pflichtKonkret: 'Interne Frist aus dem Rollout-Plan: Phase 2 muss bis Ende Juni 2027 abgeschlossen sein.', vzae: '2,5', vzaeGedeckt: '2', laeuft: LAEUFT[1], endeBis: '2027-06', leitung: 'nominiert', bmWarum: 'Der Rollout ist Blaupause für die übrigen Abteilungen, BM verfolgt den Fortschritt im Digitalcheck.' },
-      { name: 'Onlinezugang Bauanträge', ziel: 'Einfach Digital', referat: 'X II 2', veraenderung: 'Bauherren stellen ihren Bauantrag online und laden Pläne direkt hoch, statt Unterlagen postalisch einzureichen.', reichweite: REICHWEITE[4], wirkungAb: WIRKUNG_AB[2], ruhen: RUHEN[3], schadenKonkret: 'Bauanträge bleiben papiergebunden, die Bearbeitungszeit bei den Bauämtern verlängert sich weiter.', vzae: '1,5', laeuft: LAEUFT[2], startAb: '2027-01', endeBis: '2027-12', leitung: 'keine', haengtAn: [{ typ: 'v', id: 'v2' }] },
-      { name: 'Barrierefreiheit der Fachportale', ziel: 'Schlanker, bürgernaher Staat', referat: 'X I 3', veraenderung: 'Menschen mit Sehbehinderung bedienen die Fachportale vollständig per Screenreader, ohne auf eine gesonderte Alternativversion auszuweichen.', reichweite: REICHWEITE[4], wirkungAb: WIRKUNG_AB[2], ruhen: RUHEN[1], pflichtKonkret: 'Barrierefreiheitsstärkungsgesetz verpflichtet zur Umsetzung bis Ende Juni 2028.', vzae: '1', vzaeGedeckt: '1', laeuft: LAEUFT[1], endeBis: '2028-06', leitung: 'keine' },
-      { name: 'Registermodernisierung Steuerdaten', ziel: 'Der neue Standard', referat: 'X II 1', veraenderung: 'Steuerdaten fließen aus dem modernisierten Register direkt in die Fachverfahren, niemand pflegt sie doppelt.', reichweite: REICHWEITE[3], wirkungAb: WIRKUNG_AB[2], ruhen: RUHEN[1], pflichtKonkret: 'Frist aus dem Registermodernisierungsgesetz: Anbindung bis Ende März 2027.', vzae: '3', vzaeGedeckt: '1,5', laeuft: LAEUFT[1], endeBis: '2027-03', leitung: 'nominiert', bmWarum: 'Die Steuerdaten sind Grundlage für mehrere andere Registervorhaben, BM will die Reihenfolge mitentscheiden.', haengtAn: [{ typ: 'v', id: 'v2' }] },
-      { name: 'Digitale Nachweise für Sozialleistungen', ziel: 'Die große Entlastung', referat: 'X II 2', veraenderung: 'Sachbearbeitende sehen Einkommensnachweise automatisch aus verknüpften Registern, Antragstellende laden sie nicht mehr einzeln hoch.', reichweite: REICHWEITE[4], wirkungAb: WIRKUNG_AB[3], ruhen: RUHEN[3], schadenKonkret: 'Antragstellende reichen weiterhin Nachweise manuell ein, Bearbeitungszeiten bei Sozialleistungen bleiben lang.', vzae: '2', laeuft: LAEUFT[2], startAb: '2027-01', endeBis: '2027-06', leitung: 'keine', haengtAn: [{ typ: 'v', id: 'v41' }] },
-      { name: 'Schnittstellenstandard Fachverfahren', ziel: 'Der neue Standard', referat: 'X II 1', veraenderung: 'Neue Fachverfahren binden sich über eine einzige dokumentierte Schnittstelle an, kein Referat entwickelt mehr eine eigene Lösung.', reichweite: REICHWEITE[3], wirkungAb: WIRKUNG_AB[2], ruhen: RUHEN[4], chanceKonkret: 'Weniger Insellösungen: neue Fachverfahren binden sich messbar schneller an, weil der Standard vorliegt.', vzae: '1', vzaeGedeckt: '1', laeuft: LAEUFT[1], endeBis: '2027-12', leitung: 'keine' },
-      { name: 'Automatisierte Bescheidprüfung', ziel: 'Besser KI', referat: 'X I 1', veraenderung: 'Standardfälle werden automatisiert vorgeprüft, Sachbearbeitende entscheiden nur noch über die Ausnahmen.', reichweite: REICHWEITE[2], wirkungAb: WIRKUNG_AB[3], ruhen: RUHEN[4], chanceKonkret: 'Die Durchlaufzeit einfacher Bescheide sinkt spürbar, messbar an der durchschnittlichen Bearbeitungsdauer.', vzae: '1,5', laeuft: LAEUFT[2], startAb: '2026-10', endeBis: '2028-06', leitung: 'keine', haengtAn: [{ typ: 'v', id: 'v17' }] },
-      { name: 'Chatbot Bürgerservice', ziel: 'Besser KI', referat: 'X I 3', veraenderung: 'Bürgerinnen und Bürger bekommen einfache Verfahrensfragen sofort beantwortet, ohne in der Warteschleife der Hotline zu hängen.', reichweite: REICHWEITE[3], wirkungAb: WIRKUNG_AB[2], ruhen: RUHEN[5], vzae: '1', laeuft: LAEUFT[2], startAb: '2027-01', endeBis: '2027-03', leitung: 'keine' },
-      { name: 'Datenschutzfolgenabschätzung als Werkzeug', ziel: 'Schlanker, bürgernaher Staat', referat: 'X I 3', veraenderung: 'Referate führen die Datenschutzfolgenabschätzung mit einem festen Werkzeug durch, statt sie für jedes Projekt neu aufzusetzen.', reichweite: REICHWEITE[2], wirkungAb: WIRKUNG_AB[1], ruhen: RUHEN[4], chanceKonkret: 'Die Bearbeitungszeit einer Folgenabschätzung sinkt, weil das Werkzeug die Standardfragen vorstrukturiert.', vzae: '0,5', vzaeGedeckt: '0,5', laeuft: LAEUFT[1], endeBis: '2027-06', leitung: 'keine' },
-      { name: 'IT-Konsolidierung Rechenzentren', ziel: 'Der neue Standard', referat: 'X I 1', veraenderung: 'Fachverfahren laufen aus den beiden verbleibenden Rechenzentren, die übrigen Standorte gehen vom Netz.', reichweite: REICHWEITE[3], wirkungAb: WIRKUNG_AB[3], ruhen: RUHEN[1], pflichtKonkret: 'Vertragliche Kündigungsfrist für die alten Standorte läuft Ende 2027 aus.', vzae: '3', vzaeGedeckt: '2', laeuft: LAEUFT[1], endeBis: '2027-12', leitung: 'nominiert', bmWarum: 'Die Konsolidierung betrifft alle Abteilungen des Hauses, BM steuert die Standortentscheidung mit.', haengtAn: [{ typ: 'v', id: 'v39' }] },
-      { name: 'Portal für Unternehmensmeldungen', ziel: 'Einfach Digital', referat: 'X II 2', veraenderung: 'Unternehmen melden Änderungen einmal über das Portal, statt dieselbe Angabe an mehrere Stellen zu schicken.', reichweite: REICHWEITE[4], wirkungAb: WIRKUNG_AB[3], ruhen: RUHEN[3], schadenKonkret: 'Unternehmen melden weiter mehrfach an verschiedene Stellen, Fehler durch abweichende Angaben häufen sich.', vzae: '2', laeuft: LAEUFT[2], startAb: '2027-01', endeBis: '2028-06', leitung: 'keine', haengtAn: [{ typ: 'v', id: 'v35' }] },
-      { name: 'Digitale Signatur im Verwaltungsverfahren', ziel: 'Die große Entlastung', referat: 'X II 1', veraenderung: 'Bescheide werden elektronisch signiert versendet, niemand druckt sie zur Unterschrift aus und scannt sie zurück.', reichweite: REICHWEITE[3], wirkungAb: WIRKUNG_AB[1], ruhen: RUHEN[1], pflichtKonkret: 'Vorgabe aus dem Onlinezugangsgesetz: medienbruchfreie Bescheide bis Anfang 2027.', vzae: '1,5', vzaeGedeckt: '1', laeuft: LAEUFT[1], endeBis: '2027-03', leitung: 'keine', haengtAn: [{ typ: 'v', id: 'v33' }] },
+      { name: 'Cloud-Pilot Fachverfahren', ziel: 'Verwaltungsdigitalisierung', veraenderung: 'Ein Fachverfahren läuft produktiv in der Verwaltungscloud, Betriebserfahrung liegt vor.', ruhen: RUHEN[6], vzae: '1', laeuft: LAEUFT[2], leitung: 'offen' },
+      { name: 'Servicestandard für Förderanträge', ziel: 'Staatsmodernisierung', referat: 'X II 2', veraenderung: 'Antragstellende erhalten in allen Förderprogrammen dieselbe Rückmeldefrist und denselben Statusverlauf.', reichweite: REICHWEITE[4], wirkungAb: WIRKUNG_AB[2], ruhen: RUHEN[4], chanceKonkret: 'Die Zahl der Nachfragen zum Bearbeitungsstand sinkt messbar, weil der Status sichtbar ist.', vzae: '1,5', laeuft: LAEUFT[2], startAb: '2026-10', endeBis: '2027-06', leitung: 'keine', hinweis: 'Bisherige BM-Begründung: Der Standard braucht vor Veröffentlichung eine Freigabe durch BM.', haengtAn: [{ typ: 'v', id: 'v4' }] },
+      { name: 'Evaluierung Beteiligungsplattform', ziel: 'Staatsmodernisierung', referat: 'X I 3', veraenderung: 'Das Haus weiß belastbar, ob die Plattform genutzt wird und ob sich der Betrieb lohnt.', reichweite: REICHWEITE[2], wirkungAb: WIRKUNG_AB[2], ruhen: RUHEN[4], chanceKonkret: 'Die Entscheidung über Weiterbetrieb oder Abschaltung wird belegbar statt Bauchgefühl.', vzae: '0,5', laeuft: LAEUFT[2], startAb: '2027-01', endeBis: '2027-04', leitung: 'keine' },
+      { name: 'Bundesweites Förderportal', ziel: 'Verwaltungsdigitalisierung', referat: 'X II 1', veraenderung: 'Antragstellende finden Förderprogramme, reichen Unterlagen ein und sehen den Bearbeitungsstand an einer Stelle.', reichweite: REICHWEITE[4], wirkungAb: WIRKUNG_AB[3], ruhen: RUHEN[4], chanceKonkret: 'Förderanträge kommen vollständiger an, und Antragstellende fragen seltener nach dem Bearbeitungsstand.', vzae: '1', laeuft: LAEUFT[2], startAb: '2027-01', endeBis: '2028-12', leitung: 'keine', haengtAn: [{ typ: 'v', id: 'v2' }, { typ: 'v', id: 'v4' }] },
+      { name: 'Elektronische Akte Rollout Phase 2', ziel: 'Staatsmodernisierung', referat: 'X I 1', veraenderung: 'Personalakten liegen vollständig elektronisch vor, niemand pflegt parallel noch eine Papierakte.', reichweite: REICHWEITE[2], wirkungAb: WIRKUNG_AB[1], ruhen: RUHEN[1], pflichtKonkret: 'Interne Frist aus dem Rollout-Plan: Phase 2 muss bis Ende Juni 2027 abgeschlossen sein.', vzae: '2,5', vzaeGedeckt: '2', laeuft: LAEUFT[1], endeBis: '2027-06', leitung: 'nominiert', bmWarum: 'Der Rollout ist Blaupause für die übrigen Abteilungen, BM verfolgt den Fortschritt im Digitalcheck.' },
+      { name: 'Onlinezugang Bauanträge', ziel: 'Verwaltungsdigitalisierung', referat: 'X II 2', veraenderung: 'Bauherren stellen ihren Bauantrag online und laden Pläne direkt hoch, statt Unterlagen postalisch einzureichen.', reichweite: REICHWEITE[4], wirkungAb: WIRKUNG_AB[2], ruhen: RUHEN[3], schadenKonkret: 'Bauanträge bleiben papiergebunden, die Bearbeitungszeit bei den Bauämtern verlängert sich weiter.', vzae: '1,5', laeuft: LAEUFT[2], startAb: '2027-01', endeBis: '2027-12', leitung: 'keine', haengtAn: [{ typ: 'v', id: 'v2' }] },
+      { name: 'Barrierefreiheit der Fachportale', ziel: 'Staatsmodernisierung', referat: 'X I 3', veraenderung: 'Menschen mit Sehbehinderung bedienen die Fachportale vollständig per Screenreader, ohne auf eine gesonderte Alternativversion auszuweichen.', reichweite: REICHWEITE[4], wirkungAb: WIRKUNG_AB[2], ruhen: RUHEN[1], pflichtKonkret: 'Barrierefreiheitsstärkungsgesetz verpflichtet zur Umsetzung bis Ende Juni 2028.', vzae: '1', vzaeGedeckt: '1', laeuft: LAEUFT[1], endeBis: '2028-06', leitung: 'keine' },
+      { name: 'Registermodernisierung Steuerdaten', ziel: 'Verwaltungsdigitalisierung', referat: 'X II 1', veraenderung: 'Steuerdaten fließen aus dem modernisierten Register direkt in die Fachverfahren, niemand pflegt sie doppelt.', reichweite: REICHWEITE[3], wirkungAb: WIRKUNG_AB[2], ruhen: RUHEN[1], pflichtKonkret: 'Frist aus dem Registermodernisierungsgesetz: Anbindung bis Ende März 2027.', vzae: '3', vzaeGedeckt: '1,5', laeuft: LAEUFT[1], endeBis: '2027-03', leitung: 'nominiert', bmWarum: 'Die Steuerdaten sind Grundlage für mehrere andere Registervorhaben, BM will die Reihenfolge mitentscheiden.', haengtAn: [{ typ: 'v', id: 'v2' }] },
+      { name: 'Digitale Nachweise für Sozialleistungen', ziel: 'Staatsmodernisierung', referat: 'X II 2', veraenderung: 'Sachbearbeitende sehen Einkommensnachweise automatisch aus verknüpften Registern, Antragstellende laden sie nicht mehr einzeln hoch.', reichweite: REICHWEITE[4], wirkungAb: WIRKUNG_AB[3], ruhen: RUHEN[3], schadenKonkret: 'Antragstellende reichen weiterhin Nachweise manuell ein, Bearbeitungszeiten bei Sozialleistungen bleiben lang.', vzae: '2', laeuft: LAEUFT[2], startAb: '2027-01', endeBis: '2027-06', leitung: 'keine', haengtAn: [{ typ: 'v', id: 'v41' }] },
+      { name: 'Schnittstellenstandard Fachverfahren', ziel: 'Verwaltungsdigitalisierung', referat: 'X II 1', veraenderung: 'Neue Fachverfahren binden sich über eine einzige dokumentierte Schnittstelle an, kein Referat entwickelt mehr eine eigene Lösung.', reichweite: REICHWEITE[3], wirkungAb: WIRKUNG_AB[2], ruhen: RUHEN[4], chanceKonkret: 'Weniger Insellösungen: neue Fachverfahren binden sich messbar schneller an, weil der Standard vorliegt.', vzae: '1', vzaeGedeckt: '1', laeuft: LAEUFT[1], endeBis: '2027-12', leitung: 'keine' },
+      { name: 'Automatisierte Bescheidprüfung', ziel: 'Souveränität & KI', referat: 'X I 1', veraenderung: 'Standardfälle werden automatisiert vorgeprüft, Sachbearbeitende entscheiden nur noch über die Ausnahmen.', reichweite: REICHWEITE[2], wirkungAb: WIRKUNG_AB[3], ruhen: RUHEN[4], chanceKonkret: 'Die Durchlaufzeit einfacher Bescheide sinkt spürbar, messbar an der durchschnittlichen Bearbeitungsdauer.', vzae: '1,5', laeuft: LAEUFT[2], startAb: '2026-10', endeBis: '2028-06', leitung: 'keine', haengtAn: [{ typ: 'v', id: 'v17' }] },
+      { name: 'Chatbot Bürgerservice', ziel: 'Souveränität & KI', referat: 'X I 3', veraenderung: 'Bürgerinnen und Bürger bekommen einfache Verfahrensfragen sofort beantwortet, ohne in der Warteschleife der Hotline zu hängen.', reichweite: REICHWEITE[3], wirkungAb: WIRKUNG_AB[2], ruhen: RUHEN[5], vzae: '1', laeuft: LAEUFT[2], startAb: '2027-01', endeBis: '2027-03', leitung: 'keine' },
+      { name: 'Datenschutzfolgenabschätzung als Werkzeug', ziel: 'Staatsmodernisierung', referat: 'X I 3', veraenderung: 'Referate führen die Datenschutzfolgenabschätzung mit einem festen Werkzeug durch, statt sie für jedes Projekt neu aufzusetzen.', reichweite: REICHWEITE[2], wirkungAb: WIRKUNG_AB[1], ruhen: RUHEN[4], chanceKonkret: 'Die Bearbeitungszeit einer Folgenabschätzung sinkt, weil das Werkzeug die Standardfragen vorstrukturiert.', vzae: '0,5', vzaeGedeckt: '0,5', laeuft: LAEUFT[1], endeBis: '2027-06', leitung: 'keine' },
+      { name: 'IT-Konsolidierung Rechenzentren', ziel: 'Digitale Netze', referat: 'X I 1', veraenderung: 'Fachverfahren laufen aus den beiden verbleibenden Rechenzentren, die übrigen Standorte gehen vom Netz.', reichweite: REICHWEITE[3], wirkungAb: WIRKUNG_AB[3], ruhen: RUHEN[1], pflichtKonkret: 'Vertragliche Kündigungsfrist für die alten Standorte läuft Ende 2027 aus.', vzae: '3', vzaeGedeckt: '2', laeuft: LAEUFT[1], endeBis: '2027-12', leitung: 'nominiert', bmWarum: 'Die Konsolidierung betrifft alle Abteilungen des Hauses, BM steuert die Standortentscheidung mit.', haengtAn: [{ typ: 'v', id: 'v39' }] },
+      { name: 'Portal für Unternehmensmeldungen', ziel: 'Verwaltungsdigitalisierung', referat: 'X II 2', veraenderung: 'Unternehmen melden Änderungen einmal über das Portal, statt dieselbe Angabe an mehrere Stellen zu schicken.', reichweite: REICHWEITE[4], wirkungAb: WIRKUNG_AB[3], ruhen: RUHEN[3], schadenKonkret: 'Unternehmen melden weiter mehrfach an verschiedene Stellen, Fehler durch abweichende Angaben häufen sich.', vzae: '2', laeuft: LAEUFT[2], startAb: '2027-01', endeBis: '2028-06', leitung: 'keine', haengtAn: [{ typ: 'v', id: 'v35' }] },
+      { name: 'Digitale Signatur im Verwaltungsverfahren', ziel: 'Staatsmodernisierung', referat: 'X II 1', veraenderung: 'Bescheide werden elektronisch signiert versendet, niemand druckt sie zur Unterschrift aus und scannt sie zurück.', reichweite: REICHWEITE[3], wirkungAb: WIRKUNG_AB[1], ruhen: RUHEN[1], pflichtKonkret: 'Vorgabe aus dem Onlinezugangsgesetz: medienbruchfreie Bescheide bis Anfang 2027.', vzae: '1,5', vzaeGedeckt: '1', laeuft: LAEUFT[1], endeBis: '2027-03', leitung: 'keine', haengtAn: [{ typ: 'v', id: 'v33' }] },
       { name: 'Open-Data-Strategie umsetzen', ziel: OHNE_ZIEL, referat: 'X I 3', veraenderung: 'Externe Entwicklerinnen und Entwickler nutzen offene Verwaltungsdaten über eine Schnittstelle, statt Einzelanfragen zu stellen.', reichweite: REICHWEITE[4], wirkungAb: WIRKUNG_AB[3], ruhen: RUHEN[4], chanceKonkret: 'Externe Anwendungen entstehen auf Basis der offenen Daten, sichtbar an neuen Zugriffen im Portal.', vzae: '1', laeuft: LAEUFT[2], startAb: '2026-10', endeBis: '2027-06', leitung: 'keine' },
-      { name: 'Fachverfahren Wohngeld ablösen', ziel: 'Einfach Digital', referat: 'X II 2', veraenderung: 'Sachbearbeitende bearbeiten Wohngeldanträge im neuen Fachverfahren, das alte System wird abgeschaltet.', reichweite: REICHWEITE[2], wirkungAb: WIRKUNG_AB[1], ruhen: RUHEN[3], schadenKonkret: 'Das alte Fachverfahren läuft ohne Hersteller-Support weiter, Störungen lassen sich kaum noch beheben.', vzae: '2,5', vzaeGedeckt: '1', laeuft: LAEUFT[1], endeBis: '2027-12', leitung: 'keine', haengtAn: [{ typ: 'v', id: 'v1' }] },
-      { name: 'Servicekonto für Bürgerinnen und Bürger', ziel: 'Einfach Digital', referat: 'X II 1', veraenderung: 'Bürgerinnen und Bürger melden sich einmal am Servicekonto an und erreichen darüber alle angeschlossenen Verwaltungsleistungen.', reichweite: REICHWEITE[4], wirkungAb: WIRKUNG_AB[3], ruhen: RUHEN[3], schadenKonkret: 'Ohne ein gemeinsames Servicekonto meldet sich jede Person bei jeder Leistung neu an, die Absprungrate steigt.', vzae: '2', laeuft: LAEUFT[2], startAb: '2027-04', endeBis: '2028-06', leitung: 'nominiert', bmWarum: 'Das Servicekonto ist Voraussetzung für mehrere andere Digitalvorhaben, BM will die Priorität festlegen.', haengtAn: [{ typ: 'v', id: 'v34' }] },
-      { name: 'Interne Wissensdatenbank', ziel: 'Die große Entlastung', referat: 'X I 3', veraenderung: 'Mitarbeitende finden Verfahrenswissen in einer durchsuchbaren internen Datenbank, statt Kolleginnen und Kollegen einzeln zu fragen.', reichweite: REICHWEITE[2], wirkungAb: WIRKUNG_AB[1], ruhen: RUHEN[5], vzae: '0,5', laeuft: LAEUFT[2], startAb: '2026-10', endeBis: '2027-03', leitung: 'keine', entscheidung: 'wartet', bedingung: 'Wird aktiv, wenn eine Redaktion für die Pflege der Inhalte feststeht.' },
-      { name: 'Sicherheitsaudit der Fachanwendungen', ziel: 'Der neue Standard', referat: 'X I 1', veraenderung: 'Fachanwendungen laufen erst produktiv, nachdem ein Sicherheitsaudit sie freigegeben hat, nicht erst im Nachgang.', reichweite: REICHWEITE[3], wirkungAb: WIRKUNG_AB[2], ruhen: RUHEN[2], zusageKonkret: 'Zusage an das BSI, den Auditzyklus für alle Fachanwendungen bis Ende 2027 einzuführen.', vzae: '1', vzaeGedeckt: '1', laeuft: LAEUFT[1], endeBis: '2027-06', leitung: 'keine' },
-      { name: 'Digitale Personalakte', ziel: 'Die große Entlastung', referat: 'X I 1', veraenderung: 'Personalsachbearbeitende greifen auf eine digitale Akte zu, ohne Papiervorgänge parallel zu führen.', reichweite: REICHWEITE[1], wirkungAb: WIRKUNG_AB[2], ruhen: RUHEN[4], chanceKonkret: 'Anfragen an die Personalstelle sinken, weil Standardauskünfte direkt aus der Akte kommen.', vzae: '1,5', laeuft: LAEUFT[2], startAb: '2027-04', endeBis: '2027-12', leitung: 'keine' },
+      { name: 'Fachverfahren Wohngeld ablösen', ziel: 'Verwaltungsdigitalisierung', referat: 'X II 2', veraenderung: 'Sachbearbeitende bearbeiten Wohngeldanträge im neuen Fachverfahren, das alte System wird abgeschaltet.', reichweite: REICHWEITE[2], wirkungAb: WIRKUNG_AB[1], ruhen: RUHEN[3], schadenKonkret: 'Das alte Fachverfahren läuft ohne Hersteller-Support weiter, Störungen lassen sich kaum noch beheben.', vzae: '2,5', vzaeGedeckt: '1', laeuft: LAEUFT[1], endeBis: '2027-12', leitung: 'keine', haengtAn: [{ typ: 'v', id: 'v1' }] },
+      { name: 'Servicekonto für Bürgerinnen und Bürger', ziel: 'Verwaltungsdigitalisierung', referat: 'X II 1', veraenderung: 'Bürgerinnen und Bürger melden sich einmal am Servicekonto an und erreichen darüber alle angeschlossenen Verwaltungsleistungen.', reichweite: REICHWEITE[4], wirkungAb: WIRKUNG_AB[3], ruhen: RUHEN[3], schadenKonkret: 'Ohne ein gemeinsames Servicekonto meldet sich jede Person bei jeder Leistung neu an, die Absprungrate steigt.', vzae: '2', laeuft: LAEUFT[2], startAb: '2027-04', endeBis: '2028-06', leitung: 'nominiert', bmWarum: 'Das Servicekonto ist Voraussetzung für mehrere andere Digitalvorhaben, BM will die Priorität festlegen.', haengtAn: [{ typ: 'v', id: 'v34' }] },
+      { name: 'Interne Wissensdatenbank', ziel: 'Staatsmodernisierung', referat: 'X I 3', veraenderung: 'Mitarbeitende finden Verfahrenswissen in einer durchsuchbaren internen Datenbank, statt Kolleginnen und Kollegen einzeln zu fragen.', reichweite: REICHWEITE[2], wirkungAb: WIRKUNG_AB[1], ruhen: RUHEN[5], vzae: '0,5', laeuft: LAEUFT[2], startAb: '2026-10', endeBis: '2027-03', leitung: 'keine', entscheidung: 'wartet', bedingung: 'Wird aktiv, wenn eine Redaktion für die Pflege der Inhalte feststeht.' },
+      { name: 'Sicherheitsaudit der Fachanwendungen', ziel: 'Souveränität & KI', referat: 'X I 1', veraenderung: 'Fachanwendungen laufen erst produktiv, nachdem ein Sicherheitsaudit sie freigegeben hat, nicht erst im Nachgang.', reichweite: REICHWEITE[3], wirkungAb: WIRKUNG_AB[2], ruhen: RUHEN[2], zusageKonkret: 'Zusage an das BSI, den Auditzyklus für alle Fachanwendungen bis Ende 2027 einzuführen.', vzae: '1', vzaeGedeckt: '1', laeuft: LAEUFT[1], endeBis: '2027-06', leitung: 'keine' },
+      { name: 'Digitale Personalakte', ziel: 'Staatsmodernisierung', referat: 'X I 1', veraenderung: 'Personalsachbearbeitende greifen auf eine digitale Akte zu, ohne Papiervorgänge parallel zu führen.', reichweite: REICHWEITE[1], wirkungAb: WIRKUNG_AB[2], ruhen: RUHEN[4], chanceKonkret: 'Anfragen an die Personalstelle sinken, weil Standardauskünfte direkt aus der Akte kommen.', vzae: '1,5', laeuft: LAEUFT[2], startAb: '2027-04', endeBis: '2027-12', leitung: 'keine' },
       { name: 'KI-gestützte Aktenrecherche', ziel: OHNE_ZIEL, referat: 'X I 3', veraenderung: 'Mitarbeitende durchsuchen Aktenbestände mit einer KI-gestützten Volltextsuche, statt Ordner einzeln zu öffnen.', reichweite: REICHWEITE[2], wirkungAb: WIRKUNG_AB[1], ruhen: RUHEN[5], vzae: '1', laeuft: LAEUFT[2], startAb: '2026-10', endeBis: '2028-06', leitung: 'keine', entscheidung: 'nicht', haengtAn: [{ typ: 'v', id: 'v1' }, { typ: 'v', id: 'v16' }] },
       { name: 'Meldeportal für Barrierefreiheitsmängel', ziel: OHNE_ZIEL, referat: 'X I 3', veraenderung: 'Bürgerinnen und Bürger melden Barrieren in Verwaltungsgebäuden über ein eigenes Portal, statt im Referat anzurufen.', reichweite: REICHWEITE[3], wirkungAb: WIRKUNG_AB[2], ruhen: RUHEN[5], vzae: '0,5', laeuft: LAEUFT[2], startAb: '2027-01', endeBis: '2027-03', leitung: 'keine', entscheidung: 'nicht' },
-      { name: 'Schulungsprogramm Digitalkompetenz', ziel: 'Besser KI', referat: 'X I 3', veraenderung: 'Mitarbeitende buchen ein festes Schulungsprogramm zu digitalen Werkzeugen, statt sich Wissen einzeln anzueignen.', reichweite: REICHWEITE[3], wirkungAb: WIRKUNG_AB[1], ruhen: RUHEN[4], chanceKonkret: 'Weniger IT-Supportanfragen zu Standardwerkzeugen, weil die Schulung die Grundlagen vorab klärt.', vzae: '1', vzaeGedeckt: '1', laeuft: LAEUFT[1], endeBis: '2027-06', leitung: 'keine' },
-      { name: 'Vergabeplattform modernisieren', ziel: 'Die große Entlastung', referat: 'X I 1', veraenderung: 'Vergabestellen wickeln Ausschreibungen vollständig über die modernisierte Plattform ab, ohne parallele Papierakten.', reichweite: REICHWEITE[2], wirkungAb: WIRKUNG_AB[3], ruhen: RUHEN[3], schadenKonkret: 'Die alte Vergabeplattform fällt häufiger aus, Ausschreibungsfristen geraten dadurch unter Druck.', vzae: '2', laeuft: LAEUFT[2], startAb: '2026-10', endeBis: '2027-12', leitung: 'keine' },
-      { name: 'Statistikschnittstelle für Länder', ziel: 'Der neue Standard', referat: 'X II 1', veraenderung: 'Länder liefern Statistikdaten automatisiert über eine gemeinsame Schnittstelle, statt Tabellen manuell hochzuladen.', reichweite: REICHWEITE[4], wirkungAb: WIRKUNG_AB[3], ruhen: RUHEN[5], vzae: '1', laeuft: LAEUFT[2], startAb: '2027-01', endeBis: '2028-06', leitung: 'keine', haengtAn: [{ typ: 'v', id: 'v13' }, { typ: 'v', id: 'v38' }, { typ: 'v', id: 'v42' }] },
-      { name: 'Digitaler Posteingang', ziel: 'Die große Entlastung', referat: 'X I 1', veraenderung: 'Posteingänge werden zentral digitalisiert und den Fachverfahren zugestellt, Papierpost verlässt die Poststelle nicht mehr in die Referate.', reichweite: REICHWEITE[3], wirkungAb: WIRKUNG_AB[1], ruhen: RUHEN[1], pflichtKonkret: 'Interne Vorgabe zur medienbruchfreien Poststelle, Umsetzung bis März 2027 zugesagt.', vzae: '1,5', vzaeGedeckt: '1,5', laeuft: LAEUFT[1], endeBis: '2027-03', leitung: 'keine' },
-      { name: 'Zentrale Identitätsverwaltung', ziel: 'Der neue Standard', referat: 'X II 1', veraenderung: 'Fachverfahren prüfen Identitäten über eine zentrale Verwaltung, statt jeweils eigene Nutzerkonten zu pflegen.', reichweite: REICHWEITE[3], wirkungAb: WIRKUNG_AB[2], ruhen: RUHEN[1], pflichtKonkret: 'Frist aus dem IT-Sicherheitsgesetz: zentrale Identitätsprüfung bis Mitte 2027.', vzae: '2,5', vzaeGedeckt: '1', laeuft: LAEUFT[1], endeBis: '2027-06', leitung: 'nominiert', bmWarum: 'Mehrere Fachverfahren hängen an dieser Entscheidung, BM soll die Reihenfolge mit festlegen.' },
+      { name: 'Schulungsprogramm Digitalkompetenz', ziel: 'Souveränität & KI', referat: 'X I 3', veraenderung: 'Mitarbeitende buchen ein festes Schulungsprogramm zu digitalen Werkzeugen, statt sich Wissen einzeln anzueignen.', reichweite: REICHWEITE[3], wirkungAb: WIRKUNG_AB[1], ruhen: RUHEN[4], chanceKonkret: 'Weniger IT-Supportanfragen zu Standardwerkzeugen, weil die Schulung die Grundlagen vorab klärt.', vzae: '1', vzaeGedeckt: '1', laeuft: LAEUFT[1], endeBis: '2027-06', leitung: 'keine' },
+      { name: 'Vergabeplattform modernisieren', ziel: 'Staatsmodernisierung', referat: 'X I 1', veraenderung: 'Vergabestellen wickeln Ausschreibungen vollständig über die modernisierte Plattform ab, ohne parallele Papierakten.', reichweite: REICHWEITE[2], wirkungAb: WIRKUNG_AB[3], ruhen: RUHEN[3], schadenKonkret: 'Die alte Vergabeplattform fällt häufiger aus, Ausschreibungsfristen geraten dadurch unter Druck.', vzae: '2', laeuft: LAEUFT[2], startAb: '2026-10', endeBis: '2027-12', leitung: 'keine' },
+      { name: 'Statistikschnittstelle für Länder', ziel: 'Verwaltungsdigitalisierung', referat: 'X II 1', veraenderung: 'Länder liefern Statistikdaten automatisiert über eine gemeinsame Schnittstelle, statt Tabellen manuell hochzuladen.', reichweite: REICHWEITE[4], wirkungAb: WIRKUNG_AB[3], ruhen: RUHEN[5], vzae: '1', laeuft: LAEUFT[2], startAb: '2027-01', endeBis: '2028-06', leitung: 'keine', haengtAn: [{ typ: 'v', id: 'v13' }, { typ: 'v', id: 'v38' }, { typ: 'v', id: 'v42' }] },
+      { name: 'Digitaler Posteingang', ziel: 'Staatsmodernisierung', referat: 'X I 1', veraenderung: 'Posteingänge werden zentral digitalisiert und den Fachverfahren zugestellt, Papierpost verlässt die Poststelle nicht mehr in die Referate.', reichweite: REICHWEITE[3], wirkungAb: WIRKUNG_AB[1], ruhen: RUHEN[1], pflichtKonkret: 'Interne Vorgabe zur medienbruchfreien Poststelle, Umsetzung bis März 2027 zugesagt.', vzae: '1,5', vzaeGedeckt: '1,5', laeuft: LAEUFT[1], endeBis: '2027-03', leitung: 'keine' },
+      { name: 'Zentrale Identitätsverwaltung', ziel: 'Souveränität & KI', referat: 'X II 1', veraenderung: 'Fachverfahren prüfen Identitäten über eine zentrale Verwaltung, statt jeweils eigene Nutzerkonten zu pflegen.', reichweite: REICHWEITE[3], wirkungAb: WIRKUNG_AB[2], ruhen: RUHEN[1], pflichtKonkret: 'Frist aus dem IT-Sicherheitsgesetz: zentrale Identitätsprüfung bis Mitte 2027.', vzae: '2,5', vzaeGedeckt: '1', laeuft: LAEUFT[1], endeBis: '2027-06', leitung: 'nominiert', bmWarum: 'Mehrere Fachverfahren hängen an dieser Entscheidung, BM soll die Reihenfolge mit festlegen.' },
       { name: 'Formularserver ablösen', ziel: OHNE_ZIEL, referat: 'X II 2', veraenderung: 'Formulare werden über eine moderne Plattform bereitgestellt, der alte Formularserver läuft aus.', reichweite: REICHWEITE[3], wirkungAb: WIRKUNG_AB[2], ruhen: RUHEN[4], chanceKonkret: 'Antragstellende füllen Formulare direkt online aus, ohne PDF-Formulare herunterzuladen und wieder hochzuladen.', vzae: '2', laeuft: LAEUFT[2], startAb: '2027-01', endeBis: '2027-12', leitung: 'keine' },
-      { name: 'Prozesslandkarte der Abteilung', ziel: 'Schlanker, bürgernaher Staat', referat: 'X I 3', veraenderung: 'Mitarbeitende finden ihre Prozesse in einer gepflegten Landkarte wieder, statt Abläufe aus Erfahrung zu rekonstruieren.', reichweite: REICHWEITE[4], wirkungAb: WIRKUNG_AB[3], ruhen: RUHEN[4], chanceKonkret: 'Neue Mitarbeitende finden sich schneller zurecht, weil die Landkarte den Standardablauf zeigt.', vzae: '0,5', vzaeGedeckt: '0,5', laeuft: LAEUFT[1], endeBis: '2028-06', leitung: 'offen' },
+      { name: 'Prozesslandkarte der Abteilung', ziel: 'Staatsmodernisierung', referat: 'X I 3', veraenderung: 'Mitarbeitende finden ihre Prozesse in einer gepflegten Landkarte wieder, statt Abläufe aus Erfahrung zu rekonstruieren.', reichweite: REICHWEITE[4], wirkungAb: WIRKUNG_AB[3], ruhen: RUHEN[4], chanceKonkret: 'Neue Mitarbeitende finden sich schneller zurecht, weil die Landkarte den Standardablauf zeigt.', vzae: '0,5', vzaeGedeckt: '0,5', laeuft: LAEUFT[1], endeBis: '2028-06', leitung: 'offen' },
       { name: 'Digitale Beteiligung bei Gesetzesvorhaben', ziel: OHNE_ZIEL, referat: 'X I 3', veraenderung: 'Bürgerinnen und Bürger kommentieren Gesetzesvorhaben online, bevor sie ins Kabinett gehen.', reichweite: REICHWEITE[2], wirkungAb: WIRKUNG_AB[1], ruhen: RUHEN[4], chanceKonkret: 'Stellungnahmen kommen breiter und früher, sichtbar an der Zahl der Beiträge pro Verfahren.', vzae: '1', laeuft: LAEUFT[2], startAb: '2026-10', endeBis: '2027-03', leitung: 'keine', entscheidung: 'wartet', bedingung: 'Wird aktiv, wenn die Federführung für Beteiligungsverfahren im Haus geklärt ist.' },
-      { name: 'Fachdatenpool Migration', ziel: 'Der neue Standard', referat: 'X II 1', veraenderung: 'Fachdaten liegen nach der Migration in einem gemeinsamen Pool, Referate exportieren sie nicht mehr einzeln.', reichweite: REICHWEITE[3], wirkungAb: WIRKUNG_AB[2], ruhen: RUHEN[3], schadenKonkret: 'Ohne die Migration wachsen die Datenbestände in getrennten Systemen weiter auseinander.', vzae: '2', laeuft: LAEUFT[2], startAb: '2027-01', endeBis: '2027-06', leitung: 'keine' },
-      { name: 'Servicedesk neu ausschreiben', ziel: 'Die große Entlastung', referat: 'X I 1', veraenderung: 'Mitarbeitende erreichen den IT-Servicedesk über einen neuen Anbieter mit kürzeren Reaktionszeiten.', reichweite: REICHWEITE[4], wirkungAb: WIRKUNG_AB[3], ruhen: RUHEN[2], zusageKonkret: 'Zusage an den Haushaltsausschuss, den Anbieterwechsel bis Ende 2027 abzuschließen.', vzae: '1', vzaeGedeckt: '1', laeuft: LAEUFT[1], endeBis: '2027-12', leitung: 'keine' },
-      { name: 'Zugangskontrolle Fachverfahren', ziel: 'Der neue Standard', referat: 'X I 1', veraenderung: 'Fachverfahren prüfen Zugriffsrechte automatisiert bei jeder Anmeldung, niemand pflegt Berechtigungslisten manuell nach.', reichweite: REICHWEITE[2], wirkungAb: WIRKUNG_AB[1], ruhen: RUHEN[1], pflichtKonkret: 'Vorgabe aus dem IT-Sicherheitskonzept: automatisierte Zugangskontrolle bis Mitte 2028.', vzae: '1,5', vzaeGedeckt: '1', laeuft: LAEUFT[1], endeBis: '2028-06', leitung: 'keine' },
-      { name: 'Digitale Antragsstrecke Elterngeld', ziel: 'Einfach Digital', referat: 'X II 2', veraenderung: 'Eltern beantragen Elterngeld online mit Vorausfüllung aus vorhandenen Daten, statt Formulare erneut komplett auszufüllen.', reichweite: REICHWEITE[3], wirkungAb: WIRKUNG_AB[2], ruhen: RUHEN[3], schadenKonkret: 'Eltern füllen weiter lange Papierformulare aus, Anträge kommen unvollständig bei den Kassen an.', vzae: '2,5', laeuft: LAEUFT[2], startAb: '2027-01', endeBis: '2027-03', leitung: 'keine', haengtAn: [{ typ: 'v', id: 'v1' }] },
+      { name: 'Fachdatenpool Migration', ziel: 'Verwaltungsdigitalisierung', referat: 'X II 1', veraenderung: 'Fachdaten liegen nach der Migration in einem gemeinsamen Pool, Referate exportieren sie nicht mehr einzeln.', reichweite: REICHWEITE[3], wirkungAb: WIRKUNG_AB[2], ruhen: RUHEN[3], schadenKonkret: 'Ohne die Migration wachsen die Datenbestände in getrennten Systemen weiter auseinander.', vzae: '2', laeuft: LAEUFT[2], startAb: '2027-01', endeBis: '2027-06', leitung: 'keine' },
+      { name: 'Servicedesk neu ausschreiben', ziel: 'Staatsmodernisierung', referat: 'X I 1', veraenderung: 'Mitarbeitende erreichen den IT-Servicedesk über einen neuen Anbieter mit kürzeren Reaktionszeiten.', reichweite: REICHWEITE[4], wirkungAb: WIRKUNG_AB[3], ruhen: RUHEN[2], zusageKonkret: 'Zusage an den Haushaltsausschuss, den Anbieterwechsel bis Ende 2027 abzuschließen.', vzae: '1', vzaeGedeckt: '1', laeuft: LAEUFT[1], endeBis: '2027-12', leitung: 'keine' },
+      { name: 'Zugangskontrolle Fachverfahren', ziel: 'Souveränität & KI', referat: 'X I 1', veraenderung: 'Fachverfahren prüfen Zugriffsrechte automatisiert bei jeder Anmeldung, niemand pflegt Berechtigungslisten manuell nach.', reichweite: REICHWEITE[2], wirkungAb: WIRKUNG_AB[1], ruhen: RUHEN[1], pflichtKonkret: 'Vorgabe aus dem IT-Sicherheitskonzept: automatisierte Zugangskontrolle bis Mitte 2028.', vzae: '1,5', vzaeGedeckt: '1', laeuft: LAEUFT[1], endeBis: '2028-06', leitung: 'keine' },
+      { name: 'Digitale Antragsstrecke Elterngeld', ziel: 'Verwaltungsdigitalisierung', referat: 'X II 2', veraenderung: 'Eltern beantragen Elterngeld online mit Vorausfüllung aus vorhandenen Daten, statt Formulare erneut komplett auszufüllen.', reichweite: REICHWEITE[3], wirkungAb: WIRKUNG_AB[2], ruhen: RUHEN[3], schadenKonkret: 'Eltern füllen weiter lange Papierformulare aus, Anträge kommen unvollständig bei den Kassen an.', vzae: '2,5', laeuft: LAEUFT[2], startAb: '2027-01', endeBis: '2027-03', leitung: 'keine', haengtAn: [{ typ: 'v', id: 'v1' }] },
       { name: 'Datenqualität in Registern messen', ziel: OHNE_ZIEL, referat: 'X II 1', veraenderung: 'Das Haus kennt die Datenqualität seiner Register anhand fester Kennzahlen, statt sie erst bei Störungen zu bemerken.', reichweite: REICHWEITE[3], wirkungAb: WIRKUNG_AB[2], ruhen: RUHEN[4], chanceKonkret: 'Fehlerhafte Registereinträge fallen früh auf, sichtbar an einer sinkenden Zahl von Rückläufern.', vzae: '1', laeuft: LAEUFT[2], startAb: '2027-04', endeBis: '2027-06', leitung: 'keine', entscheidung: 'wartet', bedingung: 'Wird aktiv, wenn die Kennzahlen für die Register festgelegt sind.' },
-      { name: 'Mobiles Arbeiten technisch absichern', ziel: 'Die große Entlastung', referat: 'X I 1', veraenderung: 'Mitarbeitende arbeiten mobil mit abgesicherten Geräten, ohne dass sensible Daten auf privaten Rechnern landen.', reichweite: REICHWEITE[2], wirkungAb: WIRKUNG_AB[1], ruhen: RUHEN[6], vzae: '1', vzaeGedeckt: '1', laeuft: LAEUFT[1], endeBis: '2027-12', leitung: 'keine' },
-      { name: 'Pilot Verwaltungscloud Länder', ziel: 'Der neue Standard', referat: 'X II 1', veraenderung: '', reichweite: REICHWEITE[3], wirkungAb: WIRKUNG_AB[2], vzae: '1,5', laeuft: LAEUFT[2], startAb: '2027-01', endeBis: '2028-06', leitung: 'keine' },
-      { name: 'Anlaufstelle für digitale Barrieren', ziel: 'Schlanker, bürgernaher Staat', referat: 'X I 3', veraenderung: 'Menschen mit Behinderung melden digitale Barrieren an einer festen Anlaufstelle, statt einen Ansprechpartner zu suchen.', reichweite: REICHWEITE[4], wirkungAb: WIRKUNG_AB[3], ruhen: RUHEN[5], vzae: '0,5', laeuft: LAEUFT[2], startAb: '2027-01', endeBis: '2027-06', leitung: 'offen' }
+      { name: 'Mobiles Arbeiten technisch absichern', ziel: 'Staatsmodernisierung', referat: 'X I 1', veraenderung: 'Mitarbeitende arbeiten mobil mit abgesicherten Geräten, ohne dass sensible Daten auf privaten Rechnern landen.', reichweite: REICHWEITE[2], wirkungAb: WIRKUNG_AB[1], ruhen: RUHEN[6], vzae: '1', vzaeGedeckt: '1', laeuft: LAEUFT[1], endeBis: '2027-12', leitung: 'keine' },
+      { name: 'Pilot Verwaltungscloud Länder', ziel: 'Souveränität & KI', referat: 'X II 1', veraenderung: '', reichweite: REICHWEITE[3], wirkungAb: WIRKUNG_AB[2], vzae: '1,5', laeuft: LAEUFT[2], startAb: '2027-01', endeBis: '2028-06', leitung: 'keine' },
+      { name: 'Anlaufstelle für digitale Barrieren', ziel: 'Staatsmodernisierung', referat: 'X I 3', veraenderung: 'Menschen mit Behinderung melden digitale Barrieren an einer festen Anlaufstelle, statt einen Ansprechpartner zu suchen.', reichweite: REICHWEITE[4], wirkungAb: WIRKUNG_AB[3], ruhen: RUHEN[5], vzae: '0,5', laeuft: LAEUFT[2], startAb: '2027-01', endeBis: '2027-06', leitung: 'offen' }
     ];
     const stand = {
       v: 3,
@@ -6197,7 +6412,7 @@
         return kopie;
       });
     const relaunch = Object.assign(neuesVorhaben('v99', 'Intranet-Relaunch'), {
-      ziel: 'Die große Entlastung', referat: 'X I 3', reichweite: REICHWEITE[2], wirkungAb: WIRKUNG_AB[1], ruhen: RUHEN[5],
+      ziel: 'Staatsmodernisierung', referat: 'X I 3', reichweite: REICHWEITE[2], wirkungAb: WIRKUNG_AB[1], ruhen: RUHEN[5],
       vzae: '0,5', laeuft: LAEUFT[2], startAb: '2026-10', endeBis: '2027-01', leitung: 'keine', entscheidung: 'wartet',
       bedingung: 'Wird aktiv, wenn das neue Intranet-System beschafft ist.'
     });
@@ -6239,6 +6454,8 @@
                                                                             
                                                               
           S.vorhaben.forEach(migriereNominierung);
+                                                                              
+          S.vorhaben.forEach(migriereZiel);
           migriereExterneAbhaengigkeiten(S);
                                                                             
                                                                               
@@ -6338,6 +6555,9 @@
   function standUebernehmen(daten, verworfen) {
     S = daten;
     S.vorhaben = S.vorhaben.map(v => Object.assign(neuesVorhaben(v.id, v.name), v));
+                                                                     
+                                                            
+    S.vorhaben.forEach(migriereZiel);
     historieErgaenzen(S.vorhaben);
     S.tagesgeschaeft = tagesgeschaeftZeilen(S);
     S.vorhaben.forEach(v => {
@@ -7452,6 +7672,9 @@
     S.verfuegbar = stand.verfuegbar || '';
     S.tagesgeschaeft = tagesgeschaeftZeilen(stand);
     S.vorhaben = (stand.vorhaben || []).map(v => Object.assign(neuesVorhaben(v.id, v.name), v));
+                                                                   
+                                                              
+    S.vorhaben.forEach(migriereZiel);
     kennungenErgaenzen(S.vorhaben);
     spNeueAnlegen().then(() => { spMarkeSetzen(); syncZeichnen(); });
   }
@@ -7664,7 +7887,7 @@
   function balkenHtml(v) {
     const s = steuerungsbedarf(v);
     const gruppen = s.teile.map(t => {
-      const art = t.name.toLowerCase();
+      const art = t.art;
       const zellen = Array.from({ length: t.max }, (leer, i) =>
         `<span class="sb-zelle ${i < (t.wert || 0) ? art : ''}"></span>`).join('');
       return `<div class="sb-gruppe">
@@ -7833,7 +8056,7 @@
 
                                                                             
   const LUECKE_FELD = {
-    'Ziel': 'ziel', 'Veränderung': 'veraenderung', 'Folgen': 'ruhen',
+    'Wirkungsfeld': 'ziel', 'Veränderung': 'veraenderung', 'Folgen': 'ruhen',
     'Nominierung': 'leitung'
   };
   function zumSteckbrief(id) {
@@ -7941,8 +8164,9 @@
             ${referatFeldHtml(v)}
           </div>
           <div class="feld">
-            <label for="ziel">Ziel des Hauses<span class="pflichtzeichen" aria-hidden="true">*</span></label>
-            <select id="ziel" data-id="${v.id}" data-feld="ziel" required aria-required="true">${optionen(ZIEL_OPTIONEN, v.ziel)}</select>
+            
+            <label for="ziel">Wirkungsfeld (Ziel des Hauses)<span class="pflichtzeichen" aria-hidden="true">*</span></label>
+            <select id="ziel" data-id="${v.id}" data-feld="ziel" required aria-required="true">${optionen(zielOptionen(v), v.ziel)}</select>
           </div>
           <div class="feld">
             
@@ -8113,6 +8337,9 @@
                                                                             
                                                                   
         if (event.target.dataset.feld === 'leitung') nominierungSetzen(ziel, event.target.value);
+                                                                              
+                                                          
+        else if (event.target.dataset.feld === 'ziel') zielSetzen(ziel, event.target.value);
         else ziel[event.target.dataset.feld] = event.target.value;
         speichern();
         if (event.target.tagName === 'SELECT') renderErfassen();
@@ -8828,6 +9055,9 @@
                                                                            
                                                       
     const weg = !!v.weg;
+                                                                            
+                                                                           
+                                                                             
     return `<div class="pt-wrap${weg ? ' weg' : ''}">
       <button class="pt ${wahl} ${nominiert ? 'lf' : ''} ${v.id === vorschauId ? 'aktiv' : ''}" type="button" data-kachel="${v.id}" title="${esc(v.name)} · ${esc(korb)}${pflicht ? ' · ' + OFFENE_PFLICHT[pflicht].kurz : ''}">
         <span class="pt-name">${esc(v.name)}${pflicht ? `<span class="nur-vorlesen">, ${esc(OFFENE_PFLICHT[pflicht].kurz)}</span>` : ''}</span>
@@ -8836,7 +9066,6 @@
         ${ohneWiederholung ? '' : `<span class="pt-korb">${esc(korb)}</span>`}
         <span class="pt-foot">
           <span class="pt-foot-links">
-            ${ohneWiederholung ? '' : `<span class="pt-state">${esc(ENTSCHEIDUNG[wahl])}</span>`}
             ${referat ? `<span class="pt-ref">${esc(referat)}</span>` : ''}
             ${seit && !weg ? `<span class="pt-seit">${esc(seit)}</span>` : ''}
           </span>
@@ -8915,7 +9144,7 @@
         ${chips || vorschlaege ? `<div class="vs-themen-chips">${chips}${vorschlaege}</div>` : ''}
         ${lesen ? '' : `<input class="vs-thema-neu" type="text" id="themaNeu" list="themaListe" maxlength="60" placeholder="Neues Thema, mit Enter anlegen" aria-label="Neues Thema" autocomplete="off">
         <datalist id="themaListe">${uebrig.map(t => `<option value="${esc(t.name)}"></option>`).join('')}</datalist>
-        ${alle.length ? '' : '<p class="vs-auto">Über „Hervorheben“ zeigt das Portfolio alle Vorhaben eines Themas.</p>'}`}
+        ${alle.length ? '' : '<p class="vs-auto">Über „Anzeigen“ hebt das Portfolio alle Vorhaben eines Themas hervor.</p>'}`}
       </section>`;
   }
 
@@ -8992,10 +9221,10 @@
         <span>${esc(ENTSCHEIDUNG[wahl])}</span>
         ${v.laeuft === LAEUFT[1] || v.laeuft === LAEUFT[2] ? `<span>${esc(v.laeuft)}</span>` : ''}
         <span>${bedarf ? zahlText(bedarf) + ' VZÄ Bedarf' : 'Personalbedarf offen'}</span>
-        ${v.ziel && v.ziel !== WAEHLEN ? `<span>${esc(v.ziel)}</span>` : ''}
+        ${v.ziel && v.ziel !== WAEHLEN ? zielChipHtml(v.ziel, v) : ''}
         ${v.koav ? `<span>${esc(koavText(v))}</span>` : ''}${v.gesetz ? '<span>Gesetzesvorhaben</span>' : ''}
         
-        ${istZurueckgestellt(v) ? `<span>${esc(ZURUECKGESTELLT_CHIP)}</span>` : ''}
+        ${istZurueckgestellt(v) ? `<span>${esc(zurueckstellungChip(v))}</span>` : ''}
       </div>
       ${themenStatusHtml(v)}
       ${erstKlaeren ? `<p class="vs-erstklaeren">Erst klären: ${esc(luecken(v).join(', '))}</p>` : ''}
@@ -9141,8 +9370,9 @@
   const SEIT_WAHL = '__seit';
                                                                            
                                                                          
-                                  
-  const LINSE_LEER = 'Hervorheben';
+                                                                            
+                                                        
+  const LINSE_LEER = 'Anzeigen';
                                                                     
   let pfThemen = [];
   function imThema(v) {
@@ -9217,7 +9447,10 @@
   }
 
   function renderLanes() {
-    const bahnen = [...ZIELE, OHNE_ZIEL, WAEHLEN];
+                                                                    
+                                                                        
+                                  
+    const bahnen = zielReihe(bildVorhaben().map(v => v.ziel));
                                                                             
                              
     document.getElementById('reiterLinse').innerHTML = `<div class="bild-steuer">${bildSucheHtml()}</div>`;
@@ -9225,7 +9458,7 @@
       const drin = sortiert(bildVorhaben().filter(v => v.ziel === bahn));
       if (bahn === WAEHLEN && !drin.length) return '';
       const summe = drin.reduce((wert, v) => wert + vzaeWert(v), 0);
-      const name = bahn === WAEHLEN ? 'Ziel noch nicht gewählt' : bahn;
+      const name = bahn === WAEHLEN ? 'Wirkungsfeld noch nicht gewählt' : bahn;
       return `<div class="lane">
         <div>
           <p class="lane-name">${esc(name)}</p>
@@ -9442,14 +9675,33 @@
                                                                                
                                                                             
                                      
+                                                                      
+                                                                         
+                                                                             
+                                                                             
+                                                                        
+                                  
+  function zielChipHtml(ziel, v) {
+    const alt = zielBisherZeigen(v);
+    if (!alt) return `<span>${esc(ziel)}</span>`;
+    return `<i class="vs-ziel"><span>${esc(ziel)}</span><span class="vs-bisher">bisher: ${esc(alt)}</span></i>`;
+  }
+
   let bildSuche = '';
   function bildSuchTreffer(v) {
     const suche = bildSuche.trim().toLowerCase();
     if (!suche || !v) return true;
-    return (String(v.name || '') + ' ' + String(v.referat || '') + ' ' + themenListe(v).join(' ')).toLowerCase().indexOf(suche) >= 0;
+                                                                          
+                                                                     
+    return (String(v.name || '') + ' ' + String(v.referat || '') + ' ' + themenListe(v).join(' ') + ' ' + String(v.zielBisher || '')).toLowerCase().indexOf(suche) >= 0;
+  }
+                                                                       
+                                                                       
+  function sucheLeerenHtml(wert) {
+    return `<button class="suche-leeren" type="button" aria-label="Suche leeren" title="Suche leeren"${String(wert || '') ? '' : ' hidden'}>×</button>`;
   }
   function bildSucheHtml() {
-    return `<input class="haus-suche bild-suche" type="search" id="bildSuche" value="${esc(bildSuche)}" placeholder="Vorhaben suchen ..." aria-label="Vorhaben suchen" autocomplete="off">`;
+    return `<span class="suche-feld bild-suche-feld"><input class="haus-suche bild-suche" type="search" id="bildSuche" value="${esc(bildSuche)}" placeholder="Vorhaben suchen ..." aria-label="Vorhaben suchen" autocomplete="off">${sucheLeerenHtml(bildSuche)}</span>`;
   }
                                                                            
                                                                       
@@ -9492,7 +9744,8 @@
                                  
     const seitStand = seitReferenz();
     const seitSumme = seitStand ? (seitDiff() || { summe: 0 }).summe : 0;
-    const seitWahl = seitStand ? `Verändert seit ${seitStand.name || standDatumText(seitStand.zeitpunkt)} (${seitSumme})` : '';
+                                                                             
+    const seitWahl = seitStand ? `Veränderung seit ${seitStand.name || standDatumText(seitStand.zeitpunkt)} (${seitSumme})` : '';
     if (!seitStand) seitAn = false;
                                                                             
                                                                                
@@ -9510,21 +9763,21 @@
     const linseTeile = [];
     if (pfReferate.length) linseTeile.push(pfReferate.length <= 2 ? pfReferate.join(', ') : pfReferate.length + ' Referate');
     if (pfThemen.length) linseTeile.push(pfThemen.length === 1 ? pfThemen[0] : pfThemen.length + ' Themen');
-    if (seitAn) linseTeile.push(pfReferate.length || pfThemen.length ? 'verändert' : seitWahl);
+    if (seitAn) linseTeile.push(pfReferate.length || pfThemen.length ? 'Veränderung' : seitWahl);
     const linseText = linseLeer ? LINSE_LEER : linseTeile.join(' · ');
                                                                             
                                                          
     document.getElementById('reiterLinse').innerHTML = `<div class="bild-steuer">
         ${bildSucheHtml()}
         ${referate.length || seitWahl || themen.length ? `<div class="linse">
-          <button class="linse-knopf${linseLeer ? ' leer' : ''}" type="button" id="pfReferat" aria-haspopup="true" aria-expanded="${linseOffen}" aria-controls="linseMenue" aria-label="Hervorheben: ${esc(linseText)}">${esc(linseText)}</button>
-          <div class="linse-menue${linseOffen ? '' : ' verborgen'}" id="linseMenue" role="group" aria-label="Hervorheben">
+          <button class="linse-knopf${linseLeer ? ' leer' : ''}" type="button" id="pfReferat" aria-haspopup="true" aria-expanded="${linseOffen}" aria-controls="linseMenue" aria-label="Anzeigen: ${esc(linseText)}">${esc(linseText)}</button>
+          <div class="linse-menue${linseOffen ? '' : ' verborgen'}" id="linseMenue" role="group" aria-label="Anzeigen">
             <button class="linse-eintrag" type="button" data-linse="alle" aria-pressed="${linseLeer}">alle Referate</button>
             <div class="linse-gruppe">${seitWahl
               ? `<label class="linse-haken"><input type="checkbox" data-linse-seit ${seitAn ? 'checked' : ''}>${esc(seitWahl)}</label>`
                                                                               
                                                                                
-              : '<label class="linse-haken gesperrt"><input type="checkbox" data-linse-seit disabled>Verändert seit dem letzten Stand <span class="linse-hinweis">noch kein Stand</span></label>'}</div>
+              : '<label class="linse-haken gesperrt"><input type="checkbox" data-linse-seit disabled>Veränderung seit letztem Stand <span class="linse-hinweis">noch kein Stand</span></label>'}</div>
             ${referate.length ? `<div class="linse-gruppe">${referate.map(r => `<label class="linse-haken"><input type="checkbox" data-linse-referat="${esc(r)}" ${pfReferate.includes(r) ? 'checked' : ''}>${esc(r)}</label>`).join('')}</div>` : ''}
             ${themen.length ? `<div class="linse-gruppe"><p class="linse-titel">Themen</p>${themen.map(t => `<label class="linse-haken"><input type="checkbox" data-linse-thema="${esc(t)}" ${pfThemen.includes(t) ? 'checked' : ''}>${esc(t)}</label>`).join('')}</div>` : ''}
           </div>
@@ -10719,6 +10972,11 @@
     const stand = roh && Array.isArray(roh.vorhaben) ? roh : { vorhaben: [], tagesgeschaeft: [] };
     stand.vorhaben = stand.vorhaben.map(v => Object.assign(neuesVorhaben(v.id, v.name), v));
     stand.vorhaben.forEach(migriereNominierung);
+                                                                             
+                                                                        
+                                                                         
+                       
+    stand.vorhaben.forEach(migriereZiel);
     migriereExterneAbhaengigkeiten(stand);
     stand.tagesgeschaeft = tagesgeschaeftZeilen(stand);
     kennungenErgaenzen(stand.vorhaben);
@@ -10938,14 +11196,15 @@
       ? '<button class="textbtn hell" type="button" id="hausNeuLaden">Neu laden</button>'
       : speicherArt === 'spiel' ? ''
         : '<button class="textbtn hell" type="button" id="hausEinlesen">Abteilungsstände einlesen</button>';
-                                                                              
+                                                                          
+                                              
                                                                       
                                                            
                                                                                 
                                                                       
                                                                      
     const abschluss = hausDarfAbschliessen(hausAbschlussUmgebung())
-      ? '<button class="textbtn hell" type="button" id="hausAbschluss">Runde abschließen</button>'
+      ? '<button class="textbtn hell" type="button" id="hausAbschluss">Entscheidung festhalten</button>'
         + '<button class="textbtn hell" type="button" id="hausSpielOeffnen">Sandbox öffnen</button>'
       : '';
     const demoHinweis = bau.abteilungen.some(a => a.quelle === 'demo')
@@ -10992,7 +11251,9 @@
                                                                             
                                                                              
                                                                               
-                                                       
+                                                                          
+                                                                           
+                                                                       
                                                                            
                                                                            
                                                                   
@@ -11005,7 +11266,7 @@
   }
   function renderHausSteuer(bau) {
     hausAbteilungen = hausAbteilungen.filter(k => bau.abteilungen.some(a => a.kuerzel === k));
-    const seitName = hausReferenzName(bau.abteilungen);
+    const referenz = hausReferenz(bau.abteilungen);
                                                                               
                                                                        
                                      
@@ -11029,13 +11290,13 @@
           <button type="button" data-haus-umfang="nominiert" aria-pressed="${hausNurNominierte}">Nur nominierte</button>
           <button type="button" data-haus-umfang="alle" aria-pressed="${!hausNurNominierte}">Alle Vorhaben</button>
         </div>`}
-        <input class="haus-suche" type="search" id="hausSuche" value="${esc(hausSuche)}" placeholder="Vorhaben suchen ..." aria-label="Vorhaben suchen" autocomplete="off">
+        <span class="suche-feld"><input class="haus-suche" type="search" id="hausSuche" value="${esc(hausSuche)}" placeholder="Vorhaben suchen ..." aria-label="Vorhaben suchen" autocomplete="off">${sucheLeerenHtml(hausSuche)}</span>
         <div class="linse">
           <button class="linse-knopf${leer ? ' leer' : ''}" type="button" id="hausAnzeigen" aria-haspopup="true" aria-expanded="${hausLinseOffen}" aria-controls="hausAnzeigenMenue" aria-label="Anzeigen: ${esc(leer ? 'alles' : teile.join(' · '))}">${esc(leer ? 'Anzeigen' : teile.join(' · '))}</button>
           <div class="linse-menue${hausLinseOffen ? '' : ' verborgen'}" id="hausAnzeigenMenue" role="group" aria-label="Anzeigen">
             <button class="linse-eintrag" type="button" data-haus-anzeigen="alle" aria-pressed="${leer}">alles anzeigen</button>
-            ${lpSchalter ? `<button class="linse-eintrag" type="button" id="hausSeitSchalter" aria-pressed="${lpAn}">Veränderung im Leitungsportfolio</button>
-            <p class="linse-notiz">${esc(seitName ? 'seit ' + seitName : 'seit dem letzten Stand je Abteilung')}</p>` : ''}
+            ${lpSchalter ? `<button class="linse-eintrag" type="button" id="hausSeitSchalter" aria-pressed="${lpAn}">${esc('Veränderung seit ' + (referenz.name || 'letztem Stand'))}</button>
+            <p class="linse-notiz">${esc(['im Leitungsportfolio', hausReferenzZusatz(referenz)].filter(Boolean).join('; '))}</p>` : ''}
             <div class="linse-gruppe">
               <label class="linse-haken"><input type="checkbox" data-haus-nur="koav" ${hausNur.koav ? 'checked' : ''}>nur KoaV-Vorhaben</label>
               <label class="linse-haken"><input type="checkbox" data-haus-nur="gesetz" ${hausNur.gesetz ? 'checked' : ''}>nur Gesetzesvorhaben</label>
@@ -11199,8 +11460,8 @@
     const v = eintrag.v;
     const opt = optionen || {};
     const an = !!hausAuswahl[eintrag.schluessel];
-    const zielText = eintrag.ziel === OHNE_ZIEL ? 'ohne Hausziel'
-      : eintrag.ziel === WAEHLEN ? 'Ziel offen' : eintrag.ziel;
+    const zielText = eintrag.ziel === OHNE_ZIEL ? 'ohne Wirkungsfeld'
+      : eintrag.ziel === WAEHLEN ? 'Wirkungsfeld offen' : eintrag.ziel;
                                                                             
                                                                   
                                                                            
@@ -11215,9 +11476,13 @@
                                                                       
                                                                             
                                                                             
+                                                                              
+                                                                           
+                                                                        
+                                             
     const zweiteZeile = grund
       ? `<span class="pt-haus-seit">${esc(grund)}</span>`
-      : `<span class="pt-haus-info">${esc(eintrag.folgen)} · ${esc(zielText)}</span>`;
+      : `<span class="pt-haus-info">${esc(eintrag.folgen)}</span>`;
     const hakenHtml = lp === 'raus' ? '' : hausHakenHtml(eintrag, an);
     return `<div class="pt-wrap pt-haus-wrap${lp ? ' lp-' + lp : ''}${hakenHtml ? ' mit-haken' : ''}">
       <button class="pt pt-haus ${eintrag.wahl} ${eintrag.nominiert && lp !== 'raus' ? 'lf' : ''} ${opt.gedaempft ? 'abgewaehlt' : ''} ${eintrag.schluessel === hausVorschauSchluessel ? 'aktiv' : ''}"
@@ -11423,7 +11688,7 @@
       const nurSichtbar = ganze.eintraege.filter(e => sichtbarSet.has(e.schluessel));
       const offen = hausNurNominierte && !!hausOffenZiele[ganze.ziel];
       const bahn = offen ? ganze : { ziel: ganze.ziel, eintraege: nurSichtbar, abteilungen: new Set(nurSichtbar.map(e => e.kuerzel)).size };
-      const name = bahn.ziel === WAEHLEN ? 'Ziel noch nicht gewählt' : bahn.ziel;
+      const name = bahn.ziel === WAEHLEN ? 'Wirkungsfeld noch nicht gewählt' : bahn.ziel;
       const meta = bahn.eintraege.length
         ? (bahn.eintraege.length === 1 ? 'ein Vorhaben' : bahn.eintraege.length + ' Vorhaben')
           + ' · aus ' + (bahn.abteilungen === 1 ? 'einer Abteilung' : bahn.abteilungen + ' Abteilungen')
@@ -11500,7 +11765,7 @@
     { schluessel: 'abteilung', text: 'Abteilung' },
     { schluessel: 'name', text: 'Vorhaben' },
     { schluessel: 'referat', text: 'Referat' },
-    { schluessel: 'ziel', text: 'Ziel' },
+    { schluessel: 'ziel', text: 'Wirkungsfeld' },
     { schluessel: 'entscheidung', text: 'Entscheidung' },
     { schluessel: 'nominierung', text: 'Nominierung' },
     { schluessel: 'folgen', text: 'Folgen' },
@@ -11518,7 +11783,7 @@
   function hausSuchTreffer(eintrag) {
     const suche = hausSuche.trim().toLowerCase();
     if (!suche) return true;
-    return [eintrag.v.name, eintrag.v.referat, eintrag.ziel, eintrag.v.bmWarum, eintrag.v.koav ? 'koav koalitionsvertrag ' + String(eintrag.v.koavZeile || '') : '', eintrag.v.gesetz ? 'gesetz gesetzesvorhaben' : '', themenListe(eintrag.v).join(' ')]
+    return [eintrag.v.name, eintrag.v.referat, eintrag.ziel, eintrag.v.zielBisher || '', eintrag.v.bmWarum, eintrag.v.koav ? 'koav koalitionsvertrag ' + String(eintrag.v.koavZeile || '') : '', eintrag.v.gesetz ? 'gesetz gesetzesvorhaben' : '', themenListe(eintrag.v).join(' ')]
       .join(' ').toLowerCase().indexOf(suche) >= 0;
   }
 
@@ -11533,7 +11798,7 @@
     const koerper = zeilen.map(e => {
       const an = !!hausAuswahl[e.schluessel];
       const warum = String(e.v.bmWarum || '').trim();
-      const ziel = e.ziel === WAEHLEN ? 'Ziel offen' : e.ziel === OHNE_ZIEL ? 'ohne Hausziel' : e.ziel;
+      const ziel = e.ziel === WAEHLEN ? 'Wirkungsfeld offen' : e.ziel === OHNE_ZIEL ? 'ohne Wirkungsfeld' : e.ziel;
       return `<tr class="${an ? 'gewaehlt' : ''}${gedaempft && !an ? ' abgewaehlt' : ''}" data-haus-zeile="${esc(e.schluessel)}">
         <td class="hs-zelle-haken">${hausHakenHtml(e, an)}<span class="hs-haken-druck" aria-hidden="true">&#10003;</span></td>
         <td title="${esc(e.abteilung)}">${esc(e.kuerzel)}</td>
@@ -11731,10 +11996,7 @@
     if (zug.entscheidung) feldSetzen(v, 'entscheidung', zug.entscheidung);
     if (zug.nominieren) nominierungSetzen(v, 'nominiert');
     if (zug.warum && !String(v.bmWarum || '').trim()) v.bmWarum = SPIEL_WARUM;
-    if (zug.zurueckstellen) {
-      zurueckstellen(v);
-      if (grund && v.zurueckgestellt) v.zurueckgestellt.grund = grund;
-    }
+    if (zug.zurueckstellen) zurueckstellen(v, undefined, grund);
   }
 
   const SPIEL_ZUG_SATZ = {
@@ -11798,7 +12060,7 @@
     const mitStand = teile.filter(t => t.referenz);
     const wurzel = document.getElementById('hausKoerper');
     if (!mitStand.length) {
-      wurzel.innerHTML = '<p class="haus-leer">Noch kein Stand abgelegt. Sobald eine Runde abgeschlossen ist, steht hier, was sich seither im Haus getan hat.</p>';
+      wurzel.innerHTML = '<p class="haus-leer">Noch kein Stand abgelegt. Sobald eine Entscheidung festgehalten ist, steht hier, was sich seither im Haus getan hat.</p>';
       return;
     }
     const w = korbWanderungSumme(mitStand);
@@ -11807,15 +12069,16 @@
       w.stroeme.forEach(s => { s.eintraege = s.eintraege.filter(treffer); });
       w.ohneStrom = w.ohneStrom.filter(treffer);
     }
-    const seitName = hausReferenzName(bau.abteilungen);
-    const referenzText = seitName || 'dem letzten Stand je Abteilung';
+                                                                        
+                                                                            
+    const referenz = hausReferenz(abteilungen);
+    const zusatz = hausReferenzZusatz(referenz);
     const zaehlSatz = w.summe === 0 ? 'Keine Veränderung seit diesem Stand.'
       : w.summe === 1 ? 'Eine Veränderung.' : w.summe + ' Veränderungen.';
-    const ohneStand = teile.filter(t => !t.referenz).map(t => t.kuerzel);
     wurzel.innerHTML = `<div class="vg-komp">
-      <h2 class="vg-kopf">Seit ${esc(referenzText)}</h2>
-      <p class="vg-lage">${esc(zaehlSatz)} ${abteilungen.length === 1 ? 'Nur ' + esc(abteilungen[0].name) + '.' : abteilungen.length + ' Abteilungen.'}${ohneStand.length ? ' Ohne Stand: ' + esc(ohneStand.join(', ')) + '.' : ''}</p>
-      ${wanderungHtml(w, seitName || 'Referenz')}
+      <h2 class="vg-kopf">Seit ${esc(referenz.name)}</h2>
+      <p class="vg-lage">${esc(zaehlSatz)} ${abteilungen.length === 1 ? 'Nur ' + esc(abteilungen[0].name) + '.' : abteilungen.length + ' Abteilungen.'}${zusatz ? ' ' + esc(zusatz.charAt(0).toUpperCase() + zusatz.slice(1)) + '.' : ''}</p>
+      ${wanderungHtml(w, referenz.abweichend.length ? 'Referenz' : referenz.name)}
     </div>`;
     wanderungVerdrahten(wurzel, w, (id, kuerzel) => {
       const eintrag = bau.alle.find(e => e.kuerzel === kuerzel && String(e.v.id) === String(id));
@@ -11829,6 +12092,8 @@
                                                                    
     const exKnopf = document.getElementById('hausExport');
     if (exKnopf) exKnopf.classList.toggle('verborgen', speicherArt === 'spiel');
+    const edKnopf = document.getElementById('hausEntscheidungDruck');
+    if (edKnopf) edKnopf.classList.toggle('verborgen', !hausEntscheidungDruckbar());
     if (!H) return;
                                                                               
                                                                             
@@ -11883,7 +12148,7 @@
       wurzel.innerHTML = `<div class="vs-inhalt">
         <div class="vs-kopf">
           <p class="vs-kicker">Stand ablegen</p>
-          <h2 id="hausAbschlussTitel">Runde abschließen</h2>
+          <h2 id="hausAbschlussTitel">Entscheidung festhalten</h2>
           <button class="vs-schliessen" type="button" aria-label="Dialog schließen">&times;</button>
         </div>
         <section class="vs-block"><p>Lade aktuelle Stände ...</p></section>
@@ -11907,7 +12172,7 @@
     wurzel.innerHTML = `<div class="vs-inhalt">
       <div class="vs-kopf">
         <p class="vs-kicker">${stand.fehlende ? 'Nicht vollständig abgelegt' : 'Stand ablegen'}</p>
-        <h2 id="hausAbschlussTitel">${stand.fehlende ? 'Erneut versuchen' : 'Runde abschließen'}</h2>
+        <h2 id="hausAbschlussTitel">${stand.fehlende ? 'Erneut versuchen' : 'Entscheidung festhalten'}</h2>
         <button class="vs-schliessen" type="button" aria-label="Dialog schließen">&times;</button>
       </div>
       ${fehlerBlock}
@@ -11917,7 +12182,7 @@
           <input type="text" id="hausAbschlussName" value="${esc(stand.name)}" maxlength="60" autocomplete="off"${stand.fehlende ? ' readonly' : ''}>
         </div>
         <div class="haus-schalter ab-art" role="group" aria-label="Art des Stands">
-          <button type="button" data-abschluss-art="runde" aria-pressed="${stand.art === 'runde'}">Portfoliorunde</button>
+          <button type="button" data-abschluss-art="runde" aria-pressed="${stand.art === 'runde'}">Entscheidung</button>
           <button type="button" data-abschluss-art="quartal" aria-pressed="${stand.art === 'quartal'}">Quartals-Checkpoint</button>
         </div>
       </section>
@@ -11930,8 +12195,9 @@
         </label>`).join('')}</div>
       </section>
       <section class="vs-block">
-        <p>Der Stand hält fest, was heute in jeder Liste steht. Er ist danach die Referenz für „seit der letzten Runde“.</p>
+        <p>Der Stand hält fest, was heute in jeder Liste steht. Danach ist er der Vergleichspunkt für jede Veränderung.</p>
         ${speicherArt === 'lokal' ? '<p class="vs-leer">Demo: Der Stand bleibt in diesem Browser.</p>' : ''}
+        ${!stand.fehlende && hausEntscheidungDruckbar() ? '<p class="vs-leer ab-vorher"><button class="textbtn blau" type="button" id="hausAbschlussDruck">Vorher drucken?</button> Danach ist dieser Stand der neue Vergleichspunkt.</p>' : ''}
         <p class="ab-fortschritt" id="hausAbschlussFortschritt" aria-live="polite"></p>
       </section>
       <div class="vs-fuss">
@@ -11942,6 +12208,11 @@
     const nameFeld = document.getElementById('hausAbschlussName');
     wurzel.querySelector('.vs-schliessen').addEventListener('click', () => dialog.close());
     document.getElementById('hausAbschlussAbbrechen').addEventListener('click', () => dialog.close());
+                                                                            
+                                                                           
+                                                           
+    const vorherDruck = document.getElementById('hausAbschlussDruck');
+    if (vorherDruck) vorherDruck.addEventListener('click', vorbereitungDruckFragen);
     wurzel.querySelectorAll('[data-abschluss-art]').forEach(el => el.addEventListener('click', () => {
       const neueArt = el.dataset.abschlussArt;
                                                                               
@@ -12035,7 +12306,7 @@
             </div>
             <p class="vs-empfehlung">${esc(hausHinweis)}</p>
             <ul class="vs-liste">${abteilungen.map(a => `<li>${esc(a.name)}</li>`).join('')}</ul>
-            <p class="vs-empfehlung">Der Stand ist ab jetzt die Referenz für „seit der letzten Runde“ in jeder dieser Abteilungen.</p>
+            <p class="vs-empfehlung">Der Stand ist ab jetzt in jeder dieser Abteilungen der Vergleichspunkt für jede Veränderung.</p>
             <div class="vs-fuss"><button class="btn primary" type="button" id="hausAbschlussSchliessen">Schließen</button></div>
           </div>`;
           wurzel.querySelector('.vs-schliessen').addEventListener('click', () => dialog.close());
@@ -12064,6 +12335,10 @@
                                                                           
                                                                              
                                                       
+                                                                           
+                                                                           
+                                                                          
+                                                      
   function hausKuratierungOeffnen(auftrag) {
     const bau = hausAufbau();
     const vorgemerkt = auftrag ? auftrag.eintraege : hausVorgemerkte(hausAuswahl, bau.alle, hausUmgebung());
@@ -12078,13 +12353,16 @@
       </div>
       <section class="vs-block">
         <h3>Betroffene Vorhaben</h3>
-        <ul class="vs-liste">${vorgemerkt.map(e => `<li>${esc(e.v.name)} (${esc(e.kuerzel)})</li>`).join('')}</ul>
+        <p class="vs-leer kur-hinweis" id="hausKuratierungHinweis">${vorgemerkt.length === 1 ? 'Warum? Ein Satz, freiwillig.' : 'Warum? Je Vorhaben ein Satz, freiwillig.'}</p>
+        ${vorgemerkt.map((e, i) => `<div class="vs-feld kur-feld">
+          <label for="hausKuratierungGrund${i}">${esc(e.v.name)} (${esc(e.kuerzel)})</label>
+          <input type="text" id="hausKuratierungGrund${i}" data-kuratierung-grund="${i}" maxlength="240" aria-describedby="hausKuratierungHinweis" placeholder="${speicherArt === 'spiel' ? 'Steht später auf dem Papier aus der Sandbox' : 'Lesen auch die Abteilungen'}">
+        </div>`).join('')}
       </section>
       <section class="vs-block">
         <p>Die Vorhaben kehren in das Portfolio ihrer Abteilung zurück. ${speicherArt === 'spiel' ? 'Die Abteilungen sehen davon nichts.' : 'Die Abteilungen sehen diese Entscheidung.'} Es wird nichts gelöscht; die Zurückstellung kann jederzeit zurückgenommen werden.${auftrag && auftrag.zusatz ? ' ' + esc(auftrag.zusatz) : ''}</p>
         ${nurDemo ? '<p class="vs-leer">Demo: Es wird nichts gespeichert.</p>' : ''}
         ${speicherArt === 'spiel' ? '<p class="vs-leer">Nur in der Sandbox.</p>' : ''}
-        ${speicherArt === 'spiel' ? '<div class="vs-feld"><label for="hausKuratierungGrund">Warum? Ein Satz, freiwillig</label><input type="text" id="hausKuratierungGrund" maxlength="240" placeholder="Steht später auf dem Papier aus der Sandbox"></div>' : ''}
       </section>
       <div class="vs-fuss">
         <button class="textbtn blau" type="button" id="hausKuratierungAbbrechen">Abbrechen</button>
@@ -12094,10 +12372,13 @@
     wurzel.querySelector('.vs-schliessen').addEventListener('click', () => dialog.close());
     document.getElementById('hausKuratierungAbbrechen').addEventListener('click', () => dialog.close());
     document.getElementById('hausKuratierungOk').addEventListener('click', () => {
-      const grundFeld = document.getElementById('hausKuratierungGrund');
+      const gruende = vorgemerkt.map((e, i) => {
+        const feld = wurzel.querySelector(`[data-kuratierung-grund="${i}"]`);
+        return feld ? feld.value.trim() : '';
+      });
       dialog.close();
-      if (auftrag) { auftrag.ausfuehren(grundFeld ? grundFeld.value.trim() : ''); return; }
-      hausZurueckstellenAusfuehren(vorgemerkt, grundFeld ? grundFeld.value.trim() : '');
+      if (auftrag) { auftrag.ausfuehren(gruende[0] || ''); return; }
+      hausZurueckstellenAusfuehren(vorgemerkt, gruende);
     });
     hintergrundSchliessen(dialog, () => dialog.close());
     if (!dialog.open) dialog.showModal();
@@ -12155,17 +12436,17 @@
     }
   }
 
+                                                                             
                                                                            
-                                                          
-  function hausZurueckstellenAusfuehren(eintraege, grund) {
+                                                                            
+                                                                     
+  function hausZurueckstellenAusfuehren(eintraege, gruende) {
     let erfolge = 0, fehler = 0;
     let kette = Promise.resolve();
-    eintraege.forEach(eintrag => {
+    eintraege.forEach((eintrag, i) => {
+      const grund = Array.isArray(gruende) ? gruende[i] : gruende;
       kette = kette
-        .then(() => hausSchreibweg(eintrag, v => {
-          zurueckstellen(v);
-          if (speicherArt === 'spiel' && grund && v.zurueckgestellt) v.zurueckgestellt.grund = grund;
-        }))
+        .then(() => hausSchreibweg(eintrag, v => zurueckstellen(v, undefined, grund)))
         .then(gut => { if (gut) erfolge += 1; else fehler += 1; })
         .catch(() => { fehler += 1; });
     });
@@ -12379,10 +12660,10 @@
       <div class="vs-status">
         <span>${esc(eintrag.abteilung + ' · ' + (v.referat.trim() || 'ohne Referat'))}</span>
         <span>${esc(ENTSCHEIDUNG[eintrag.wahl])}</span>
-        ${eintrag.ziel && eintrag.ziel !== WAEHLEN ? `<span>${esc(eintrag.ziel)}</span>` : ''}
+        ${eintrag.ziel && eintrag.ziel !== WAEHLEN ? zielChipHtml(eintrag.ziel, v) : ''}
         ${eintrag.stand ? `<span>${esc(eintrag.stand)}</span>` : ''}
         ${v.koav ? `<span>${esc(koavText(v))}</span>` : ''}${v.gesetz ? '<span>Gesetzesvorhaben</span>' : ''}
-        ${eintrag.zurueckgestellt ? `<span>${esc(ZURUECKGESTELLT_CHIP)}</span>` : ''}
+        ${eintrag.zurueckgestellt ? `<span>${esc(zurueckstellungChip(v))}</span>` : ''}
       </div>
       ${themenStatusHtml(v)}
       <section class="vs-block">
@@ -12536,14 +12817,14 @@
 
                                                                         
                                                                          
-                                                                         
+                                                                        
                                                              
   function hpItemHtml(eintrag, mitKuerzel) {
     const v = eintrag.v;
     const vzae = vzaeWert(v);
     const referat = String(v.referat || '').trim();
-    const zielText = eintrag.ziel === OHNE_ZIEL ? 'ohne Hausziel'
-      : eintrag.ziel === WAEHLEN ? 'Ziel offen' : eintrag.ziel;
+    const zielText = eintrag.ziel === OHNE_ZIEL ? 'ohne Wirkungsfeld'
+      : eintrag.ziel === WAEHLEN ? 'Wirkungsfeld offen' : eintrag.ziel;
     const meta = [mitKuerzel ? eintrag.kuerzel : '', referat, zielText, koavText(v), v.gesetz ? 'Gesetzesvorhaben' : '']
       .filter(Boolean).join(' · ');
     const warum = String(v.bmWarum || '').trim();
@@ -12586,22 +12867,38 @@
                                                                              
                                                                              
                                                   
+                                                                 
+                                                                    
+                                                                            
+                                                                          
+                                                                           
+                                                                            
+                                                                     
   const SPIEL_NAME = SPEICHER + '-spiel-name';
   function vorbereitungName() {
     try { return localStorage.getItem(SPIEL_NAME) || ''; } catch (fehler) { return ''; }
   }
+  function hausEntscheidungDruckbar() {
+    return speicherArt !== 'spiel' && !!H && hausDarfAbschliessen(hausAbschlussUmgebung())
+      && !!hausReferenz(H.abteilungen || []).name;
+  }
   function vorbereitungDruckFragen() {
-    if (speicherArt !== 'spiel') return;
+    const entscheidung = speicherArt !== 'spiel';
+    if (entscheidung && !hausEntscheidungDruckbar()) return;
     const dialog = document.getElementById('vbNameDialog');
     const wurzel = document.getElementById('vbNameInhalt');
+    const referenz = entscheidung ? hausReferenz(H.abteilungen || []) : null;
     wurzel.innerHTML = `<div class="vs-inhalt">
       <div class="vs-kopf">
-        <h2 id="vbNameTitel">Vorbereitung drucken</h2>
+        <h2 id="vbNameTitel">${entscheidung ? 'Entscheidung drucken' : 'Vorbereitung drucken'}</h2>
         <button class="vs-schliessen" type="button" aria-label="Schließen">&times;</button>
       </div>
       <section class="vs-block">
-        <p>Zwei Seiten: das Leitungsportfolio zum Ausgangsstand, die Änderungen aus der Sandbox, das Leitungsportfolio danach. Der Druckdialog des Browsers kann auch als PDF sichern.</p>
-        <div class="vs-feld"><label for="vbName">Vorbereitet von (freiwillig)</label><input type="text" id="vbName" maxlength="60" value="${esc(vorbereitungName())}" placeholder="Name, wie er auf dem Papier stehen soll"></div>
+        <p>${entscheidung
+          ? 'Zwei Seiten: das Leitungsportfolio jetzt, die Änderungen, das Leitungsportfolio vorher. Der Druckdialog des Browsers kann auch als PDF sichern.'
+          : 'Zwei Seiten: das Leitungsportfolio nach der Vorbereitung, die Änderungen aus der Sandbox, das Leitungsportfolio zum Ausgangsstand. Der Druckdialog des Browsers kann auch als PDF sichern.'}</p>
+        ${entscheidung ? `<p class="vs-leer">${esc(hausVergleichSatz(referenz))}</p>` : ''}
+        <div class="vs-feld"><label for="vbName">${entscheidung ? 'Erstellt von' : 'Vorbereitet von'} (freiwillig)</label><input type="text" id="vbName" maxlength="60" value="${esc(vorbereitungName())}" placeholder="Name, wie er auf dem Papier stehen soll"></div>
       </section>
       <div class="vs-fuss">
         <button class="textbtn blau" type="button" id="vbNameAbbrechen">Abbrechen</button>
@@ -12619,13 +12916,20 @@
     hintergrundSchliessen(dialog, () => dialog.close());
     if (!dialog.open) dialog.showModal();
   }
-  function vorbereitungDruckHtml(d, name, geladen) {
+                                                                        
+                                                                          
+                                                                 
+  function vorbereitungDruckHtml(d, name, geladen, optionen) {
+    const o = optionen || {};
+    const entscheidung = o.art === 'entscheidung';
     const wann = geladen ? new Date(geladen) : new Date();
     const standKurz = wann.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' }) + ', ' + wann.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
     const datum = wann.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
                                                                                                   
-    const kicker = name ? `<div class="vb-kicker">Vorbereitet von ${esc(name)}</div>` : '';
-    const kopf = `<div class="vb-kopf"><b>Portfolio-Steuerung · Vorbereitung</b><span>Sandbox · ${datum}</span></div>`;
+    const kicker = name ? `<div class="vb-kicker">${entscheidung ? 'Erstellt von' : 'Vorbereitet von'} ${esc(name)}</div>` : '';
+    const kopf = entscheidung
+      ? `<div class="vb-kopf"><b>Portfolio-Steuerung · Entscheidung</b><span>${datum}</span></div>`
+      : `<div class="vb-kopf"><b>Portfolio-Steuerung · Vorbereitung</b><span>Sandbox · ${datum}</span></div>`;
                                                                         
                                                                             
                                                                              
@@ -12633,14 +12937,16 @@
                                                                             
                                                                           
                                                                             
-    const fuss = `<div class="vb-fuss"><span>Ausgangsstand ${standKurz} · Vorschlag, keine Entscheidung</span></div>`;
+    const fuss = entscheidung
+      ? `<div class="vb-fuss"><span>${esc(o.vergleich || 'Verglichen mit letztem Stand')}</span></div>`
+      : `<div class="vb-fuss"><span>Ausgangsstand ${standKurz} · Vorschlag, keine Entscheidung</span></div>`;
     const seite = (klasse, inhalt) => `<table class="vb-seite ${klasse}"><thead><tr><td>${kopf}</td></tr></thead>
       <tfoot><tr><td><div class="vb-fuss-platz"></div></td></tr></tfoot>
       <tbody><tr><td>${inhalt}</td></tr></tbody></table>`;
-    const liste = (gruppen, mitNeu) => gruppen.map(g => `<div class="vb-abt"><div class="vb-label">${esc(g.name)} <b>· ${g.eintraege.length}</b></div>
+    const liste = (gruppen, mitNeu) => gruppen.map(g => `<div class="vb-abt"><div class="vb-label">${esc(g.name)} <b>· ${g.ohneStand && !mitNeu ? 'noch kein Stand' : g.eintraege.length}</b></div>
       ${g.eintraege.length ? '<ul>' + g.eintraege.map(e => mitNeu
         ? `<li${e.neu ? ' class="neu"' : ''}>${e.neu ? '<b>' + esc(e.name) + '</b>' : esc(e.name)}</li>`
-        : `<li>${esc(e)}</li>`).join('') + '</ul>' : '<p class="vb-leer">keine</p>'}</div>`).join('');
+        : `<li>${esc(e)}</li>`).join('') + '</ul>' : g.ohneStand && !mitNeu ? '' : '<p class="vb-leer">keine</p>'}</div>`).join('');
                                                                             
                                                                               
                                                                                 
@@ -12649,20 +12955,29 @@
     const satz = e => e.satz ? ` <span class="g">· „${esc(e.satz)}“</span>` : '';
     const block = (titel, klasse, eintraege, zeile) => `<div class="vb-label">${titel} <b>· ${eintraege.length}</b></div>
       ${eintraege.length ? '<ul>' + eintraege.map(e => `<li class="${klasse}"><b>${esc(e.name)}</b><span class="abt">${esc(e.kuerzel)}</span>${zeile(e)}</li>`).join('') + '</ul>' : '<p class="vb-leer">keine</p>'}`;
+                                                                            
+                                                                             
+                                                                         
+                                                                      
+    const titel = entscheidung ? 'Entscheidung zum Leitungsportfolio vom ' + datum : 'Leitungsportfolio: nachher, Änderungen, vorher.';
+    const nachherTitel = entscheidung ? 'Leitungsportfolio nach der Entscheidung' : 'Leitungsportfolio nach der Vorbereitung';
+    const aenderungTitel = entscheidung ? 'Was sich ändert' : 'Was sich in der Vorbereitung ändert';
+    const vorherTitel = entscheidung ? 'Leitungsportfolio vorher' : 'Leitungsportfolio zum Ausgangsstand';
     return seite('vb-seite1', `${kicker}
-      <h1>Leitungsportfolio: vorher, Änderungen, nachher.</h1>
+      <h1>${esc(titel)}</h1>
       <div class="vb-blick">
         <div class="neu"><b>+${d.zahlen.neu}</b><span>neu im Leitungsportfolio</span></div>
         <div class="raus"><b>−${d.zahlen.raus}</b><span>nicht mehr dabei</span></div>
-        <div><b>${d.zahlen.nachher}</b><span>Vorhaben im Leitungsportfolio, vorher ${d.zahlen.vorher}</span></div>
+        <div><b>${d.zahlen.nachher}</b><span>Vorhaben im Leitungsportfolio, vorher ${d.zahlen.vorher}${d.zahlen.ohneStand && d.zahlen.ohneStand.anzahl
+          ? `; ${d.zahlen.ohneStand.anzahl} davon aus ${esc(hausAufzaehlung(d.zahlen.ohneStand.kuerzel))}, noch ohne Stand` : ''}</span></div>
       </div>
-      <h2>Leitungsportfolio zum Ausgangsstand</h2>
-      ${halb(d.vorher, false)}`) + seite('vb-seite2', `<h2 style="margin-top:0">Was sich in der Vorbereitung ändert</h2>
+      <h2>${nachherTitel}</h2>
+      ${halb(d.nachher, true)}`) + seite('vb-seite2', `<h2 style="margin-top:0">${aenderungTitel}</h2>
       ${block('Neu im Leitungsportfolio', 'neu', d.neu, satz)}
       ${block('Nicht mehr dabei', 'raus', d.raus, satz)}
       ${block('Innerhalb der Abteilung umsortiert', 'sort', d.sortiert, e => ` <span class="g">· ${esc(e.von)} → ${esc(e.nach)}</span>`)}
-      <h2>Leitungsportfolio nach der Vorbereitung</h2>
-      ${halb(d.nachher, true)}`) + fuss;
+      <h2>${vorherTitel}</h2>
+      ${halb(d.vorher, false)}`) + fuss;
   }
                                                                           
                                                                       
@@ -12678,9 +12993,17 @@
     stil.textContent = '@page { size: A4 portrait; margin: 12mm }';
   }
   function vorbereitungDrucken(name) {
-    if (speicherArt !== 'spiel' || !spiel) return;
-    const d = vorbereitungAufbereiten(spiel.abteilungen);
-    document.getElementById('vbDruck').innerHTML = vorbereitungDruckHtml(d, name, spiel.geladen);
+    let html = '';
+    if (speicherArt === 'spiel') {
+      if (!spiel) return;
+      html = vorbereitungDruckHtml(vorbereitungAufbereiten(spiel.abteilungen), name, spiel.geladen);
+    } else {
+      if (!hausEntscheidungDruckbar()) return;
+      const abteilungen = H.abteilungen || [];
+      html = vorbereitungDruckHtml(vorbereitungAufbereiten(abteilungen), name, null,
+        { art: 'entscheidung', vergleich: hausVergleichSatz(hausReferenz(abteilungen)) });
+    }
+    document.getElementById('vbDruck').innerHTML = html;
     document.body.classList.add('druck-vorbereitung');
     vbSeitenregel(true);
     window.print();
@@ -12928,6 +13251,27 @@
     });
     document.getElementById('tgSchritt1').addEventListener('click', tgErfassenOeffnen);
     document.getElementById('listeDrucken').addEventListener('click', listeDrucken);
+                                                                            
+                                                                            
+                                                                             
+                                                                           
+    document.addEventListener('click', event => {
+      const knopf = event.target.closest && event.target.closest('.suche-leeren');
+      if (!knopf) return;
+      const feld = knopf.parentElement.querySelector('input');
+      if (!feld) return;
+      feld.value = '';
+      knopf.hidden = true;
+      feld.dispatchEvent(new Event('input', { bubbles: true }));
+      const neu = document.getElementById(feld.id);
+      if (neu) neu.focus();
+    });
+    document.addEventListener('input', event => {
+      const feld = event.target;
+      if (!feld.matches || !feld.matches('.suche-feld > input')) return;
+      const knopf = feld.parentElement.querySelector('.suche-leeren');
+      if (knopf) knopf.hidden = !feld.value;
+    });
                                                                              
     document.getElementById('listeSuche').addEventListener('input', event => {
       listeSuche = event.target.value;
@@ -12988,6 +13332,7 @@
     document.getElementById('hausExport').addEventListener('click', hausListeExportieren);
     document.getElementById('hausPortfolioDruck').addEventListener('click', hausPortfolioDrucken);
     document.getElementById('hausVorbereitungDruck').addEventListener('click', vorbereitungDruckFragen);
+    document.getElementById('hausEntscheidungDruck').addEventListener('click', vorbereitungDruckFragen);
     document.getElementById('hausDatei').addEventListener('change', event => {
       const dateien = [...event.target.files];
       event.target.value = '';
