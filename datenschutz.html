@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio-Priorisierung · Datenschutz</title>
+
+<meta name="robots" content="noindex">
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Cdefs%3E%3ClinearGradient id='grund' gradientUnits='userSpaceOnUse' x1='0' y1='0' x2='1024' y2='1024'%3E%3Cstop offset='0' stop-color='%230F8C98'/%3E%3Cstop offset='0.1' stop-color='%23147997'/%3E%3Cstop offset='0.16' stop-color='%231C5C9A'/%3E%3Cstop offset='0.22' stop-color='%2321479B'/%3E%3Cstop offset='0.28' stop-color='%2325399D'/%3E%3Cstop offset='0.36' stop-color='%232B2C9E'/%3E%3Cstop offset='0.52' stop-color='%232D279C'/%3E%3Cstop offset='0.62' stop-color='%23361F98'/%3E%3Cstop offset='0.7' stop-color='%23451B96'/%3E%3Cstop offset='0.8' stop-color='%236A1694'/%3E%3Cstop offset='0.88' stop-color='%2392138E'/%3E%3Cstop offset='1' stop-color='%23B5108A'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1024' height='1024' rx='186' fill='url(%23grund)'/%3E%3Cg id='motiv'%3E%3Crect x='170' y='206' width='300' height='196' rx='34' fill='%238B89CF'/%3E%3Crect x='170' y='486' width='300' height='196' rx='34' fill='%234DFFB0'/%3E%3Crect x='554' y='342' width='300' height='196' rx='34' fill='%238B89CF'/%3E%3Crect x='554' y='622' width='300' height='196' rx='34' fill='%238B89CF'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+  @font-face {
+    font-family: 'Open Sans';
+    src: url('assets/fonts/OpenSans-Variable.ttf') format('truetype');
+    font-weight: 300 800; font-style: normal; font-display: swap;
+  }
+  @font-face {
+    font-family: 'BundesSans';
+    src: url('assets/fonts/BundesSans-Web-Regular.woff2') format('woff2');
+    font-weight: 400; font-style: normal; font-display: swap;
+  }
+                                                                      
+  :root {
+    --blau: #36349D; --minze: #4DFFB0; --lavendel: #E3E6F2; --dunkel: #0D0C2B;
+    --blau-60: #5957B4; --fg: var(--dunkel); --fg-2: #4A4869; --fg-muted: #5B5985;
+    --grund: #F7F7FC; --kante-weich: rgba(54,52,157,.16);
+    --display: 'Open Sans', system-ui, sans-serif;
+    --body: 'BundesSans', 'Open Sans', system-ui, sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { -webkit-font-smoothing: antialiased; }
+  body { font-family: var(--body); color: var(--fg); background: var(--grund); line-height: 1.6; }
+  ::selection { background: var(--minze); color: var(--dunkel); }
+  a { color: var(--blau); text-decoration: underline; text-decoration-color: rgba(54,52,157,0.35); text-underline-offset: 3px; }
+  a:hover { text-decoration-color: var(--blau); }
+  a:focus-visible { outline: 3px solid var(--blau); outline-offset: 3px; border-radius: 4px; }
+  nav.top { background: var(--lavendel); padding: 21px 0; }
+  nav.top .innen { max-width: 1180px; margin: 0 auto; padding: 0 clamp(16px,4vw,24px); display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+  nav.top .brand { font-family: var(--display); font-weight: 800; font-size: 16px; line-height: normal; color: var(--blau); text-decoration: none; }
+  nav.top .links { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+  nav.top .links a { font-family: var(--display); font-size: 13px; font-weight: 500; line-height: normal; padding: 4px 0; color: var(--fg-2); text-decoration: none; }
+  nav.top .links a:hover { color: var(--blau); }
+  header.kopf { background: var(--lavendel); padding: 30px 0 34px; box-shadow: inset 0 -1px 0 var(--kante-weich); }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 clamp(16px,4vw,24px); }
+  h1 { font-family: var(--display); font-weight: 700; letter-spacing: -0.02em; line-height: 1.12; color: var(--blau); font-size: clamp(30px, 4vw, 40px); }
+  main { padding: 40px 0 64px; }
+  .text { max-width: 720px; }
+  h2 { font-family: var(--display); font-weight: 700; font-size: 19px; line-height: 1.3; color: var(--blau); margin: 34px 0 10px; }
+  h2:first-child { margin-top: 0; }
+  p { margin: 0 0 12px; font-size: 16px; color: var(--fg); }
+  p.stand { margin-top: 34px; font-size: 14px; color: var(--fg-muted); }
+  footer.site { background: var(--grund); color: var(--fg-muted); box-shadow: inset 0 1px 0 var(--kante-weich); padding: 26px clamp(18px,4vw,48px); font-size: 13.5px; }
+  footer.site .inner { width: min(1120px, 92vw); margin: 0 auto; display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+
+<nav class="top">
+  <div class="innen">
+    <a class="brand" href="./">Portfolio-Steuerung</a>
+    <div class="links">
+      <a href="werkzeug.html">Vorhaben erfassen</a>
+      <a href="werkzeug.html#entscheiden">Portfolio entscheiden</a>
+      <a href="faq.html">FAQ</a>
+    </div>
+  </div>
+</nav>
+
+<header class="kopf">
+  <div class="wrap"><h1>Datenschutz</h1></div>
+</header>
+
+<main>
+  <div class="wrap"><div class="text">
+    <h2>Verantwortlich</h2>
+    <p>Die Demo der Portfolio-Steuerung ist ein Angebot der Stabsstelle Ziel- und Wirkungssteuerung (siehe Impressum). Verantwortlich für diese Website und für die Reichweitenmessung ist Julia Breyer, die das Werkzeug konzipiert und entwickelt hat.</p>
+
+    <h2>Was diese Website verarbeitet</h2>
+    <p>Die Demo ist eine statische Website. Sie setzt keine Cookies und verwendet kein Werbetracking. Außer beim Abruf der Seiten selbst nimmt sie nur Kontakt zu einem Zähldienst auf, der Seitenaufrufe zählt, ohne Besucherinnen und Besucher wiederzuerkennen (siehe „Reichweitenmessung“).</p>
+
+    <h2>Eure Eingaben bleiben in eurem Browser</h2>
+    <p>Was ihr im Werkzeug eintragt, speichert die Demo ausschließlich lokal in eurem Browser (localStorage). Diese Angaben werden nicht an Julia Breyer oder Dritte übertragen. Ihr könnt sie jederzeit über die Einstellungen eures Browsers entfernen (Website-Daten löschen).</p>
+
+    <h2>Reichweitenmessung</h2>
+    <p>Beim Öffnen einer Seite sendet euer Browser eine kurze Meldung an einen Zähldienst von Julia Breyer, der bei Cloudflare betrieben wird (Cloudflare Workers). Gespeichert werden: die aufgerufene Unterseite, Datum und Uhrzeit, ob ihr von einer anderen Website gekommen seid und wenn ja, von welcher (nur ihr Name, zum Beispiel google.com), eine grobe Geräteklasse aus der Fensterbreite (Rechner, Tablet oder Handy) und das Land, das Cloudflare aus der Verbindung ableitet.</p>
+    <p>Eure IP-Adresse wird dabei nicht gespeichert, es werden keine Cookies gesetzt und keine Kennungen vergeben. Mit diesen Daten lassen sich einzelne Personen weder erkennen noch über mehrere Aufrufe verfolgen. Die Auswertung sieht nur Julia Breyer, die Daten werden nicht weitergegeben und nach 24 Monaten gelöscht.</p>
+    <p>Für die Verbindung zum Zähldienst verarbeitet Cloudflare technisch notwendige Verbindungsdaten wie die IP-Adresse. Cloudflare wird angeboten durch Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA, verarbeitet Daten auch in den USA und beruft sich dafür auf seine Zertifizierung nach dem EU-US Data Privacy Framework und ergänzend auf Standardvertragsklauseln der Europäischen Kommission.</p>
+    <p>Die Messung dient dazu, die Website zu verbessern und zu sehen, welche Inhalte genutzt werden. Rechtsgrundlage ist das berechtigte Interesse nach Art. 6 Abs. 1 lit. f DSGVO.</p>
+
+    <h2>Hosting und Auslieferung der Website</h2>
+    <p>Die Dateien dieser Website werden über GitHub Pages bereitgestellt, einen Dienst von GitHub. Beim Aufruf verarbeitet GitHub technisch notwendige Verbindungs- und Verkehrsdaten. Dazu können insbesondere IP-Adresse, aufgerufene Adresse, Datum und Uhrzeit des Zugriffs, Geräte- und Browserinformationen sowie Informationen über den Datenverkehr gehören.</p>
+    <p>GitHub wird angeboten durch GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, USA, und für europäische Nutzer auch durch GitHub B.V., Prins Bernhardplein 200, 1097 JB Amsterdam, Niederlande. Die Verarbeitung dient der sicheren und zuverlässigen Bereitstellung der Website und erfolgt auf Grundlage des berechtigten Interesses nach Art. 6 Abs. 1 lit. f DSGVO. GitHub verarbeitet Daten auch in den USA und beruft sich dafür auf seine Zertifizierung nach dem EU-US Data Privacy Framework und ergänzend auf Standardvertragsklauseln der Europäischen Kommission.</p>
+    <p>Weitere Informationen stehen in der <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">Datenschutzerklärung von GitHub</a> und der <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Datenschutzerklärung von Cloudflare</a>.</p>
+
+    <h2>Eure Rechte</h2>
+    <p>Ihr habt im Rahmen der gesetzlichen Voraussetzungen insbesondere das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Widerspruch. Außerdem besteht ein Beschwerderecht bei einer Datenschutzaufsichtsbehörde.</p>
+
+    <p class="stand">Stand: Dezember 2026</p>
+  </div></div>
+</main>
+
+<footer class="site">
+  <div class="inner">
+    <div><a href="./">Zur Startseite</a></div>
+    <div>Portfolio-Steuerung · Datenschutz</div>
+  </div>
+</footer>
+<!-- Aufrufzählung ohne Cookies, siehe Datenschutz -->
+<script>(function(){if(location.protocol!=='https:'||!navigator.sendBeacon)return;var h=location.hostname,r='';try{r=new URL(document.referrer).hostname}catch(e){}var aussen=r!==h;navigator.sendBeacon('https://aufrufe.julia-a61.workers.dev/hit',JSON.stringify({s:'portfolio-steuerung',p:location.pathname,r:aussen?r:'',e:aussen?1:0,w:innerWidth}))})();</script>
+</body>
+</html>
