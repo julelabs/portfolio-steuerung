@@ -104,6 +104,22 @@
   @media (max-width: 480px) {
     .hero .ctas { align-items: flex-start; flex-direction: column; gap: 16px; }
   }
+                                                                             
+                                                                              
+                                                                         
+  nav.top .menue-knopf { display: none; }
+  @media (max-width: 600px) {
+    nav.top { padding-top: 10px; padding-bottom: 10px; }
+    nav.top .menue-knopf { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 7px 12px;
+      background: var(--weiss); border: 1.5px solid var(--blau-20); border-radius: 6px; cursor: pointer;
+      font-family: var(--display); font-weight: 700; font-size: 13.5px; color: var(--blau); }
+    nav.top .menue-knopf svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+    nav.top .rechts { display: none; }
+    nav.top.menue-offen .rechts { display: flex; flex-basis: 100%; flex-direction: column; align-items: stretch; }
+    nav.top.menue-offen .links, nav.top.menue-offen .schritte { flex-direction: column; align-items: stretch; gap: 0; }
+    nav.top.menue-offen .links a, nav.top.menue-offen .schritte a { display: block; min-height: 48px; padding: 13px 0; font-size: 15px; font-weight: 600; color: var(--fg); }
+    nav.top.menue-offen .trenner { width: 100%; height: 1px; margin: 4px 0; }
+  }
 
                                                                                                  
                                                                                
@@ -293,7 +309,8 @@
 
 <nav class="top">
   <a class="brand" href="./">Portfolio-Steuerung</a>
-  <div class="rechts">
+  <button class="menue-knopf" type="button" id="menueKnopf" aria-expanded="false" aria-controls="kopfRechts"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg>Menü</button>
+  <div class="rechts" id="kopfRechts">
     <div class="links">
       <a href="#situationen">Vier Situationen</a>
       <a href="#danach">Und danach?</a>
@@ -479,7 +496,7 @@
   <p class="impressum-kicker" id="impressumTitel">Impressum</p>
   <p>Verantwortlich: Julia Breyer, Erich-Nehlhans-Str. 27, 10247 Berlin<br>E-Mail: <a href="mailto:kontakt@okr-werkstatt.org">kontakt@okr-werkstatt.org</a></p>
   <p>Konzeption und Entwicklung: Julia Breyer</p>
-  <p class="impressum-version"><span data-version>Version 98 · 17.12.2026</span></p>
+  <p class="impressum-version"><span data-version>Version 99 · 23.12.2026</span></p>
     <form method="dialog"><button type="submit" class="impressum-schliessen">Schließen</button></form>
 </dialog>
 
@@ -591,6 +608,20 @@
   (function () {
     var f = document.getElementById('fussSpeicher');
     if (f && location.hostname === 'julelabs.github.io') f.textContent = 'Demo: Eingaben bleiben in diesem Browser.';
+  })();
+</script>
+<script>
+                                                                     
+                                                                          
+  (function () {
+    var knopf = document.getElementById('menueKnopf');
+    var kopf = knopf && knopf.closest('nav.top');
+    if (!kopf) return;
+    function setze(auf) { kopf.classList.toggle('menue-offen', auf); knopf.setAttribute('aria-expanded', String(auf)); }
+    knopf.addEventListener('click', function (e) { e.stopPropagation(); setze(!kopf.classList.contains('menue-offen')); });
+    kopf.addEventListener('click', function (e) { if (e.target.closest('.rechts a')) setze(false); });
+    document.addEventListener('click', function (e) { if (!kopf.contains(e.target)) setze(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setze(false); });
   })();
 </script>
 <script>

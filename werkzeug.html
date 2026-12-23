@@ -49,6 +49,11 @@
                                                                       
                                                                                  
   body { font-family: var(--body); color: var(--fg); background: var(--grund); line-height: 1.55; font-size: 15px; }
+                                                                          
+                                                                             
+                                                                         
+                                                                    
+  button { font-family: inherit; }
   ::selection { background: var(--minze); color: var(--dunkel); }
   h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.02em; line-height: 1.12; }
 
@@ -240,21 +245,23 @@
                                                                              
                                                                             
                                                                 
-  .erfassen:not(.hat-offen) .nav-sp { display: grid; grid-template-columns: minmax(0, 1fr); max-width: 980px;
-    grid-template-areas: "kopf" "form" "liste" "leg"; align-items: center; }
+  .erfassen:not(.hat-offen) .nav-sp { display: grid; grid-template-columns: minmax(0, 980px) minmax(0, 1fr);
+    grid-template-areas: "kopf kopf" "form ." "liste ." "leg ."; align-items: center; }
                                                                            
                                                                            
                                                                           
                                                                  
   .listen-aktionsleiste { grid-area: kopf; display: flex; align-items: stretch; flex-wrap: wrap; gap: 0 6px; background: var(--grund); box-shadow: inset 0 -1px 0 var(--kante-weich); }
                                                                           
-                                                                          
-                                                                     
-                                                                      
-                                                                      
                                                                        
-  .erfassen:not(.hat-offen) .listen-aktionsleiste { --buehne-rand: calc(max(0px, (100vw - 1180px) / 2) + clamp(16px, 4vw, 24px));
-    width: 100vw; margin: calc(-1 * clamp(22px, 3.4vw, 38px)) 0 0 calc(-1 * var(--buehne-rand)); padding: 0 var(--buehne-rand) 0 calc(var(--buehne-rand) - 12px); }
+                                                                       
+                                                                           
+                                                                           
+                                                                        
+                                                                      
+  .erfassen:not(.hat-offen) .listen-aktionsleiste { --buehne-rand: clamp(16px, 4vw, 24px);
+    margin: calc(-1 * clamp(22px, 3.4vw, 38px)) 0 0 -12px; box-shadow: none;
+    border-image: linear-gradient(to top, var(--kante-weich) 1px, transparent 1px) fill 0 / 0 / 0 100vw; }
                                                                              
                                                                         
                                                                             
@@ -1081,6 +1088,14 @@
                                                                          
   .haken-reihe { display: flex; flex-wrap: wrap; gap: 8px 28px; }
   .koav-zeile-feld { margin-top: 10px; max-width: 300px; }
+                                                                         
+  .sb-mehr { margin-top: 14px; }
+  .sb-mehr > summary { display: inline-flex; align-items: center; gap: 7px; list-style: none; cursor: pointer; font-family: var(--display); font-size: 13.5px; font-weight: 700; color: var(--blau); padding: 4px 0; }
+  .sb-mehr > summary::-webkit-details-marker { display: none; }
+  .sb-mehr > summary::before { content: '\203A'; font-size: 15px; line-height: 1; transition: transform .15s var(--ease); }
+  .sb-mehr[open] > summary::before { transform: rotate(90deg); }
+  .sb-mehr > summary:focus-visible { outline: 2px solid var(--blau); outline-offset: 3px; }
+  .sb-mehr textarea { margin-top: 6px; }
   .koav-zeile-feld label { display: block; font-family: var(--display); font-size: 13.5px; font-weight: 700; color: var(--fg); margin-bottom: 2px; }
   .abh-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 8px; }
   .abh-chip { display: inline-flex; align-items: center; gap: 4px; background: var(--blau-10); border-radius: 999px; padding: 5px 6px 5px 12px; font-family: var(--display); font-size: 13px; font-weight: 700; color: var(--fg-2); }
@@ -1267,6 +1282,10 @@
     .vs-schliessen::before { content: ''; position: absolute; inset: -5px; }
                                                                                                     
     button, [role="button"], select, input[type="checkbox"], input[type="radio"], label { touch-action: manipulation; }
+                                                                        
+                                                                  
+    .pt-merken::before { content: ''; position: absolute; left: 0; top: 0; width: 44px; height: 44px; }
+    #vorschauGespraech .wahl button, #gespraechGeklaert, #gespraechAufAnfang, .ge-start .btn, .ge-rechts .btn, .ge-fuss .btn, .ge-trotzdem { min-height: 44px; }
                                                                                
     .pt { -webkit-touch-callout: none; }
   }
@@ -1325,8 +1344,7 @@
                                                                      
                                                                      
                                                                          
-    .reiter-zeile:has(button[data-sicht="ziele"][aria-pressed="true"]) ~ #telefonHinweis,
-    .reiter-zeile:has(button[data-sicht="laufzeiten"][aria-pressed="true"]) ~ #telefonHinweis {
+    .reiter-zeile:has(button[data-sicht="ziele"][aria-pressed="true"]) ~ #telefonHinweis {
       display: block !important;
       margin: 12px 0 0;
       padding: 10px 12px;
@@ -1349,6 +1367,113 @@
     .reiter-linse .bild-suche-feld, .reiter-linse .bild-suche { width: 100%; margin-right: 0; }
     .pf-richtwert { display: block; margin-left: 0; white-space: normal; }
     .matrix.pf .pt-wrap { flex-basis: 100%; width: 100%; }
+
+                                                                           
+                                                                         
+                                                                        
+                                                                              
+                                                                               
+                                                                            
+                                                                           
+                                                                        
+                                                                             
+                          
+    .lz-zeile { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+    .lz-heute { align-self: start; }
+    .lz-jahr { display: none; }
+    .lz-q { padding-left: 3px; font-size: 10.5px; }
+                                                                          
+                                                                            
+                         
+    .haus-sichten { flex: 1 1 100%; min-width: 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+    .haus-sichten::-webkit-scrollbar { display: none; }
+    .haus-sichten > button { flex: none; white-space: nowrap; }
+                                                                           
+                                                                          
+                                                                            
+                       
+    .erfassen:not(.hat-offen) .listen-aktionsleiste { width: auto; margin-right: calc(-1 * var(--buehne-rand)); padding-right: var(--buehne-rand); }
+
+                                                                       
+                                                                         
+                                                                       
+                                                                           
+                                                                             
+                                                                       
+    header.top { padding: 10px 0; }
+    .top-innen { gap: 10px; flex-wrap: wrap; }
+    .brand { font-size: 15px; min-width: 0; }
+    .menue-knopf { display: inline-flex !important; align-items: center; gap: 7px; margin-left: auto; flex: none; min-height: 40px; padding: 7px 12px;
+      background: var(--weiss); border: 1.5px solid var(--blau-20); border-radius: 6px; cursor: pointer;
+      font-family: var(--display); font-weight: 700; font-size: 13.5px; color: var(--blau); }
+    .menue-knopf svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+    .schritte, .top-rechts { display: none; }
+    header.top.menue-offen .schritte { display: flex; order: 3; flex-basis: 100%; flex-direction: column; align-items: stretch; gap: 0; overflow: visible; margin: 6px 0 0; }
+    header.top.menue-offen .schritte > .schritt, header.top.menue-offen .schritte > .schritt-haus { min-height: 48px; padding: 12px 0; font-size: 15px; font-weight: 600; color: var(--fg); text-align: left; box-shadow: none; }
+    header.top.menue-offen .schritte > [aria-current="true"] { color: var(--blau); font-weight: 800; }
+    header.top.menue-offen .schritte > .verborgen { display: none; }
+    header.top.menue-offen .schritt-trenn { width: 100%; height: 1px; margin: 4px 0; }
+    header.top.menue-offen .top-rechts { display: flex; order: 4; flex-basis: 100%; padding: 8px 0 6px; border-top: 1px solid var(--line); }
+    header.top.menue-offen .top-innen:has(#faqLink.verborgen) .top-rechts { display: none; }
+    header.top.menue-offen .top-link { font-size: 14px; padding: 6px 0; }
+                                                                                
+    .auftakt { padding: 4px 0 16px; }
+    .auftakt .kopf-obj { display: none; }
+    .auftakt h1 { font-size: 21px; max-width: none; }
+                                                                         
+                                                                           
+                                                                        
+    .reiter-zeile { padding-top: 4px; }
+    .reiter-zeile::after { height: 1px; background: var(--kante-weich); }
+    .sichten, .haus-sichten { flex: 1 1 100%; min-width: 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 18px; justify-content: space-between; }
+    .sichten::-webkit-scrollbar { display: none; }
+    .sichten button, .haus-sichten button, .sichten button[aria-pressed="true"], .haus-sichten button[aria-pressed="true"],
+    .sichten button:hover, .haus-sichten button:hover, .sichten button[aria-pressed="true"]:hover, .haus-sichten button[aria-pressed="true"]:hover {
+      flex: none; white-space: nowrap; background: none; border: 0; border-bottom: 3px solid transparent; border-radius: 0; margin: 0; padding: 12px 0 9px; min-height: 44px; }
+    .sichten button[aria-pressed="true"], .haus-sichten button[aria-pressed="true"],
+    .sichten button[aria-pressed="true"]:hover, .haus-sichten button[aria-pressed="true"]:hover { color: var(--blau); border-bottom-color: var(--blau); }
+                                                                           
+                                                                       
+                                                                           
+                 
+    .budget-band { padding-top: 14px; padding-bottom: 14px; }
+    .bd-lage[aria-expanded="false"] { position: absolute; inset: 0; margin: 0; opacity: 0; z-index: 1; }
+    .bd-lage[aria-expanded="true"] { margin-left: 0; align-self: flex-start; }
+                                              
+    .mobil-uebersicht { display: block !important; margin: 4px 0 18px; padding: 6px; background: var(--weiss); border-radius: 10px;
+      box-shadow: 0 0 0 1.5px var(--kante-weich), 0 10px 24px rgba(54,52,157,.06); }
+    .mu-zeile { display: grid; grid-template-columns: 92px minmax(0, 1fr) auto; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 10px;
+      background: none; border: 0; border-radius: 6px; cursor: pointer; text-align: left; }
+    .mu-zeile + .mu-zeile { border-top: 1px solid var(--line); }
+    .mu-zeile[aria-pressed="true"] { background: var(--blau-10); }
+    .mu-name { font-family: var(--display); font-weight: 700; font-size: 13.5px; color: var(--fg-2); overflow: hidden; text-overflow: ellipsis; }
+    .mu-zeile[aria-pressed="true"] .mu-name { color: var(--blau); }
+    .mu-kaestchen { display: flex; flex-wrap: wrap; gap: 3px; }
+    .mu-kaestchen i { width: 11px; height: 8px; border: 1.3px solid var(--blau); border-radius: 2px; background: var(--weiss); }
+    .mu-kaestchen i.wartet { border-color: var(--blau-40); }
+    .mu-kaestchen i.nicht { background: var(--lavendel); border-color: var(--lavendel); }
+    .mu-kaestchen i.tg { width: 24px; background: var(--lavendel); border-color: var(--blau-20); }
+                                                           
+    .mu-kaestchen i.lf { border-left: 3px solid var(--minze); border-radius: 0 2px 2px 0; }
+    .mu-zahl { font-family: var(--display); font-weight: 800; font-size: 15px; color: var(--fg); text-align: right; min-width: 24px; }
+    .mu-zahl small { display: block; font-weight: 500; font-size: 11.5px; color: var(--fg-muted); }
+    .mobil-aus { display: none !important; }
+                                                                        
+                                                                         
+                                                                    
+    .matrix.pf .mx-kopf { border: 0; }
+    #bildKoerper .matrix.pf .mx-zelle, #bildKoerper .mx-offen-body, #hausKoerper .haus-flaeche, #hausKoerper .haus-gruppe-body { gap: 0; padding: 0; min-height: 0; border: 0; }
+    #bildKoerper .matrix.pf .mx-zelle .pt-wrap, #bildKoerper .mx-offen-body .pt-wrap, #hausKoerper .pt-wrap { flex: 1 1 100%; width: 100%; max-width: none; border-bottom: 1px solid var(--line); }
+    #bildKoerper .matrix.pf .pt-wrap > .pt, #bildKoerper .mx-offen-body .pt-wrap > .pt, #hausKoerper .haus-zeilen .pt-wrap > .pt { height: auto; min-height: 0; border: 0; border-radius: 0; padding: 9px 40px 9px 14px; gap: 2px; }
+    #bildKoerper .matrix.pf .pt-wrap > .pt:hover, #bildKoerper .mx-offen-body .pt-wrap > .pt:hover, #hausKoerper .haus-zeilen .pt-wrap > .pt:hover { transform: none; box-shadow: none; }
+    #bildKoerper .matrix.pf .pt-wrap > .pt.aktiv, #hausKoerper .haus-zeilen .pt-wrap > .pt.aktiv { box-shadow: inset 0 0 0 2px var(--blau); }
+    #bildKoerper .matrix.pf .pt.lf::before, #bildKoerper .mx-offen-body .pt.lf::before, #hausKoerper .pt.lf::before { left: 0; top: 0; bottom: 0; width: 4px; border-radius: 0; }
+    #bildKoerper .matrix.pf .pt-name, #bildKoerper .mx-offen-body .pt-name, #hausKoerper .pt-name { -webkit-line-clamp: 2; padding-right: 0; }
+    #bildKoerper .matrix.pf .pt-korb, #bildKoerper .mx-offen-body .pt-korb { display: none; }
+    #bildKoerper .matrix.pf .pf-korb, #bildKoerper .matrix.pf .pf-korb-leer { width: auto; margin: 0; padding: 12px 0 6px; background: none; }
+    #bildKoerper .matrix.pf .pf-korb-leer { display: none; }
+    .haus-zeile { border: 0; padding: 0; }
+    .haus-kopfzelle { padding-bottom: 8px; border-bottom: 1.5px solid var(--blau); }
   }
 
   .pt-lupe:hover { background: var(--blau-10); transform: translateY(-1px); }
@@ -1475,6 +1600,37 @@
     box-shadow: inset 0 0 0 3px var(--kirsche); }
   @media print { body.spiel::after { display: none !important; } }
   body.spiel .hs-mini { overflow: hidden; }
+                                                                          
+                                                                           
+                                                                   
+  body.gespraech #schrittNav, body.gespraech #spListenWahl, body.gespraech #faqLink, body.gespraech #tgOeffnen, body.gespraech #tgZurErfassung,
+  body.gespraech #briefingFlaeche [data-steckbrief], body.gespraech .bf-z-tun[data-steckbrief], body.gespraech .pt-loesen { display: none; }
+  body.gespraech-start > :not(#spielLeiste):not(#gespraechStart) { display: none; }
+  body.spiel.gespraech:not(.spiel-gesperrt) #spielLeiste { flex-wrap: wrap; gap: 6px 16px; }
+  .ge-rechts { display: flex; align-items: center; gap: 4px; margin-left: auto; }
+  .ge-rechts .btn { padding: 6px 14px; font-size: 13.5px; }
+  .ge-rechts .btn:disabled, .ge-start .btn:disabled { opacity: .5; cursor: default; }
+  .ge-start { display: grid; justify-items: center; padding: clamp(32px, 12vh, 120px) 16px 48px; }
+  .ge-karte { width: min(560px, 100%); background: var(--weiss); border: 1px solid var(--kante-weich); border-radius: var(--r-panel); padding: clamp(22px, 4vw, 36px); }
+  .ge-karte h1 { font-size: clamp(22px, 3vw, 28px); color: var(--blau); margin-bottom: 10px; }
+  .ge-karte p { color: var(--fg-2); text-wrap: pretty; }
+  .ge-wege { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .ge-meldung { margin-top: 14px; font-size: 14px; }
+  .ge-meldung:empty { display: none; }
+  .ge-karte p + p { margin-top: 6px; }
+  .ge-anfang { margin-top: 10px; }
+  .ge-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .ge-liste li { color: var(--fg-2); font-size: 14.5px; line-height: 1.45; }
+  .ge-liste b { color: var(--fg); font-family: var(--display); font-weight: 700; margin-right: 4px; }
+  .ge-liste small { display: block; font-size: 13.5px; margin-top: 2px; }
+  .ge-trotzdem { display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; cursor: pointer; color: var(--fg); }
+  .ge-trotzdem input { width: 16px; height: 16px; accent-color: var(--blau); }
+  .ge-leise .ge-liste li, .ge-leise p { color: var(--fg-muted); font-size: 13.5px; }
+  .ge-gilt { margin-top: 18px; color: var(--fg-2); font-size: 14px; }
+  .ge-ergebnis { font-size: 16px; color: var(--fg); margin: 14px 0 8px; }
+  .ge-fuss { display: flex; flex-wrap: wrap; gap: 10px; }
+  .ge-fuss .btn:disabled { opacity: .5; cursor: default; }
+  .ge-anfang .textbtn { padding: 0; }
   .hs-probe { opacity: 0; animation: hsProbe 4.2s var(--ease) 1.1s 1 forwards; }
   @keyframes hsProbe { 0% { opacity: 0; transform: translateX(84px); } 16% { opacity: 1; transform: translateX(0); } 72% { opacity: 1; transform: translateX(0); } 90%, 100% { opacity: 0; transform: translateX(84px); } }
   @media (prefers-reduced-motion: reduce) { .hs-probe { animation: none; } }
@@ -1507,6 +1663,25 @@
                                                                          
                              
   .pt.lf::before { content: ''; position: absolute; left: 8px; top: 9px; bottom: 9px; width: 4px; background: var(--minze); border-radius: 2px; }
+
+                                                                       
+                                                                             
+                                                                         
+                                                                        
+                                                                      
+  .pt-ecke { position: absolute; left: 0; top: 0; width: 18px; height: 18px; border-top-left-radius: 4.5px; background: var(--blau); clip-path: polygon(0 0, 100% 0, 0 100%); }
+  .pt-ecke.leer { border: 0 solid var(--blau); border-width: 2px 0 0 2px; background: linear-gradient(135deg, transparent calc(50% - 2px), var(--blau) calc(50% - 2px)) border-box; }
+  .pt.lf.mit-ecke::before { top: 22px; }
+                                                                             
+                                                                             
+                                                                           
+                                                                         
+  .pt-merken { position: absolute; z-index: 4; left: 0; top: 0; width: 24px; height: 24px; padding: 0; border: 0; border-top-left-radius: var(--r-card); background: transparent; cursor: pointer; }
+  .pt-merken::after { content: ''; position: absolute; left: 1.5px; top: 1.5px; width: 18px; height: 18px; border-top-left-radius: 4.5px; background: var(--blau-20); clip-path: polygon(0 0, 100% 0, 0 100%); opacity: 0; transition: opacity .14s var(--ease); }
+  .pt-wrap:hover .pt-merken[aria-pressed="false"]::after, .pt-merken[aria-pressed="false"]:focus-visible::after { opacity: 1; }
+  .pt-merken[aria-pressed="false"]:hover::after { background: var(--blau-40); }
+  .pt-merken:focus-visible { outline: 2px solid var(--blau); outline-offset: 1px; }
+  @media (hover: none) { .pt-merken[aria-pressed="false"]::after { opacity: 1; } }
 
                                                                      
                                                                                    
@@ -1830,9 +2005,9 @@
                                                                            
                                                                        
                                                                            
-                                                                        
-                                                                           
-                                             
+                                                                       
+                                                                            
+                                                 
   .haus-streifen { display: flex; align-items: center; justify-content: space-between; gap: 10px 18px; flex-wrap: wrap;
     margin: 0 calc(-1 * clamp(16px, 4vw, 24px)); padding: 12px clamp(16px, 4vw, 24px); min-height: 52px;
     background: var(--grund); box-shadow: 0 1px 0 var(--kante-weich), 0 8px 16px -14px rgba(54,52,157,.35); }
@@ -1841,12 +2016,12 @@
   .textbtn.haus-neu-laden { padding: 0; font-size: 13.5px; font-weight: 600; color: var(--blau); }
   .textbtn.haus-neu-laden:hover { text-decoration: underline; text-underline-offset: 3px; }
                                                                                
+  .haus-befehl { display: flex; flex-wrap: wrap; gap: 8px; }
   .haus-befehl:empty { display: none; }
   .haus-befehl button { border: 1px solid var(--blau-20); border-radius: 6px; padding: 4px 12px; background: none; cursor: pointer;
     font-family: var(--display); font-size: 13px; font-weight: 700; line-height: 1.3; color: var(--blau); transition: background-color .15s, border-color .15s; }
   .haus-befehl button:hover { background: var(--blau-10); border-color: var(--blau-40); }
-                                                                            
-                                    
+                                                                               
   .haus-fuss-links { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 16px; }
   .haus-fuss-links:empty { display: none; }
   .haus-fuss-spiel { display: contents; }
@@ -2221,6 +2396,8 @@
   .vb-druck .vb-abteilung .vb-abt + .vb-abt { margin-top: 3mm; }
   .vb-druck .vb-abteilung .vb-seit-text { color: var(--fg-2); margin-left: 2.5mm; }
                                                                    
+  .vb-druck .vb-gespraech .vb-noch-nicht { margin: 0 0 4mm; font-weight: 700; color: var(--fg); }
+  .vb-druck .vb-gespraech h2, .vb-druck .vb-gespraech li.vb-koepfe { break-after: avoid; }
   .vb-druck li.aus { color: var(--fg-muted); }
   .vb-druck li.aus::before { background: var(--lavendel); }
   .vb-druck li .g { color: var(--fg-2); }
@@ -2310,6 +2487,7 @@
     
     <span class="pg verborgen" id="spKopf"></span>
     <select class="verborgen" id="spListenWahl" aria-label="Abteilung wählen"></select>
+    <button class="menue-knopf" type="button" id="menueKnopf" aria-expanded="false" aria-controls="schrittNav" style="display:none"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg>Menü</button>
     <nav class="schritte" id="schrittNav" aria-label="Schritte">
       <button class="schritt" type="button" data-ansicht="erfassen">Vorhaben erfassen</button>
       
@@ -2488,7 +2666,7 @@
     <p class="impressum-kicker" id="impressumTitel">Impressum</p>
     <p>Verantwortlich: Julia Breyer, Erich-Nehlhans-Str. 27, 10247 Berlin<br>E-Mail: <a href="mailto:kontakt@okr-werkstatt.org">kontakt@okr-werkstatt.org</a></p>
     <p>Konzeption und Entwicklung: Julia Breyer</p>
-    <p class="impressum-version"><span data-version>Version 98 · 17.12.2026</span></p>
+    <p class="impressum-version"><span data-version>Version 99 · 23.12.2026</span></p>
     <form method="dialog"><button type="submit" class="impressum-schliessen">Schließen</button></form>
   </dialog>
   
@@ -2528,7 +2706,6 @@
       
       <span class="haus-fuss-links" id="hausFussLinks"></span>
       <span class="fuss-rechts">
-        <span class="haus-fuss-spiel" id="hausFussSpiel"></span>
         <button class="textbtn blau verborgen" type="button" id="hausVorbereitungDruck">Vorbereitung drucken</button>
         
         <button class="textbtn blau verborgen" type="button" id="hausEntscheidungDruck">Entscheidung drucken</button>
@@ -2584,6 +2761,10 @@
   </dialog>
 
   
+  
+  <dialog class="vorschau-dialog" id="gespraechDialog" aria-labelledby="gespraechDialogTitel">
+    <div id="gespraechDialogInhalt"></div>
+  </dialog>
   <dialog class="vorschau-dialog" id="hausAbschlussDialog" aria-labelledby="hausAbschlussTitel">
     <div id="hausAbschlussInhalt"></div>
   </dialog>
@@ -2946,6 +3127,7 @@
     if (!v) return null;
     const alt = v[feld];
     v[feld] = wert;
+    if (alt !== wert && (feld === 'entscheidung' || feld === 'leitung')) delete v.gespraechOffen;                             
     return historieFortschreiben(v, feld, alt, wert, heute);
   }
 
@@ -3153,6 +3335,12 @@
                                                                              
                                                                       
                                       
+                                                                             
+                                                                               
+                                                                             
+                                                                        
+  const ZUSATZFELDER = ['erzaehlung', 'modaBund', 'modaFoederal'];
+
   function istPlatzhalter(v) {
     if (!v) return false;
     const leer = feld => String(v[feld] || '').trim() === '';
@@ -3160,7 +3348,7 @@
       'bmWarum', 'hinweis', 'link', 'koavZeile', 'rollenFehlen', 'chanceKonkret', 'pflichtKonkret', 'zusageKonkret', 'schadenKonkret', 'klaerungKonkret'];
     const gewaehltFelder = ['ziel', 'reichweite', 'wirkungAb', 'ruhen', 'laeuft'];
     return leereFelder.every(leer) && gewaehltFelder.every(feld => v[feld] === WAEHLEN) && v.leitung === 'offen' && v.koav !== true && v.gesetz !== true
-      && !themenListe(v).length;
+      && !themenListe(v).length && ZUSATZFELDER.every(leer);
   }
 
                                                                          
@@ -4235,7 +4423,10 @@
                                                                         
                                                                          
                     
-  const SCHEMAVERSION = '9';
+                                                                              
+                                                                         
+                                                                 
+  const SCHEMAVERSION = '10';
 
   function exportDatum(zeitpunkt) {
     const datum = zeitpunkt === undefined ? new Date() : new Date(zeitpunkt);
@@ -4420,6 +4611,13 @@
             if (JSON.stringify(x[feld]) !== JSON.stringify(e[feld])) geaendert = true;
             x[feld] = e[feld];
           });
+                                                                            
+                                   
+          ZUSATZFELDER.forEach(feld => {
+            if (!(feld in e) || (x[feld] || '') === (e[feld] || '')) return;
+            geaendert = true;
+            x[feld] = e[feld];
+          });
           if (geaendert) bericht.aktualisiert.push(e.name); else bericht.unveraendert += 1;
         }
                                                                               
@@ -4446,6 +4644,7 @@
       const neuId = freieVorhabenId(stand.vorhaben);
       const neuesV = neuesVorhaben(neuId, e.name);
       STECKBRIEFFELDER.forEach(feld => { if (!AUSGENOMMEN.includes(feld)) neuesV[feld] = e[feld]; });
+      ZUSATZFELDER.forEach(feld => { if (feld in e) neuesV[feld] = e[feld]; });
       if (kennungGueltig(e.kennung)) neuesV.kennung = e.kennung;
       stand.vorhaben.push(neuesV);
       zuordnung[roh.id] = neuId;
@@ -5173,10 +5372,99 @@
       });
   }
 
+                                                                      
+                                                                             
+                                                                              
+                                                                              
+                                                                           
+                                                                           
+  const spJaNein = wahr => (wahr ? 'ja' : 'nein');
+  const SP_SPALTEN = [
+    { name: 'Wirkungsfeld', art: 'text', wert: v => (v.ziel && v.ziel !== WAEHLEN ? String(v.ziel) : '') },
+    { name: 'Erzaehlung', art: 'mehrzeilig', wert: v => String(v.erzaehlung || '').trim() },
+    { name: 'KoaV', art: 'text', wert: v => spJaNein(v.koav === true) },
+    { name: 'KoaVZeile', art: 'text', wert: v => (v.koav === true ? String(v.koavZeile || '').trim() : '') },
+    { name: 'Gesetz', art: 'text', wert: v => spJaNein(v.gesetz === true) },
+    { name: 'ModaBund', art: 'text', wert: v => spJaNein(v.modaBund === true) },
+    { name: 'ModaFoederal', art: 'text', wert: v => spJaNein(v.modaFoederal === true) },
+    { name: 'StartMonat', art: 'text' },
+    { name: 'EndeMonat', art: 'text' },
+    { name: 'Typ', art: 'text' },
+    { name: 'Programm', art: 'text' },
+    { name: 'Wirkungsbeschreibung', art: 'mehrzeilig' }
+  ];
+  const spIstNeueSpalte = name => SP_SPALTEN.some(spalte => spalte.name === name);
+
+                                                                         
+                                                                             
+                                                                       
+                                                                         
+                                 
+  const SP_SPALTEN_GUELTIG = 10 * 60 * 1000;
+  const spSpaltenAblage = {};
+  const spSpaltenSchluessel = (site, titel) => site + '|' + titel;
+  function spaltenVergessen(site, titel) {
+    if (site === undefined) { Object.keys(spSpaltenAblage).forEach(k => { delete spSpaltenAblage[k]; }); return; }
+    delete spSpaltenAblage[spSpaltenSchluessel(site, titel)];
+  }
+  function spaltenHolen(hole, site, titel) {
+    const schluessel = spSpaltenSchluessel(site, titel);
+    const gemerkt = spSpaltenAblage[schluessel];
+    if (gemerkt && Date.now() - gemerkt.zeit < SP_SPALTEN_GUELTIG) return Promise.resolve(gemerkt.namen);
+    return Promise.resolve()
+      .then(() => hole(spListenUrl(site, titel) + '/fields?$select=InternalName', { headers: spKopfLesen(), credentials: 'same-origin' }))
+      .then(antwort => {
+        if (!antwort.ok) throw new Error('Spalten ' + antwort.status);
+        return antwort.json();
+      })
+      .then(d => {
+        const namen = new Set(d.d.results.map(feld => feld.InternalName).filter(spIstNeueSpalte));
+        spSpaltenAblage[schluessel] = { namen: namen, zeit: Date.now() };
+        return namen;
+      })
+      .catch(() => new Set());
+  }
+
+                                                                          
+                                                                           
+                                   
+                                                                            
+                                                                        
+                                                                             
+                                                                              
+                                                                            
+                                                              
+                                                                        
+  function spMitSpalten(hole, site, titel, bauen, senden) {
+    return spaltenHolen(hole, site, titel).then(spalten => {
+      const koerper = bauen(spalten);
+      const mitNeuen = Object.keys(koerper).some(spIstNeueSpalte);
+      const nochmal = () => {
+        spaltenVergessen(site, titel);
+        return spaltenHolen(hole, site, titel).then(frisch => {
+          const gleich = frisch.size === spalten.size && Array.from(frisch).every(name => spalten.has(name));
+          if (!gleich) return senden(bauen(frisch));
+          const keine = new Set();
+          spSpaltenAblage[spSpaltenSchluessel(site, titel)] = { namen: keine, zeit: Date.now() };
+          return senden(bauen(keine));
+        });
+      };
+      return senden(koerper).then(
+        antwort => (mitNeuen && antwort && antwort.status === 400 ? nochmal() : antwort),
+        fehler => {
+          if (mitNeuen && / 400$/.test(String(fehler && fehler.message))) return nochmal();
+          throw fehler;
+        }
+      );
+    });
+  }
+
                                                                              
                                                                             
-  function eintragAusVorhaben(v, alle, typ) {
-    return {
+                                                                             
+                                               
+  function eintragAusVorhaben(v, alle, typ, spalten) {
+    const eintrag = {
       '__metadata': { 'type': typ },
       'Title': String(v.name || '').slice(0, 255) || '(ohne Namen)',
       'Kennung': String(v.kennung || ''),
@@ -5187,6 +5475,10 @@
       'Stand': JSON.stringify(v),
       'Schemaversion': SP_SCHEMAVERSION
     };
+    if (spalten) {
+      SP_SPALTEN.forEach(spalte => { if (spalte.wert && spalten.has(spalte.name)) eintrag[spalte.name] = spalte.wert(v); });
+    }
+    return eintrag;
   }
 
   function sonderText(stand) {
@@ -5294,8 +5586,10 @@
       const eintrag = (gelesen.eintraege || []).find(e => e.kennung === kennung);
       if (!v || !eintrag) throw new Error('Vorhaben nicht in der Liste');
       anwenden(v);
-      const koerper = eintragAusVorhaben(v, gelesen.stand.vorhaben, typ);
-      return eintragAendern(hole, site, titel, eintrag.id, eintrag.etag, digest, koerper).then(antwort => {
+      return spMitSpalten(hole, site, titel,
+        spalten => eintragAusVorhaben(v, gelesen.stand.vorhaben, typ, spalten),
+        koerper => eintragAendern(hole, site, titel, eintrag.id, eintrag.etag, digest, koerper)
+      ).then(antwort => {
         if (antwort.status === 412 && !zweiterVersuch) {
           return fremdVorhabenSchreiben(hole, site, titel, kennung, digest, anwenden, typ, true);
         }
@@ -5375,6 +5669,144 @@
           return { ok: true, titel: titel, fehler: '' };
         });
     }).catch(fehler => ({ ok: false, titel: titel, fehler: String((fehler && fehler.message) || fehler) }));
+  }
+
+                                                                          
+                                                                              
+                                                                         
+                                                                         
+                                                                            
+                                                                          
+                                                               
+  const LP_LISTE = 'Leitungsportfolio';
+  const LP_SPALTEN = ['Kennung', 'Abteilung', 'ImLeitungsportfolio', 'Seit', 'Festgehalten'].map(name => ({ name: name, art: 'text' }));
+                                                  
+  function lpTag(zeitpunkt) {
+    const d = new Date(String(zeitpunkt || ''));
+    if (!Number.isFinite(d.getTime())) return '';
+    const zwei = n => String(n).padStart(2, '0');
+    return d.getFullYear() + '-' + zwei(d.getMonth() + 1) + '-' + zwei(d.getDate());
+  }
+                                                                 
+                                                                             
+                                                                           
+                                                                             
+                                                                      
+                                                                             
+                                                                     
+                                                                             
+                                                                          
+                                                                             
+                           
+  function lpZeilenPlan(zeilen, staende, anderswo) {
+    const woanders = new Set(anderswo || []);
+    const dabei = new Map();
+    const heute = new Map();
+    (staende || []).forEach(s => {
+      dabei.set(s.kuerzel, s.stand);
+      (s.stand.vorhaben || []).forEach(v => {
+        if (!v.kennung) return;
+        const alt = heute.get(v.kennung);
+        const folge = alt ? String(s.stand.zeitpunkt).localeCompare(String(alt.stand.zeitpunkt)) : 1;
+        if (folge > 0 || (folge === 0 && v.nominiert && !alt.nominiert)) {
+          heute.set(v.kennung, { nominiert: v.nominiert === true, name: v.name, kuerzel: s.kuerzel, stand: s.stand });
+        }
+      });
+    });
+    const titelVon = name => String(name || '').trim().slice(0, 255).trim() || '(ohne Namen)';
+    const wechsel = (wert, stand) => ({ ImLeitungsportfolio: wert, Seit: lpTag(stand.zeitpunkt), Festgehalten: String(stand.name || '').slice(0, 255) });
+    const schritte = [];
+    const mitZeile = new Set();
+                                                                            
+    (zeilen || []).forEach(z => {
+      const kennung = String(z.Kennung || '');
+      const v = heute.get(kennung);
+      const drin = String(z.ImLeitungsportfolio || '').trim() === 'ja';
+      mitZeile.add(kennung);
+      if (woanders.has(kennung)) return;
+      let neu = {};
+      if (v && v.nominiert) {
+        if (!drin) neu = wechsel('ja', v.stand);
+        if (String(z.Title || '').trim() !== titelVon(v.name)) neu.Title = titelVon(v.name);
+        if (String(z.Abteilung || '') !== v.kuerzel) neu.Abteilung = v.kuerzel;
+      } else if (drin && (v || dabei.has(z.Abteilung))) {
+        neu = wechsel('nein', v ? v.stand : dabei.get(z.Abteilung));
+      }
+      if (Object.keys(neu).length) {
+        schritte.push({ art: 'aendern', id: z.Id, etag: (z.__metadata && z.__metadata.etag) || '', kennung: kennung,
+          name: v ? titelVon(v.name) : String(z.Title || ''), kuerzel: v ? v.kuerzel : z.Abteilung, neu: neu });
+      }
+    });
+    heute.forEach((v, kennung) => {
+      if (!v.nominiert || mitZeile.has(kennung)) return;
+      schritte.push({ art: 'anlegen', kennung: kennung, name: titelVon(v.name), kuerzel: v.kuerzel,
+        neu: Object.assign({ Title: titelVon(v.name), Kennung: kennung, Abteilung: v.kuerzel }, wechsel('ja', v.stand)) });
+    });
+    return schritte;
+  }
+  function eintragAusLpZeile(schritt, typ) {
+    return Object.assign({ '__metadata': { 'type': typ } }, schritt.neu);
+  }
+                                                                           
+                                                                                 
+  function lpRechte(hole, site) {
+    return hole(site + "/_api/web/lists?$filter=Title eq '" + LP_LISTE + "'&$select=Title,EffectiveBasePermissions", { headers: spKopfLesen(), credentials: 'same-origin' })
+      .then(antwort => {
+        if (!antwort.ok) throw new Error('Listen ' + antwort.status);
+        return antwort.json();
+      })
+      .then(d => {
+        const liste = (d.d.results || []).find(l => l.Title === LP_LISTE);
+        return liste ? { lesen: spDarfLesen(liste.EffectiveBasePermissions), schreiben: spDarfSchreiben(liste.EffectiveBasePermissions) } : null;
+      });
+  }
+  function lpLesen(hole, site) {
+    return hole(spListenUrl(site, LP_LISTE) + '/items?$select=Id,Title,' + LP_SPALTEN.map(s => s.name).join(',') + '&$top=5000', { headers: spKopfLesen(), credentials: 'same-origin' })
+      .then(antwort => {
+        if (!antwort.ok) throw new Error('Lesen ' + antwort.status);
+        return antwort.json();
+      })
+      .then(d => d.d.results || []);
+  }
+                                                                              
+                                                                          
+                                                                       
+                                                                          
+  function lpNachtragen(hole, site, staende, anderswo, digestSichern, melden, zweiterVersuch) {
+    return lpLesen(hole, site).then(zeilen => {
+      const schritte = lpZeilenPlan(zeilen, staende, anderswo);
+      const ergebnis = { geschrieben: 0, offen: 0 };
+      if (!schritte.length) return ergebnis;
+      return listenTypHolen(hole, site, LP_LISTE)
+        .then(typ => schritte.reduce((kette, schritt, i) => kette.then(() => {
+          if (melden) melden(i + 1, schritte.length);
+          return digestSichern().then(digest => (schritt.art === 'anlegen'
+            ? eintragAnlegen(hole, site, LP_LISTE, digest, eintragAusLpZeile(schritt, typ))
+            : eintragAendern(hole, site, LP_LISTE, schritt.id, schritt.etag, digest, eintragAusLpZeile(schritt, typ))
+              .then(antwort => { if (!antwort.ok) throw new Error('Schreiben ' + antwort.status); })));
+        }).then(() => { ergebnis.geschrieben += 1; }, () => { ergebnis.offen += 1; }), Promise.resolve()))
+        .then(() => {
+          if (!ergebnis.offen || zweiterVersuch) return ergebnis;
+          return lpNachtragen(hole, site, staende, anderswo, digestSichern, melden, true)
+            .then(z => ({ geschrieben: ergebnis.geschrieben + z.geschrieben, offen: z.offen }), () => ergebnis);
+        });
+    });
+  }
+                                                                            
+                                                                           
+                                                                       
+  function lpFesthalten(hole, site, staende, anderswo, digestSichern, melden) {
+    if (!(staende || []).length) return Promise.resolve(0);
+    return lpRechte(hole, site).then(rechte => {
+      if (!rechte) return 0;
+      if (!rechte.lesen) return null;
+      if (!rechte.schreiben) return lpLesen(hole, site).then(zeilen => lpZeilenPlan(zeilen, staende, anderswo).length);
+      return lpNachtragen(hole, site, staende, anderswo, digestSichern, melden).then(ergebnis => ergebnis.offen);
+    }).catch(() => null);
+  }
+  function lpOffenSatz(offen) {
+    if (offen === 0) return '';
+    return 'Die Liste „' + LP_LISTE + '“ ist ' + (offen === null ? '' : 'bei ' + offen + ' Vorhaben ') + 'noch nicht nachgetragen.';
   }
 
   function aenderungenSeit(hole, site, titel, seit) {
@@ -5544,12 +5976,14 @@
         const neu = vorbereitet.neu;
         const quelleRest = vorbereitet.quelleRest;
         const zielAlle = zielGelesen.stand.vorhaben.concat([neu]);
-        return eintragAnlegen(hole, site, zielTitel, digest, eintragAusVorhaben(neu, zielAlle, typen.ziel)).then(angelegt => {
+                                                                              
+        const fuerZiel = spalten => eintragAusVorhaben(neu, zielAlle, typen.ziel, spalten);
+        return spMitSpalten(hole, site, zielTitel, fuerZiel, koerper => eintragAnlegen(hole, site, zielTitel, digest, koerper)).then(angelegt => {
           const zielId = angelegt.id;
           neu.id = 'v' + zielId;
                                                                              
                                                               
-          return eintragAendern(hole, site, zielTitel, zielId, angelegt.etag, digest, eintragAusVorhaben(neu, zielAlle, typen.ziel)).then(() => {
+          return spMitSpalten(hole, site, zielTitel, fuerZiel, koerper => eintragAendern(hole, site, zielTitel, zielId, angelegt.etag, digest, koerper)).then(() => {
             const namenSchritt = () => typen.namen
               ? namenPflegen(hole, site, digest, typen.namen, kennung, neu.name, nachKuerzel)
               : Promise.resolve(null);
@@ -5796,16 +6230,21 @@
   function hausFilter(eintraege, wahl) {
     const nurNominierte = !!(wahl && wahl.nurNominierte);
     const abteilung = (wahl && wahl.abteilung) || 'alle';
-                                                                             
+                                                                        
                                                                             
-                                                                  
+                                                                           
+                                                       
     const nurKoav = !!(wahl && wahl.nurKoav);
     const nurGesetz = !!(wahl && wahl.nurGesetz);
+    const nurModaBund = !!(wahl && wahl.nurModaBund);
+    const nurModaFoederal = !!(wahl && wahl.nurModaFoederal);
     return (eintraege || []).filter(e => {
       if (nurNominierte && !e.nominiert) return false;
       if (abteilung !== 'alle' && e.kuerzel !== abteilung) return false;
       if (nurKoav && !(e.v && e.v.koav)) return false;
       if (nurGesetz && !(e.v && e.v.gesetz)) return false;
+      if (nurModaBund && !(e.v && e.v.modaBund)) return false;
+      if (nurModaFoederal && !(e.v && e.v.modaFoederal)) return false;
       return true;
     });
   }
@@ -5829,6 +6268,8 @@
         wartet: meine.filter(e => e.wahl === 'wartet').length,
         eingestellt: meine.filter(e => e.wahl === 'nicht').length,
         offen: meine.filter(e => e.korb === 'offen').length,
+                                                                          
+        gespraechOffen: meine.filter(e => e.v && e.v.gespraechOffen && e.v.gespraechOffen.am).length,
         kapazitaet: kap,
         kurz: kapazitaetKurz(kap, tagesgeschaeftFehlt(liste, zeilen).length > 0)
       };
@@ -6148,9 +6589,13 @@
                                                                   
                                                                            
                                                                              
-      return zeile ? zeile + '\t' + cleanCell(e.seit || '') + '\t' + cleanCell(e.v.zielBisher || '') : '';
+                                                                          
+                                                                            
+                                                                             
+      return zeile ? [zeile, cleanCell(e.seit), cleanCell(e.v.zielBisher),
+        e.v.modaBund ? 'ja' : '', e.v.modaFoederal ? 'ja' : '', cleanCell(e.v.erzaehlung)].join('\t') : '';
     }).filter(Boolean);
-    return [kopf + '\tVeränderung seit letzter Runde\tWirkungsfeld bisher'].concat(koerper).join('\n');
+    return [kopf + '\tVeränderung seit letzter Runde\tWirkungsfeld bisher\tModA Bund\tModA Föderal\tErzählung'].concat(koerper).join('\n');
   }
 
                                                                                   
@@ -6486,7 +6931,21 @@
                                                                                
                                                                              
                                                                         
-                                      
+                                                                         
+                                                                            
+                                                                             
+                                                                          
+  function spielBesprechenLesen(roh) {
+    const marken = {};
+    Object.keys(roh && typeof roh === 'object' ? roh : {}).forEach(kuerzel => {
+      const je = roh[kuerzel];
+      const gesetzt = Object.keys(je && typeof je === 'object' ? je : {}).filter(kennung => je[kennung] === true);
+      if (!gesetzt.length) return;
+      marken[kuerzel] = {};
+      gesetzt.forEach(kennung => { marken[kuerzel][kennung] = true; });
+    });
+    return marken;
+  }
   function spielObjektAufbereiten(roh) {
     if (!roh || typeof roh !== 'object' || !Array.isArray(roh.abteilungen)) return null;
     const abteilungen = roh.abteilungen
@@ -6498,12 +6957,23 @@
         return { kuerzel: kuerzel, name: name, stand: a.stand };
       });
     if (!abteilungen.length) return null;
-    return {
+    const spiel = {
       geladen: String(roh.geladen || ''),
       quelle: roh.quelle === 'liste' ? 'liste' : 'demo',
       aktiv: abteilungen.some(a => a.kuerzel === roh.aktiv) ? roh.aktiv : abteilungen[0].kuerzel,
-      abteilungen: abteilungen
+      abteilungen: abteilungen,
+      besprechen: spielBesprechenLesen(roh.besprechen)
     };
+    if (roh.gespraech && typeof roh.gespraech === 'object') {
+      spiel.gespraech = {
+        begonnen: String(roh.gespraech.begonnen || ''),
+        basis: roh.gespraech.basis && typeof roh.gespraech.basis === 'object' ? roh.gespraech.basis : {},
+        uebernommen: Array.isArray(roh.gespraech.uebernommen) ? roh.gespraech.uebernommen : []
+      };
+                                                                     
+      if (roh.gespraech.konflikte && typeof roh.gespraech.konflikte === 'object') spiel.gespraech.konflikte = roh.gespraech.konflikte;
+    }
+    return spiel;
   }
                                                                           
                                                              
@@ -6524,6 +6994,8 @@
   const SPIEL_DATEI_ART = 'sandbox';
   function spielDatei(spiel, zeitpunkt) {
     const datum = exportDatum(zeitpunkt);
+    const sandbox = { geladen: spiel.geladen, quelle: spiel.quelle, aktiv: spiel.aktiv, abteilungen: spiel.abteilungen, besprechen: spiel.besprechen || {} };
+    if (spiel.gespraech) sandbox.gespraech = spiel.gespraech;
     return {
       metadaten: {
         art: SPIEL_DATEI_ART,
@@ -6532,7 +7004,7 @@
         geladen: String(spiel.geladen || ''),
         quelle: spiel.quelle
       },
-      sandbox: { geladen: spiel.geladen, quelle: spiel.quelle, aktiv: spiel.aktiv, abteilungen: spiel.abteilungen }
+      sandbox: sandbox
     };
   }
                                                                          
@@ -6560,6 +7032,215 @@
     return { spiel: spiel };
   }
                  
+
+                                            
+                                                                      
+                                                                        
+                                                                        
+                                                                           
+                                                                          
+                                                                  
+                                                             
+                                                                         
+                                                               
+  function gespraechWerte(v) {
+    const text = wert => String(wert || '').trim();
+    return {
+      entscheidung: (v && v.entscheidung) || 'offen',
+      leitung: (v && v.leitung) || 'offen',
+      zurueckgestellt: istZurueckgestellt(v),
+      bedingung: text(v && v.bedingung),
+      begruendung: text(v && v.begruendung),
+      bmWarum: text(v && v.bmWarum),
+      gespraechOffen: !!(v && v.gespraechOffen && v.gespraechOffen.am)
+    };
+  }
+  const GESPRAECH_SAETZE = ['bedingung', 'begruendung', 'bmWarum'];
+  function gespraechGleich(a, b) {
+    return Object.keys(gespraechWerte(null)).every(feld => a[feld] === b[feld]);
+  }
+  const gespraechNominiert = w => IST_NOMINIERT(w.leitung) && !w.zurueckgestellt;
+
+                                                                       
+  function gespraechLage(w) {
+    const teile = [ENTSCHEIDUNG[w.entscheidung] || ENTSCHEIDUNG.offen];
+    if (IST_NOMINIERT(w.leitung)) teile.push(w.zurueckgestellt ? HISTORIE_WORT.zurueckgestellt : 'nominiert');
+    if (w.gespraechOffen) teile.push('offen aus dem Gespräch');
+    return teile.join(', ');
+  }
+
+                                                                       
+                                                                             
+                                                                            
+                                        
+  function gespraechZeilen(von, nach) {
+    const zeilen = [];
+    const wort = w => ENTSCHEIDUNG[w.entscheidung] || ENTSCHEIDUNG.offen;
+    if (von.entscheidung !== nach.entscheidung) zeilen.push(wort(nach) + ' (vorher ' + wort(von) + ')');
+    if (gespraechNominiert(nach) && !gespraechNominiert(von)) zeilen.push(HISTORIE_WORT.nominiert);
+    else if (nach.zurueckgestellt && !von.zurueckgestellt) zeilen.push(HISTORIE_WORT.zurueckgestellt);
+    else if (von.leitung !== nach.leitung) {
+      if (IST_NOMINIERT(von.leitung)) zeilen.push(HISTORIE_WORT['nominierung-zurueckgenommen']);
+      else zeilen.push(nach.leitung === 'keine' ? 'nicht nominiert (vorher noch offen)' : 'Nominierung wieder offen');
+    }
+    if (von.gespraechOffen !== nach.gespraechOffen) zeilen.push(nach.gespraechOffen ? 'offen aus dem Gespräch' : 'nicht mehr offen');
+    const saetze = GESPRAECH_SAETZE.filter(feld => von[feld] !== nach[feld]);
+    if (!zeilen.length && saetze.length) zeilen.push(saetze.some(feld => nach[feld]) ? 'Satz ergänzt' : 'Satz gestrichen');
+    return zeilen;
+  }
+
+                                                                              
+                                                                     
+  function gespraechSatz(nach, ziel) {
+    const saetze = [];
+    const feld = nach.entscheidung === 'wartet' ? 'bedingung' : nach.entscheidung === 'nicht' ? 'begruendung' : '';
+    if (feld && ('entscheidung' in ziel || feld in ziel)) saetze.push(nach[feld]);
+    if (gespraechNominiert(nach) && ('leitung' in ziel || 'zurueckgestellt' in ziel || 'bmWarum' in ziel)) saetze.push(nach.bmWarum);
+    return saetze.filter(Boolean).join(' ');
+  }
+
+                                                                              
+                                                                         
+                                                                          
+                                                                       
+                                                                    
+                                                                  
+                                                                   
+                                                                  
+                                                                          
+  function gespraechPlan(basis, arbeit, frisch, marken) {
+    const stehtInListe = {};
+    (frisch || []).forEach(v => { stehtInListe[v.kennung] = v; });
+    const eintraege = [];
+    const markiertOhne = [];
+    (arbeit || []).forEach(v => {
+      const text = (basis || {})[v.kennung];
+      if (!text) return;
+      const von = gespraechWerte(JSON.parse(text));
+      const nach = gespraechWerte(v);
+      if (gespraechGleich(von, nach)) {
+        if (marken && marken[v.kennung] && !nach.gespraechOffen) markiertOhne.push(v.name);
+        return;
+      }
+      const ziel = {};
+      Object.keys(nach).forEach(feld => { if (von[feld] !== nach[feld]) ziel[feld] = nach[feld]; });
+      const inListe = stehtInListe[v.kennung];
+      const jetzt = inListe ? gespraechWerte(inListe) : null;
+      const status = !jetzt ? 'fehlt'
+        : gespraechGleich(jetzt, von) ? 'ok'
+        : Object.keys(ziel).every(feld => jetzt[feld] === ziel[feld]) ? 'schonSo'
+        : 'konflikt';
+      eintraege.push({
+        kennung: v.kennung,
+        name: (inListe || v).name,
+        ziel: ziel,
+        zeilen: gespraechZeilen(von, nach),
+        satz: gespraechSatz(nach, ziel),
+        offen: ziel.gespraechOffen === true,
+        status: status,
+        listeJetzt: jetzt ? gespraechLage(jetzt) : '',
+        imGespraech: gespraechLage(nach),
+                                                                     
+                                                                     
+        gezeigt: jetzt
+      });
+    });
+    return {
+      eintraege: eintraege,
+      neuInListe: (frisch || []).filter(v => !(basis || {})[v.kennung]).map(v => v.name),
+      markiertOhne: markiertOhne
+    };
+  }
+
+                                                                            
+                                                                             
+                                                                              
+                                                                       
+  function gespraechZielAnwenden(v, ziel, heute) {
+    if (!v || !ziel) return v;
+    if ('entscheidung' in ziel) feldSetzen(v, 'entscheidung', ziel.entscheidung, heute);
+    if ('leitung' in ziel || ziel.zurueckgestellt === false) {
+      nominierungSetzen(v, 'leitung' in ziel ? ziel.leitung : v.leitung, heute);
+    }
+    GESPRAECH_SAETZE.forEach(feld => { if (feld in ziel) v[feld] = ziel[feld]; });
+    if (ziel.gespraechOffen === true) v.gespraechOffen = { am: heuteTag(heute) };
+    else if (ziel.gespraechOffen === false) delete v.gespraechOffen;
+    return v;
+  }
+
+                                                                         
+                                                                           
+                                                     
+  const GESPRAECH_DATEI_ART = 'gespraech';
+  function gespraechDatei(abteilung, marken, quelle, zeitpunkt) {
+    const datum = exportDatum(zeitpunkt);
+    return {
+      metadaten: {
+        art: GESPRAECH_DATEI_ART,
+        exportzeitpunkt: datum ? datum.toISOString() : '',
+        schemaversion: SCHEMAVERSION,
+        quelle: quelle === 'liste' ? 'liste' : 'demo',
+        kuerzel: abteilung.kuerzel,
+        abteilung: abteilung.name
+      },
+      besprechen: ((abteilung.stand && abteilung.stand.vorhaben) || [])
+        .filter(v => marken && marken[v.kennung])
+        .map(v => ({ kennung: v.kennung, name: v.name }))
+    };
+  }
+                                                                    
+  function gespraechDateiname(kuerzel, zeitpunkt) {
+    const kurz = String(kuerzel || '').replace(/[^0-9A-Za-zÄÖÜäöüß-]+/g, '-');
+    const anfang = 'gespraech' + (kurz ? '_' + kurz : '');
+    const datum = exportDatum(zeitpunkt);
+    if (!datum) return anfang + '.json';
+    const zwei = n => String(n).padStart(2, '0');
+    return anfang + '_' + datum.getFullYear() + '-' + zwei(datum.getMonth() + 1) + '-' + zwei(datum.getDate())
+      + '_' + zwei(datum.getHours()) + zwei(datum.getMinutes()) + '.json';
+  }
+                                                                           
+                                                              
+  const GESPRAECH_AUS_DEMO = 'Diese Vorbereitung stammt aus der Demo, nicht aus den Listen.';
+  function gespraechAusDatei(text, kuerzelErwartet, quelleErwartet) {
+    let json;
+    try { json = JSON.parse(String(text || '')); } catch (fehler) { return { fehler: 'Die Datei ist kein gültiges JSON.' }; }
+    const meta = (json && json.metadaten) || {};
+    if (meta.art !== GESPRAECH_DATEI_ART || !Array.isArray(json.besprechen)) {
+      return { fehler: 'Das ist keine Vorbereitung für ein Gespräch.' };
+    }
+    if (kuerzelErwartet !== null && String(meta.kuerzel || '') !== String(kuerzelErwartet || '')) {
+      return { fehler: 'Diese Vorbereitung gehört zu Abteilung ' + String(meta.kuerzel || '?') + ', nicht zu Abteilung ' + kuerzelErwartet + '.' };
+    }
+    if (quelleErwartet && meta.quelle !== quelleErwartet) {
+      return { fehler: GESPRAECH_AUS_DEMO };
+    }
+    return {
+      kuerzel: String(meta.kuerzel || ''),
+      besprechen: json.besprechen.filter(m => m && m.kennung)
+        .map(m => ({ kennung: String(m.kennung), name: String(m.name || '') }))
+    };
+  }
+                                                                             
+                                                         
+  function gespraechMarkenZuordnen(marken, vorhaben) {
+    const bekannt = new Set((vorhaben || []).map(v => v.kennung));
+    const gesetzt = {};
+    const fehlen = [];
+    (marken || []).forEach(m => {
+      if (bekannt.has(m.kennung)) gesetzt[m.kennung] = true;
+      else fehlen.push(m.name || m.kennung);
+    });
+    return { gesetzt: gesetzt, fehlen: fehlen };
+  }
+                                                                
+  function gespraechGeladenText(abteilung, zugeordnet) {
+    const n = Object.keys(zugeordnet.gesetzt).length;
+    const weg = zugeordnet.fehlen;
+    return (n ? n + (n === 1 ? ' Markierung' : ' Markierungen') + ' für ' + abteilung + ' geladen.'
+      : 'In der Datei steht keine Markierung, die es in ' + abteilung + ' noch gibt.')
+      + (!weg.length ? '' : ' ' + (weg.length === 1 ? '1 markiertes Vorhaben gibt' : weg.length + ' markierte Vorhaben gibt') + ' es in der Liste nicht mehr: ' + weg.join(', ') + '.');
+  }
+                     
 
   const SPEICHER = 'portfolio-prio-v3';
   const SPEICHER_V2 = 'portfolio-prio-v2';
@@ -6888,6 +7569,20 @@
                                                                             
                                                                             
   const spielModus = /(^|[?&])spiel(=|&|$)/.test(spOrt().search || '');
+                                                                            
+                                                                            
+                                                       
+  const spielLink = (() => {
+    const treffer = /[?&]spiel=([^&]*)/.exec(spOrt().search || '');
+    try { return treffer ? decodeURIComponent(treffer[1]).trim() : ''; } catch (fehler) { return ''; }
+  })();
+                                                                       
+                                                                    
+  const gespraechModus = /(^|[?&])gespraech(=|&|$)/.test(spOrt().search || '');
+  const gespraechLink = (() => {
+    const treffer = /[?&]gespraech=([^&]*)/.exec(spOrt().search || '');
+    try { return treffer ? decodeURIComponent(treffer[1]).trim() : ''; } catch (fehler) { return ''; }
+  })();
   const SPIEL = SPEICHER + '-spiel';
   let spSite = null;                                          
                                                                                 
@@ -6896,10 +7591,19 @@
                                                                        
                                                                         
                                                                 
-  function spielSchluessel() {
-    if (!spSite) return SPIEL;
+  function sandboxSchluessel() {
+    return SPIEL + spielOrtsteil();
+  }
+  function spielOrtsteil() {
+    if (!spSite) return '';
     const pfad = String(spSite).replace(/^[a-z]+:\/\/[^/]*/i, '').replace(/\/+$/, '');
-    return SPIEL + ':' + (pfad || '/');
+    return ':' + (pfad || '/');
+  }
+                                                                              
+                                                             
+  function spielSchluessel() {
+    if (!gespraechModus) return sandboxSchluessel();
+    return SPEICHER + '-gespraech' + spielOrtsteil() + ':' + (gespraechAbt ? gespraechAbt.kuerzel : gespraechLink);
   }
   let spListe = null;                                               
   let spListen = [];                                              
@@ -7139,15 +7843,21 @@
     });
   }
 
+                                                                             
+  function spVorhabenAnlegen(v, alle, digest) {
+    return spMitSpalten(spHole, spSite, spListe.titel,
+      spalten => eintragAusVorhaben(v, alle, spTyp, spalten),
+      koerper => eintragAnlegen(spHole, spSite, spListe.titel, digest, koerper));
+  }
+
   function spEintragSchreiben(aenderung, digest) {
     const eintrag = spEintraege[aenderung.kennung];
-    const koerper = eintragAusVorhaben(aenderung.vorhaben, S.vorhaben, spTyp);
     if (!eintrag) {
                                                                                 
                                                                                
                                                                               
       const alteId = aenderung.vorhaben.id;
-      return eintragAnlegen(spHole, spSite, spListe.titel, digest, eintragAusVorhaben(vorhabenFuerListe(aenderung.vorhaben, S.vorhaben), S.vorhaben, spTyp)).then(erg => {
+      return spVorhabenAnlegen(vorhabenFuerListe(aenderung.vorhaben, S.vorhaben), S.vorhaben, digest).then(erg => {
         aenderung.vorhaben.id = 'v' + erg.id;
         if (alteId !== aenderung.vorhaben.id) {
                                                                            
@@ -7167,7 +7877,10 @@
         return spNamenPflegen(aenderung.vorhaben, digest);
       });
     }
-    return eintragAendern(spHole, spSite, spListe.titel, eintrag.id, eintrag.etag, digest, koerper).then(antwort => {
+    return spMitSpalten(spHole, spSite, spListe.titel,
+      spalten => eintragAusVorhaben(aenderung.vorhaben, S.vorhaben, spTyp, spalten),
+      koerper => eintragAendern(spHole, spSite, spListe.titel, eintrag.id, eintrag.etag, digest, koerper)
+    ).then(antwort => {
       if (antwort.status === 412) return spKonflikt(aenderung.kennung, eintrag);
       if (antwort.status === 404) {
                                                                                 
@@ -7303,7 +8016,7 @@
     const v = neuesVorhaben('v0', name);
     kennungenErgaenzen(S.vorhaben.concat([v]));
     return spDigestSichern()
-      .then(digest => eintragAnlegen(spHole, spSite, spListe.titel, digest, eintragAusVorhaben(v, S.vorhaben.concat([v]), spTyp))
+      .then(digest => spVorhabenAnlegen(v, S.vorhaben.concat([v]), digest)
         .then(erg => {
           v.id = 'v' + erg.id;
           S.vorhaben.push(v);
@@ -7355,7 +8068,7 @@
                                                                             
                                                                 
         kette = kette
-          .then(() => eintragAnlegen(spHole, spSite, spListe.titel, digest, eintragAusVorhaben(vorhabenFuerListe(v, S.vorhaben), S.vorhaben, spTyp))
+          .then(() => spVorhabenAnlegen(vorhabenFuerListe(v, S.vorhaben), S.vorhaben, digest)
             .then(erg => {
               umbenannt[v.id] = 'v' + erg.id;
               v.id = 'v' + erg.id;
@@ -7549,7 +8262,9 @@
                                                             
                                                                        
                                                                            
-                                                  
+                                                                              
+                                                                            
+                                                                          
   const SPIEL_TITEL = 'Portfolio-Steuerung · Sandbox';
   const SPIEL_WARUM = 'Vorauswahl der Hausleitung';
   const SPIEL_OHNE_RECHT = 'Die Sandbox steht Personen offen, die Vorhaben-Listen bearbeiten dürfen.';
@@ -7559,7 +8274,9 @@
   let spielGesperrt = false;                                                  
 
   function spielTitelSetzen() {
-    document.title = SPIEL_TITEL;
+    const titelText = gespraechModus ? 'Portfolio-Steuerung · Gespräch' : SPIEL_TITEL;
+    document.title = titelText;
+    if (gespraechModus) document.body.classList.add('gespraech');
                                                                                 
     document.body.classList.add('spiel');
                                                                              
@@ -7568,9 +8285,9 @@
     try {
       if (location.protocol !== 'about:' || window.parent === window) return;
       const eltern = window.parent.document;
-      eltern.title = SPIEL_TITEL;
+      eltern.title = titelText;
       const titel = eltern.querySelector('title');
-      if (titel) new MutationObserver(() => { if (eltern.title !== SPIEL_TITEL) eltern.title = SPIEL_TITEL; })
+      if (titel) new MutationObserver(() => { if (eltern.title !== titelText) eltern.title = titelText; })
         .observe(titel, { childList: true, characterData: true, subtree: true });
     } catch (fehler) {                                                     }
   }
@@ -7583,6 +8300,7 @@
       el.className = 'sync-hinweis sync-oben';
       document.body.insertBefore(el, document.body.firstChild);
     }
+    if (gespraechModus && !text && gespraechAbt) { gespraechLeisteZeigen(el); return; }
     if (text || !spiel) { el.textContent = text || ''; return; }
     const d = new Date(spiel.geladen);
     const wann = d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' }) + ', '
@@ -7602,6 +8320,8 @@
       + '<div class="spiel-menue-liste" id="spielMenueListe" role="menu" aria-label="Spielstand">'
       + '<button class="spiel-menue-eintrag" type="button" role="menuitem" id="spielSichern">Als Datei sichern</button>'
       + '<button class="spiel-menue-eintrag" type="button" role="menuitem" id="spielLaden">Aus Datei laden</button>'
+      + '<button class="spiel-menue-eintrag" type="button" role="menuitem" id="spielMarkenSichern">Markierungen für Abteilung ' + esc(spiel.aktiv) + ' sichern</button>'
+      + '<button class="spiel-menue-eintrag" type="button" role="menuitem" id="spielGespraech">Gespräch mit Abteilung ' + esc(spiel.aktiv) + ' öffnen</button>'
       + '<span class="spiel-menue-trenn" aria-hidden="true"></span>'
       + '<button class="spiel-menue-eintrag" type="button" role="menuitem" id="spielNeuLaden">Von vorn mit dem aktuellen Stand</button>'
       + '</div></span>'
@@ -7612,6 +8332,11 @@
     });
     document.getElementById('spielMenueListe').addEventListener('click', () => spielMenueSchalten(false));
     document.getElementById('spielSichern').addEventListener('click', spielSichern);
+    document.getElementById('spielMarkenSichern').addEventListener('click', gespraechMarkenSichern);
+    document.getElementById('spielGespraech').addEventListener('click', () => {
+      const adresse = String(spOrt().href || '').split(/[?#]/)[0] + '?gespraech=' + encodeURIComponent(spiel.aktiv);
+      window.open(adresse, '_blank', 'noopener');
+    });
     document.getElementById('spielLaden').addEventListener('click', () => document.getElementById('spielDatei').click());
     document.getElementById('spielDatei').addEventListener('change', event => {
       const datei = event.target.files && event.target.files[0];
@@ -7653,6 +8378,7 @@
   }
   function spielAblegen() {
     if (!spiel) return;
+    if (gespraechModus) gespraechKnopfZeigen();
     try {
       localStorage.setItem(spielSchluessel(), JSON.stringify(spiel));
     } catch (fehler) {
@@ -7716,11 +8442,20 @@
   }
                                                                  
                                                                          
-  function spielAusDemo() {
-    const basis = beispieldaten();
-    const abteilungen = [{ kuerzel: hausKuerzel(basis.abteilung), name: basis.abteilung, stand: hausStandAufbereiten(basis) }]
+  function spielDemoAbteilungen() {
+    let basis = beispieldaten();
+                                                                              
+                                                                            
+                                                                             
+                                                                           
+    let text = JSON.stringify(basis);
+    basis.vorhaben.forEach((v, i) => { text = text.split(v.kennung).join(hausDemoKennung(hausKuerzel(basis.abteilung), i + 1)); });
+    basis = JSON.parse(text);
+    return [{ kuerzel: hausKuerzel(basis.abteilung), name: basis.abteilung, stand: hausStandAufbereiten(basis) }]
       .concat(hausDemoAus(beispieldaten()).map(d => ({ kuerzel: d.kuerzel, name: d.name, stand: hausStandAufbereiten(d.stand) })));
-    return spielNeuAnlegen(abteilungen, 'demo');
+  }
+  function spielAusDemo() {
+    return spielNeuAnlegen(spielDemoAbteilungen(), 'demo');
   }
 
                                                                          
@@ -7761,16 +8496,40 @@
   function spielNeuLadenFragen() {
     if (!spiel) return;
     const tag = new Date(spiel.geladen).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' });
-    if (!confirm('Der Spielstand vom ' + tag + ' wird verworfen. Die Sandbox beginnt von vorn mit dem gemeinsamen Stand von jetzt.')) return;
+    if (!confirm('Der Spielstand vom ' + tag + ' wird verworfen. Die Sandbox beginnt von vorn mit dem gemeinsamen Stand von jetzt. Die Markierungen bleiben.')) return;
+    const marken = spiel.besprechen;
     const neu = spiel.quelle === 'liste' && spSite ? spielAusListen() : Promise.resolve(spielAusDemo());
     neu.then(gut => {
       if (!gut) { spielSperren(SPIEL_NICHT_LESBAR); return; }
+      spiel.besprechen = marken;
+      spielAblegen();
       hausAuswahl = {};
       hausSchreib(HAUS_AUSWAHL, hausAuswahl);
-      spielLeisteZeigen();
       spielNachWechsel();
     }).catch(() => spielSperren(SPIEL_NICHT_LESBAR));
   }
+                                                                          
+                                                                        
+                                                                       
+  function gespraechMarken() {
+    return (spiel && spiel.besprechen && spiel.besprechen[spiel.aktiv]) || {};
+  }
+  function gespraechMarkieren(v, an) {
+    if (!spiel) return;
+    const marken = Object.assign({}, gespraechMarken());
+    if (an) marken[v.kennung] = true; else delete marken[v.kennung];
+    spiel.besprechen = Object.assign({}, spiel.besprechen, { [spiel.aktiv]: marken });
+    spielAblegen();
+  }
+                                                                          
+  function gespraechMarkenSichern() {
+    const abteilung = spiel && spiel.abteilungen.find(a => a.kuerzel === spiel.aktiv);
+    if (!abteilung) return;
+    const zeitpunkt = new Date();
+    herunterladen(JSON.stringify(gespraechDatei(abteilung, gespraechMarken(), spiel.quelle, zeitpunkt), null, 2),
+      gespraechDateiname(abteilung.kuerzel, zeitpunkt), 'application/json');
+  }
+
                                                                            
                                                                             
                                                                            
@@ -7781,8 +8540,33 @@
     const zeitpunkt = new Date();
     herunterladen(JSON.stringify(spielDatei(spiel, zeitpunkt), null, 2), spielDateiname(zeitpunkt), 'application/json');
   }
+                                                                     
+                                                                        
+                                                                  
+                                    
+  function gespraechMarkenLaden(vorbereitung) {
+    const abteilung = spiel.abteilungen.find(a => a.kuerzel === vorbereitung.kuerzel);
+    if (!abteilung) {
+      syncHinweisZeigen('Die Markierungen sind für Abteilung ' + vorbereitung.kuerzel + '. Die gibt es in dieser Sandbox nicht.', 12000);
+      return false;
+    }
+    const zugeordnet = gespraechMarkenZuordnen(vorbereitung.besprechen, abteilung.stand.vorhaben);
+    spielAktivSetzen(abteilung.kuerzel);
+    spiel.besprechen = Object.assign({}, spiel.besprechen, { [abteilung.kuerzel]: Object.assign({}, gespraechMarken(), zugeordnet.gesetzt) });
+    spielAblegen();
+    ansicht = 'priorisieren';
+    sicht = 'portfolio';
+    spielNachWechsel();
+    syncHinweisZeigen(gespraechGeladenText('Abteilung ' + abteilung.kuerzel, zugeordnet), 12000);
+    return true;
+  }
   function spielDateiUebernehmen(text, dateiname) {
     if (!spiel) return false;
+                                                                          
+                                                                 
+    const vorbereitung = gespraechAusDatei(text, null, spiel.quelle === 'liste' ? 'liste' : null);
+    if (vorbereitung.besprechen) return gespraechMarkenLaden(vorbereitung);
+    if (vorbereitung.fehler === GESPRAECH_AUS_DEMO) { syncHinweisZeigen((dateiname ? dateiname + ': ' : '') + vorbereitung.fehler, 12000); return false; }
     const ergebnis = spielAusDatei(text, spiel.quelle === 'liste' ? 'liste' : null);
     if (ergebnis.fehler) { syncHinweisZeigen((dateiname ? dateiname + ': ' : '') + ergebnis.fehler, 12000); return false; }
     if (!confirm('Der aktuelle Spielstand wird durch den aus der Datei ersetzt' + (dateiname ? ' (' + dateiname + ')' : '') + '.')) return false;
@@ -7790,7 +8574,6 @@
     spielAblegen();
     hausAuswahl = {};
     hausSchreib(HAUS_AUSWAHL, hausAuswahl);
-    spielLeisteZeigen();
     spielNachWechsel();
     return true;
   }
@@ -7798,6 +8581,8 @@
                                                                        
                         
   function spielNachWechsel() {
+                                                                     
+    spielLeisteZeigen();
     seitZustandLaden();
     spMarkeSetzen();
     spListenWahlZeigen();
@@ -7815,7 +8600,573 @@
     if (ansicht === 'haus') { hausLaden(); renderHaus(); } else syncZeichnen();
   }
 
+                                                                            
+                                                                             
+                                                                            
+                                                                        
+                                                                             
+                                                                            
+                               
+  const GESPRAECH_OHNE_ABTEILUNG = 'Gespräch · Diese Abteilung gibt es nicht, oder du darfst ihre Liste nicht lesen.';
+  const GESPRAECH_OHNE_VERBINDUNG = 'Gespräch · Keine Verbindung zu SharePoint. Bitte Seite neu laden.';
+  let gespraechAbt = null;                                                    
+
+  const gespraechZeit = zeitpunkt => {
+    const d = new Date(zeitpunkt);
+    return d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' }) + ', '
+      + d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+  };
+                                                                       
+  const gespraechMerker = () => spielSchluessel() + ':offen';
+  function gespraechImTab(setzen) {
+    try {
+      if (setzen === true) sessionStorage.setItem(gespraechMerker(), 'ja');
+      if (setzen === false) sessionStorage.removeItem(gespraechMerker());
+      return sessionStorage.getItem(gespraechMerker()) === 'ja';
+    } catch (fehler) { return false; }
+  }
+
+  function gespraechVorbereiten(abteilung) {
+    gespraechAbt = abteilung;
+                                                                         
+                                                 
+    S = hausStandAufbereiten({ v: 3, abteilung: abteilung.name, verfuegbar: '', tagesgeschaeft: [], vorhaben: [], staende: [] });
+    S.abteilung = abteilung.name;
+    document.body.classList.add('gespraech-start');
+    spielLeisteZeigen();
+  }
+  const gespraechGleichesKuerzel = a => a.kuerzel.toLowerCase() === gespraechLink.toLowerCase();
+  function gespraechVorlauf() {
+    speicherArt = 'spiel';
+    spielTitelSetzen();
+    return siteSuchen(spHole, spOrt()).then(gefunden => {
+      if (!gefunden) { spielSperren(GESPRAECH_OHNE_VERBINDUNG); return null; }
+      if (gefunden.fehler) { spielSperren(SP_ANMELDUNG_FEHLT); return null; }
+      spSite = gefunden.basis;
+      return listenErmitteln(spHole, spSite).then(listen => {
+        spListen = listen;
+        if (!listen.some(l => l.schreiben)) { spielSperren(SPIEL_OHNE_RECHT); return null; }
+        const liste = listen.find(gespraechGleichesKuerzel);
+        if (!liste) { spielSperren(GESPRAECH_OHNE_ABTEILUNG); return null; }
+        gespraechVorbereiten({ kuerzel: liste.kuerzel, name: 'Abteilung ' + liste.kuerzel, titel: liste.titel, schreiben: !!liste.schreiben, quelle: 'liste' });
+        return null;
+      });
+    }).catch(() => { spielSperren(GESPRAECH_OHNE_VERBINDUNG); return null; });
+  }
+  function gespraechLokalStarten() {
+    speicherArt = 'spiel';
+    spielTitelSetzen();
+    const abteilung = spielDemoAbteilungen().find(gespraechGleichesKuerzel);
+    if (!abteilung) { spielSperren(GESPRAECH_OHNE_ABTEILUNG); return; }
+    gespraechVorbereiten({ kuerzel: abteilung.kuerzel, name: abteilung.name, titel: '', schreiben: true, quelle: 'demo' });
+  }
+
+                                                                         
+  function gespraechFrischLesen() {
+    if (gespraechAbt.quelle === 'liste') {
+      return standLesen(spHole, spSite, gespraechAbt.titel).then(ergebnis => hausStandAufbereiten(ergebnis.stand));
+    }
+    return Promise.resolve(spielDemoAbteilungen().find(a => a.kuerzel === gespraechAbt.kuerzel).stand);
+  }
+                                                                         
+                                                                        
+  function gespraechAnlegen(stand, begonnen, uebernommen, marken) {
+    const jetzt = new Date().toISOString();
+    const neu = spielObjektNeu([{ kuerzel: gespraechAbt.kuerzel, name: gespraechAbt.name, stand: stand }], jetzt, gespraechAbt.quelle);
+    spielSetzen(neu);
+    const basis = {};
+    S.vorhaben.forEach(v => { basis[v.kennung] = JSON.stringify(v); });
+    spiel.gespraech = { begonnen: begonnen || jetzt, basis: basis, uebernommen: uebernommen || [] };
+    spiel.besprechen = { [gespraechAbt.kuerzel]: marken || {} };
+  }
+  function gespraechOeffnen() {
+    const start = document.getElementById('gespraechStart');
+    if (start) start.remove();
+    document.body.classList.remove('gespraech-start');
+    gespraechImTab(true);
+    spielAblegen();
+    pfBesprechen = Object.keys(gespraechMarken()).length > 0;
+    ansicht = 'priorisieren';
+    sicht = 'portfolio';
+    spielNachWechsel();
+  }
+
+                                                                           
+                                                                             
+                              
+  function gespraechAusSandbox() {
+    try {
+      const sandbox = spielObjektAufbereiten(JSON.parse(localStorage.getItem(sandboxSchluessel()) || 'null'));
+      if (!sandbox || sandbox.quelle !== gespraechAbt.quelle) return [];
+      const abteilung = sandbox.abteilungen.find(a => a.kuerzel === gespraechAbt.kuerzel);
+      return abteilung ? gespraechDatei(abteilung, sandbox.besprechen[abteilung.kuerzel], sandbox.quelle, new Date()).besprechen : [];
+    } catch (fehler) { return []; }
+  }
+
+  function gespraechStartMelden(text) {
+    const el = document.getElementById('gespraechStartMeldung');
+    if (el) el.textContent = text || '';
+    document.querySelectorAll('#gespraechStart button').forEach(b => { b.disabled = text === GESPRAECH_LIEST; });
+  }
+  const GESPRAECH_LIEST = 'Lese die Vorhaben ...';
+                                                                            
+  function gespraechBeginnen(vorbereitung, ausDatei) {
+    gespraechStartMelden(GESPRAECH_LIEST);
+    return gespraechFrischLesen().then(stand => {
+      const zugeordnet = gespraechMarkenZuordnen(vorbereitung, stand.vorhaben);
+      gespraechAnlegen(stand, null, [], zugeordnet.gesetzt);
+      gespraechOeffnen();
+      if (ausDatei || zugeordnet.fehlen.length) syncHinweisZeigen(gespraechGeladenText('Abteilung ' + gespraechAbt.kuerzel, zugeordnet), 12000);
+      return true;
+    }).catch(() => {
+      gespraechStartMelden('Die Vorhaben ließen sich nicht lesen. Bitte noch einmal versuchen.');
+      return false;
+    });
+  }
+                                                                             
+                                                                             
+  function gespraechStartZeigen() {
+    const alt = spielLesen();
+    const gespeichert = alt && alt.gespraech && alt.gespraech.begonnen ? alt : null;
+    if (gespeichert && gespraechImTab()) { spielSetzen(gespeichert); gespraechOeffnen(); return; }
+    let karte = document.getElementById('gespraechStart');
+    if (!karte) {
+      karte = document.createElement('main');
+      karte.id = 'gespraechStart';
+      karte.className = 'ge-start';
+      document.getElementById('spielLeiste').insertAdjacentElement('afterend', karte);
+    }
+    const marken = gespeichert ? [] : gespraechAusSandbox();
+    const zahl = marken.length === 1 ? '1 Markierung' : marken.length + ' Markierungen';
+    const knopf = (id, text, haupt) => `<button class="btn ${haupt ? 'primary' : 'leise'}" type="button" id="${id}">${esc(text)}</button>`;
+    karte.innerHTML = `<div class="ge-karte">
+      <h1>Gespräch mit ${esc(gespraechAbt.name)}</h1>
+      <p>Hier lässt sich alles ausprobieren. Die Liste der Abteilung ändert sich erst mit „Übernehmen“.</p>
+      ${marken.length ? '<p class="ge-ohne-zuege">Züge aus der Sandbox kommen nicht mit.</p>' : ''}
+      <div class="ge-wege">${gespeichert
+        ? knopf('gespraechWeiter', 'Gespräch vom ' + gespraechZeit(gespeichert.gespraech.begonnen) + ' fortsetzen', true)
+          + knopf('gespraechNeu', 'Neues Gespräch beginnen')
+        : (marken.length ? knopf('gespraechMitSandbox', 'Mit ' + zahl + ' aus der Sandbox beginnen', true) : '')
+          + knopf('gespraechLaden', 'Vorbereitung laden', !marken.length)
+          + knopf('gespraechOhne', 'Ohne Vorbereitung beginnen')}</div>
+      <p class="ge-meldung" id="gespraechStartMeldung" role="status"></p>
+    </div>`;
+    const bei = (id, tun) => { const el = document.getElementById(id); if (el) el.addEventListener('click', tun); };
+    bei('gespraechWeiter', () => { spielSetzen(gespeichert); gespraechOeffnen(); });
+    bei('gespraechNeu', () => {
+      const tag = gespraechZeit(gespeichert.gespraech.begonnen).slice(0, 6);
+      if (!confirm('Das Gespräch vom ' + tag + ' wird verworfen. Was schon übernommen ist, bleibt in der Liste.')) return;
+      try { localStorage.removeItem(spielSchluessel()); } catch (fehler) {                   }
+      gespraechImTab(false);
+      gespraechStartZeigen();
+    });
+    bei('gespraechMitSandbox', () => gespraechBeginnen(marken));
+    bei('gespraechOhne', () => gespraechBeginnen([]));
+    bei('gespraechLaden', gespraechDateiWaehlen);
+  }
+
+                                                                             
+                                                                    
+  function gespraechDateiWaehlen() {
+    let feld = document.getElementById('gespraechDateiFeld');
+    if (!feld) {
+      feld = document.createElement('input');
+      feld.type = 'file';
+      feld.id = 'gespraechDateiFeld';
+      feld.accept = '.json,application/json';
+      feld.hidden = true;
+      document.body.appendChild(feld);
+      feld.addEventListener('change', () => {
+        const datei = feld.files && feld.files[0];
+        feld.value = '';
+        if (!datei) return;
+        const leser = new FileReader();
+        leser.onload = () => gespraechDateiUebernehmen(String(leser.result || ''));
+        leser.onerror = () => gespraechMelden('Die Datei ließ sich nicht lesen.');
+        leser.readAsText(datei, 'UTF-8');
+      });
+    }
+    feld.click();
+  }
+  function gespraechMelden(text) {
+    if (document.getElementById('gespraechStart')) gespraechStartMelden(text); else syncHinweisZeigen(text, 12000);
+  }
+  function gespraechDateiUebernehmen(text) {
+    const vorbereitung = gespraechAusDatei(text, gespraechAbt.kuerzel, gespraechAbt.quelle === 'liste' ? 'liste' : null);
+    if (vorbereitung.fehler) { gespraechMelden(vorbereitung.fehler); return Promise.resolve(false); }
+    if (document.getElementById('gespraechStart')) return gespraechBeginnen(vorbereitung.besprechen, true);
+    const geladen = gespraechMarkenLaden(vorbereitung);
+    if (geladen) { pfBesprechen = Object.keys(gespraechMarken()).length > 0; renderBild(); }
+    return Promise.resolve(geladen);
+  }
+
+  function gespraechVonVornFragen() {
+    if (!confirm('Alle Änderungen dieses Gesprächs, die noch nicht übernommen sind, werden verworfen. Die Markierungen bleiben.')) return;
+    const marken = gespraechMarken();
+    const bisher = spiel.gespraech;
+    gespraechFrischLesen().then(stand => {
+      gespraechAnlegen(stand, bisher.begonnen, bisher.uebernommen, marken);
+      spielAblegen();
+      spielNachWechsel();
+    }).catch(() => syncHinweisZeigen('Die Vorhaben ließen sich nicht lesen. Es bleibt alles, wie es war.', 12000));
+  }
+
+                                                                           
+                                                                          
+  function gespraechZahl() {
+    return spiel && spiel.gespraech ? gespraechPlan(spiel.gespraech.basis, S.vorhaben, []).eintraege.length : 0;
+  }
+  function gespraechKnopfZeigen() {
+    const knopf = document.getElementById('gespraechUebernehmen');
+    if (!knopf) return;
+    const n = gespraechZahl();
+    knopf.textContent = n ? 'Übernehmen (' + n + ')' : 'Nichts zu übernehmen';
+                                                                  
+    knopf.disabled = !n || !gespraechAbt.schreiben;
+  }
+  function gespraechLeisteZeigen(el) {
+    if (!spiel) { el.innerHTML = `<span><b class="spiel-marke">Gespräch</b>${esc(gespraechAbt.name)}</span>`; return; }
+    el.innerHTML = `<span><b class="spiel-marke">Gespräch</b>${esc(gespraechAbt.name)} · Stand vom ${esc(gespraechZeit(spiel.geladen))} · ${gespraechAbt.schreiben
+        ? 'Gilt erst nach dem Übernehmen.' : 'Du darfst die Liste dieser Abteilung nicht bearbeiten. Übernehmen geht hier nicht.'}</span>`
+      + '<span class="ge-rechts"><button class="btn primary" type="button" id="gespraechUebernehmen"></button>'
+      + '<span class="spiel-menue" id="spielMenue">'
+      + '<button class="textbtn hell spiel-menue-knopf" type="button" id="spielMenueKnopf" aria-haspopup="true" aria-expanded="false" aria-controls="spielMenueListe">Gespräch</button>'
+      + '<div class="spiel-menue-liste" id="spielMenueListe" role="menu" aria-label="Gespräch">'
+      + '<button class="spiel-menue-eintrag" type="button" role="menuitem" id="gespraechMenueLaden">Vorbereitung laden</button>'
+      + '<button class="spiel-menue-eintrag" type="button" role="menuitem" id="spielMarkenSichern">Markierungen als Datei sichern</button>'
+      + '<button class="spiel-menue-eintrag" type="button" role="menuitem" id="gespraechPapier">Papier zum Gespräch</button>'
+      + '<span class="spiel-menue-trenn" aria-hidden="true"></span>'
+      + '<button class="spiel-menue-eintrag" type="button" role="menuitem" id="gespraechVonVorn">Von vorn mit dem aktuellen Stand</button>'
+      + '</div></span></span>';
+    document.getElementById('spielMenueKnopf').addEventListener('click', event => {
+      event.stopPropagation();
+      spielMenueSchalten(!spielMenueOffen());
+    });
+    document.getElementById('spielMenueListe').addEventListener('click', () => spielMenueSchalten(false));
+    document.getElementById('gespraechMenueLaden').addEventListener('click', gespraechDateiWaehlen);
+    document.getElementById('spielMarkenSichern').addEventListener('click', gespraechMarkenSichern);
+    document.getElementById('gespraechVonVorn').addEventListener('click', gespraechVonVornFragen);
+    document.getElementById('gespraechPapier').addEventListener('click', gespraechDrucken);
+    document.getElementById('gespraechUebernehmen').addEventListener('click', gespraechUebernehmenOeffnen);
+    gespraechKnopfZeigen();
+  }
+
+                                                                           
+                                                                          
+                                                                            
+                                                                             
+                                                                          
+                  
+  const GESPRAECH_GEAENDERT = 'inzwischen geändert, bitte noch einmal prüfen';
+  let gespraechSchreibt = false;
+
+  function gespraechPlanen(frisch) {
+    const plan = gespraechPlan(spiel.gespraech.basis, S.vorhaben, frisch, gespraechMarken());
+                                                                             
+                                                                            
+                                         
+    const konflikte = spiel.gespraech.konflikte || {};
+    plan.eintraege.forEach(e => { if (e.status === 'ok' && konflikte[e.kennung]) e.status = 'konflikt'; });
+    return plan;
+  }
+  function gespraechDialog() {
+    return { dialog: document.getElementById('gespraechDialog'), inhalt: document.getElementById('gespraechDialogInhalt') };
+  }
+  const gespraechDialogRahmen = (titel, inhalt, fuss) => `<div class="vs-inhalt">
+      <div class="vs-kopf"><h2 id="gespraechDialogTitel">${esc(titel)}</h2></div>
+      ${inhalt}
+      <div class="vs-fuss ge-fuss">${fuss}</div>
+    </div>`;
+
+  function gespraechUebernehmenOeffnen() {
+    if (!spiel || !spiel.gespraech || !gespraechAbt.schreiben || gespraechSchreibt || !gespraechZahl()) return Promise.resolve(false);
+    const { dialog, inhalt } = gespraechDialog();
+    const titel = 'Übernehmen in die Liste von ' + gespraechAbt.name;
+    const zu = '<button class="btn leise" type="button" id="gespraechDialogZu">Zurück zum Gespräch</button>';
+    const zuVerdrahten = () => document.getElementById('gespraechDialogZu').addEventListener('click', () => dialog.close());
+    inhalt.innerHTML = gespraechDialogRahmen(titel, '<p class="vs-leer">Lese die Liste ...</p>', zu);
+    zuVerdrahten();
+    dialog.oncancel = event => { if (gespraechSchreibt) event.preventDefault(); };
+    hintergrundSchliessen(dialog, () => { if (!gespraechSchreibt) dialog.close(); });
+    if (!dialog.open) dialog.showModal();
+                                                                       
+    const lesen = gespraechAbt.quelle === 'liste' ? gespraechFrischLesen()
+      : Promise.resolve({ vorhaben: Object.keys(spiel.gespraech.basis).map(k => JSON.parse(spiel.gespraech.basis[k])) });
+    return lesen.then(stand => {
+      const plan = gespraechPlanen(stand.vorhaben);
+      inhalt.innerHTML = gespraechDialogRahmen(titel, gespraechPlanHtml(plan),
+        '<button class="btn primary" type="button" id="gespraechJetzt">Jetzt übernehmen</button>' + zu);
+      zuVerdrahten();
+      const jetzt = document.getElementById('gespraechJetzt');
+      const angehakt = () => new Set([...inhalt.querySelectorAll('[data-trotzdem]:checked')].map(el => el.dataset.trotzdem));
+      const pruefen = () => { jetzt.disabled = plan.eintraege.every(e => e.status === 'konflikt') && !angehakt().size; };
+      inhalt.querySelectorAll('[data-trotzdem]').forEach(el => el.addEventListener('change', pruefen));
+      pruefen();
+      jetzt.addEventListener('click', () => gespraechUebernehmenAusfuehren(plan, angehakt()));
+      return true;
+    }).catch(() => {
+      inhalt.innerHTML = gespraechDialogRahmen(titel, '<p>Die Liste ließ sich nicht lesen. Es ist nichts übernommen. Bitte noch einmal versuchen.</p>', zu);
+      zuVerdrahten();
+      return false;
+    });
+  }
+
+  function gespraechPlanHtml(plan) {
+    const teil = (titel, liste, zeile, klasse) => liste.length ? `<section class="vs-block${klasse ? ' ' + klasse : ''}">
+        <h3>${titel} · ${liste.length}</h3>
+        <ul class="ge-liste">${liste.map(e => '<li>' + zeile(e) + '</li>').join('')}</ul>
+      </section>` : '';
+    const mit = status => plan.eintraege.filter(e => e.status === status);
+    const name = e => `<b>${esc(e.name)}</b>`;
+    const geaendert = e => `${name(e)} <span>${e.zeilen.map(esc).join(', ')}</span>${e.satz ? `<small>${esc(e.satz)}</small>` : ''}`;
+    const hinweise = [
+      plan.markiertOhne.length ? 'Markiert, aber unverändert: ' + plan.markiertOhne.map(esc).join(', ') + '.' : '',
+      plan.neuInListe.length ? 'Seit Beginn neu in der Liste: ' + plan.neuInListe.length + (plan.neuInListe.length === 1 ? ' Vorhaben. Es bleibt, wie es ist.' : ' Vorhaben. Sie bleiben, wie sie sind.') : ''
+    ].filter(Boolean);
+    return teil('Wird übernommen', mit('ok').filter(e => !e.offen), geaendert)
+      + teil('Bleibt offen aus dem Gespräch', mit('ok').filter(e => e.offen), name)
+      + teil('Inzwischen in der Abteilung geändert', mit('konflikt'), e => `${name(e)}
+          <small>In der Liste steht jetzt: ${esc(e.listeJetzt)}. Im Gespräch entschieden: ${esc(e.imGespraech)}.</small>
+          <label class="ge-trotzdem"><input type="checkbox" data-trotzdem="${esc(e.kennung)}">Trotzdem übernehmen</label>`)
+      + teil('Nicht mehr in der Liste', mit('fehlt'), e => `${name(e)}
+          <small>Wurde gelöscht oder in eine andere Abteilung verschoben. Wird nicht übernommen.</small>`)
+      + teil('Steht schon so in der Liste', mit('schonSo'), e => esc(e.name), 'ge-leise')
+      + (hinweise.length ? `<section class="vs-block ge-leise">${hinweise.map(h => `<p>${h}</p>`).join('')}</section>` : '')
+      + `<p class="ge-gilt">${gespraechAbt.quelle === 'liste' ? 'Die Änderungen gelten sofort in der Liste der Abteilung.' : 'In der Demo wird nichts gespeichert.'}</p>`;
+  }
+
+  function gespraechFehlerWort(fehler) {
+    const text = String((fehler && fehler.message) || fehler);
+    if (text === GESPRAECH_GEAENDERT || /^Schreiben 412/.test(text)) return GESPRAECH_GEAENDERT;
+    if (/ 40[13]$/.test(text)) return 'kein Schreibrecht';
+    if (text === 'Vorhaben nicht in der Liste') return 'nicht mehr in der Liste';
+    const status = /(\d{3})$/.exec(text);
+    return status ? 'SharePoint meldet Fehler ' + status[1] : 'keine Verbindung';
+  }
+
+  function gespraechUebernehmenAusfuehren(plan, trotzdem) {
+    if (gespraechSchreibt || !gespraechAbt.schreiben) return Promise.resolve(null);
+    gespraechSchreibt = true;
+    const { inhalt } = gespraechDialog();
+    const titel = 'Übernehmen in die Liste von ' + gespraechAbt.name;
+    const dran = plan.eintraege.filter(e => e.status === 'ok' || (e.status === 'konflikt' && trotzdem.has(e.kennung)));
+    const geschrieben = {};                                                              
+    const gescheitert = {};                       
+    let letztes = null;
+    let typ = null;
+    const fortschritt = n => {
+      inhalt.innerHTML = gespraechDialogRahmen(titel, `<p class="ab-fortschritt" role="status">Übernehme ${n} von ${dran.length} ...</p>`,
+        '<button class="btn primary" type="button" disabled>Jetzt übernehmen</button><button class="btn leise" type="button" disabled>Zurück zum Gespräch</button>');
+    };
+    const eines = e => hausTypHolen(gespraechAbt.titel)
+      .then(wert => { typ = wert; return spDigestSichern(); })
+      .then(digest => fremdVorhabenSchreiben(spHole, spSite, gespraechAbt.titel, e.kennung, digest, v => {
+                                                                           
+                                                                            
+                               
+        if (!gespraechGleich(gespraechWerte(v), e.gezeigt)) throw new Error(GESPRAECH_GEAENDERT);
+        gespraechZielAnwenden(v, e.ziel);
+      }, typ))
+      .then(erg => { letztes = erg; geschrieben[e.kennung] = erg.vorhaben; })
+      .catch(fehler => {
+        gescheitert[e.kennung] = gespraechFehlerWort(fehler);
+                                                                                     
+        if (/ 403$/.test(String(fehler && fehler.message))) spDigest = null;
+      });
+
+    let kette = Promise.resolve();
+    if (gespraechAbt.quelle === 'liste') {
+      dran.forEach((e, i) => { kette = kette.then(() => { fortschritt(i + 1); return eines(e); }); });
+                                                                            
+                                                  
+      kette = kette.then(() => (letztes
+        ? spDigestSichern().then(digest => fremdZaehlerErhoehen(spHole, spSite, gespraechAbt.titel, letztes.stand, letztes.eintraege, digest, typ)).catch(() => null)
+        : null));
+    } else {
+      dran.forEach(e => { geschrieben[e.kennung] = S.vorhaben.find(v => v.kennung === e.kennung); });
+    }
+    return kette
+      .then(() => (gespraechAbt.quelle === 'liste' ? gespraechFrischLesen().catch(() => null) : null))
+      .then(stand => {
+                                                                               
+                                                                     
+        if (stand) {
+          dran.filter(e => gescheitert[e.kennung]).forEach(e => {
+            const v = stand.vorhaben.find(x => x.kennung === e.kennung);
+            const jetzt = v && gespraechWerte(v);
+            if (jetzt && Object.keys(e.ziel).every(feld => jetzt[feld] === e.ziel[feld])) {
+              geschrieben[e.kennung] = v;
+              delete gescheitert[e.kennung];
+            }
+          });
+        }
+        gespraechNachUebernehmen(plan, stand, geschrieben, gescheitert);
+        gespraechErgebnisZeigen(plan, dran, geschrieben, gescheitert, !stand && gespraechAbt.quelle === 'liste');
+        return { geschrieben: Object.keys(geschrieben), gescheitert: gescheitert };
+      })
+      .finally(() => { gespraechSchreibt = false; });
+  }
+
+                                                                            
+                                                                         
+  function gespraechNachUebernehmen(plan, stand, geschrieben, gescheitert) {
+    const am = new Date().toISOString();
+    const bisher = spiel.gespraech;
+    const erledigt = e => !!geschrieben[e.kennung] || e.status === 'schonSo';
+    const uebernommen = bisher.uebernommen.concat(plan.eintraege.filter(erledigt)
+      .map(e => ({ am: am, kennung: e.kennung, name: e.name, zeilen: e.zeilen, satz: e.satz })));
+    const rest = plan.eintraege.filter(e => !erledigt(e) && e.status !== 'fehlt');
+                                                                                
+                                                                              
+                                                                             
+                                                                         
+                                                                            
+                                           
+    const konflikte = {};
+    rest.filter(e => {
+      const inListe = stand && stand.vorhaben.find(v => v.kennung === e.kennung);
+      return e.status === 'konflikt' || gescheitert[e.kennung] === GESPRAECH_GEAENDERT
+        || (inListe && !gespraechGleich(gespraechWerte(inListe), e.gezeigt));
+    }).forEach(e => { konflikte[e.kennung] = true; });
+    if (stand) {
+                                                                        
+                                                                
+      const ausgang = (S.staende || []).find(s => String(s.name || '').indexOf(SPIEL_AUSGANG) === 0);
+      if (ausgang) standAblegen(stand, ausgang);
+      gespraechAnlegen(stand, bisher.begonnen, uebernommen, gespraechMarken());
+      rest.forEach(e => {
+        const v = S.vorhaben.find(x => x.kennung === e.kennung);
+        if (v) gespraechZielAnwenden(v, e.ziel);
+      });
+    } else {
+                                                                          
+                                      
+      bisher.uebernommen = uebernommen;
+      plan.eintraege.filter(e => geschrieben[e.kennung]).forEach(e => {
+        const v = S.vorhaben.find(x => x.kennung === e.kennung);
+        if (!v) return;
+        if (gespraechAbt.quelle === 'liste') {
+          const inListe = JSON.parse(JSON.stringify(geschrieben[e.kennung]));
+          Object.keys(v).forEach(feld => { delete v[feld]; });
+          Object.assign(v, inListe);
+        }
+        bisher.basis[e.kennung] = JSON.stringify(v);
+      });
+    }
+    spiel.gespraech.konflikte = konflikte;
+    spielAblegen();
+    spielNachWechsel();
+  }
+
+  function gespraechErgebnisZeigen(plan, dran, geschrieben, gescheitert, ungelesen) {
+    const { dialog, inhalt } = gespraechDialog();
+    const namen = Object.keys(gescheitert).map(k => plan.eintraege.find(e => e.kennung === k).name + ' (' + gescheitert[k] + ')');
+    const n = Object.keys(geschrieben).length;
+    const satz = !dran.length ? 'Nichts zu schreiben, es stand schon alles so in der Liste.'
+      : n + ' übernommen' + (namen.length ? ', ' + namen.length + ' nicht: ' + namen.join(', ') : '') + '.';
+    inhalt.innerHTML = gespraechDialogRahmen(namen.length ? 'Nicht alles ist übernommen' : 'Übernommen',
+      `<p class="ge-ergebnis" role="status">${esc(satz)}</p>`
+      + (namen.length ? '<p>Was fehlt, steht im Gespräch weiter als Änderung und lässt sich noch einmal übernehmen.</p>' : '')
+      + (ungelesen ? '<p>Die Liste ließ sich danach nicht neu lesen. Angezeigt wird, was geschrieben wurde.</p>' : '')
+      + (gespraechAbt.quelle === 'liste' ? '' : '<p>In der Demo wird nichts gespeichert.</p>'),
+      '<button class="btn primary" type="button" id="gespraechPapierAuf">Papier öffnen</button><button class="btn leise" type="button" id="gespraechDialogZu">Schließen</button>');
+    document.getElementById('gespraechDialogZu').addEventListener('click', () => dialog.close());
+    document.getElementById('gespraechPapierAuf').addEventListener('click', () => { dialog.close(); gespraechDrucken(); });
+  }
+
+                                                                            
+                                                                           
+                                                                           
+                                                                  
+  function gespraechDruckHtml(jetzt) {
+    const wann = jetzt || new Date();
+    const lang = d => new Date(d).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
+    const g = spiel.gespraech;
+    const liste = S.vorhaben;
+    const offenGeblieben = 'offen aus dem Gespräch';
+    const ausstehend = gespraechPlan(g.basis, liste, []).eintraege;
+                                                                              
+    const aenderungen = g.uebernommen.concat(ausstehend).filter(e => e.zeilen.some(z => z !== offenGeblieben));
+    const offen = sortiert(liste.filter(v => gespraechWerte(v).gespraechOffen));
+    const bereich = wert => sortiert(liste.filter(v => portfolio(v, liste).wert === wert));
+    const haus = bereich('haus'), fach = bereich('fach'), warte = bereich('warte'), nicht = bereich('nicht');
+    const vzae = v => { const z = vzaeWert(v); return z ? zahlText(z) : ''; };
+    const leer = text => `<p class="vb-leer">${text}</p>`;
+    const zeilen = (vs, klasse) => '<ul><li class="vb-koepfe"><span></span><span>Referat</span><span>VZÄ</span></li>' + vs.map(v =>
+      `<li class="vb-zeile${klasse ? ' ' + klasse : ''}"><span class="vb-name">${esc(v.name)}</span><span class="vb-ref">${esc(v.referat || '')}</span><span class="vb-vz">${vzae(v)}</span></li>`).join('') + '</ul>';
+    const geaendert = new Set(aenderungen.map(e => e.kennung)).size;
+    const letztes = g.uebernommen.length ? g.uebernommen[g.uebernommen.length - 1].am : '';
+    const demo = gespraechAbt.quelle !== 'liste';
+    const fussText = ausstehend.length || (demo && letztes) ? 'Noch nicht übernommen'
+      : letztes ? 'Übernommen am ' + lang(letztes) + ', ' + new Date(letztes).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })
+      : 'Nichts geändert';
+    const n = ausstehend.length;
+    const nochNicht = n ? `<p class="vb-hilfe vb-noch-nicht">${n === 1 ? '1 Änderung ist' : n + ' Änderungen sind'} noch nicht in die Liste übernommen.</p>` : '';
+    const kopf = `<div class="vb-kopf"><b>Portfolio-Steuerung · ${esc(S.abteilung || gespraechAbt.name)}</b><span>${lang(wann)}</span></div>`;
+    const inhalt = `<h1>${esc(S.abteilung || gespraechAbt.name)}: Ergebnis des Gesprächs vom <span class="vb-nb">${lang(g.begonnen)}</span></h1>
+      ${nochNicht}
+      <div class="vb-blick">
+        <div class="fach"><b>${geaendert}</b><span>Vorhaben geändert</span></div>
+        <div><b>${offen.length}</b><span>offen aus dem Gespräch</span></div>
+        <div class="neu"><b>${haus.length}</b><span>für Leitungsportfolio nominiert</span></div>
+      </div>
+      <h2>Was sich geändert hat</h2>
+      ${aenderungen.length ? '<ul class="vb-seit">' + aenderungen.map(e => `<li class="sort"><b>${esc(e.name)}</b><span class="g vb-seit-text">${e.zeilen.filter(z => z !== offenGeblieben).map(esc).join(', ')}</span>${e.satz ? `<span class="g vb-satz">${esc(e.satz)}</span>` : ''}</li>`).join('') + '</ul>' : leer('Nichts geändert.')}
+      <h2>Offen aus dem Gespräch</h2>
+      ${offen.length ? '<ul class="vb-seit">' + offen.map(v => `<li class="sort"><b>${esc(v.name)}</b><span class="g vb-seit-text">${esc(v.referat || '')}</span></li>`).join('') + '</ul>' : leer('Nichts offen.')}
+      <h2>Das Portfolio jetzt</h2>
+      <div class="vb-abt"><div class="vb-label">Für Leitungsportfolio nominiert <b>· ${haus.length}</b></div>${haus.length ? zeilen(haus, 'neu') : leer('Kein Vorhaben nominiert.')}</div>
+      <div class="vb-abt"><div class="vb-label">Restliches Abteilungsportfolio <b>· ${fach.length}</b></div>${fach.length ? zeilen(fach, '') : leer('Kein Vorhaben im restlichen Abteilungsportfolio.')}</div>
+      <div class="vb-abt"><div class="vb-label">Warteliste <b>· ${warte.length}</b></div>${warte.length ? zeilen(warte, 'sort') : leer('Nichts wartet.')}</div>
+      <div class="vb-abt"><div class="vb-label">Eingestellt <b>· ${nicht.length}</b></div>${nicht.length ? zeilen(nicht, 'aus') : leer('Nichts eingestellt.')}</div>`;
+    return `<table class="vb-seite vb-seite1 vb-abteilung vb-gespraech"><thead><tr><td>${kopf}</td></tr></thead>
+      <tfoot><tr><td><div class="vb-fuss-platz"></div></td></tr></tfoot>
+      <tbody><tr><td>${inhalt}</td></tr></tbody></table><div class="vb-fuss"><span>${fussText}</span></div>`;
+  }
+  function gespraechDrucken() {
+    if (!spiel || !spiel.gespraech) return;
+    const flaeche = document.getElementById('vbDruck');
+    flaeche.innerHTML = gespraechDruckHtml();
+    vbAnsichtOeffnen(flaeche);
+  }
+
+                                                                             
+  function gespraechAufAnfang(v) {
+    const text = spiel.gespraech.basis[v.kennung];
+    if (!text) return false;
+    Object.keys(v).forEach(feld => { delete v[feld]; });
+    Object.assign(v, JSON.parse(text));
+    return true;
+  }
+                                                                           
+                                                           
+  function gespraechOffenSchalten(v) {
+    if (gespraechWerte(v).gespraechOffen) { delete v.gespraechOffen; return; }
+    gespraechAufAnfang(v);
+    if (!gespraechWerte(v).gespraechOffen) v.gespraechOffen = { am: heuteTag() };
+  }
+                                                                       
+  function gespraechAnfangHtml(v) {
+    const text = spiel && spiel.gespraech && spiel.gespraech.basis[v.kennung];
+    if (!text) return '';
+    const von = gespraechWerte(JSON.parse(text));
+    const nach = gespraechWerte(v);
+    if (nach.gespraechOffen || gespraechGleich(von, nach)) return '';
+    return `<p class="vs-empfehlung ge-anfang">Am Anfang: ${esc(gespraechLage(von))}. <button class="textbtn blau" type="button" id="gespraechAufAnfang">Zurück auf Anfang</button></p>`;
+  }
+                                                                                
+  function gespraechSatzHtml(v, wahl) {
+    const feld = (id, name, frage) => `<div class="vs-feld">
+          <label for="${id}">${esc(frage)} (freiwillig)</label>
+          <textarea rows="2" id="${id}" data-res="${name}">${esc(v[name])}</textarea>
+        </div>`;
+    return (wahl === 'wartet' ? feld('bedingung', 'bedingung', 'Worauf wartet das Vorhaben?') : '')
+      + (wahl === 'nicht' ? feld('begruendung', 'begruendung', 'Warum wird es eingestellt?') : '')
+      + (wirksamNominiert(v) && wahl !== 'wartet' && wahl !== 'nicht' ? feld('gespraechWarum', 'bmWarum', 'Warum gehört es ins Leitungsportfolio?') : '');
+  }
+
   function spVorlauf() {
+    if (gespraechModus) return gespraechVorlauf();
     if (spielModus) return spielVorlauf();
     return siteSuchen(spHole, spOrt()).then(gefunden => {
       if (!gefunden) { spLokalBleiben('nicht verbunden'); spOhneVerbindung(); return null; }
@@ -8355,6 +9706,9 @@
     renderAuftakt();
   }
 
+                                                                             
+                                              
+  let erzaehlungOffenId = null;
   function renderSteckbrief() {
     const wurzel = document.getElementById('steckbrief');
     const v = nachId(offenId);
@@ -8397,6 +9751,12 @@
             <textarea id="veraenderung" data-id="${v.id}" data-feld="veraenderung" required aria-required="true" maxlength="400" placeholder="Was machen oder erleben Menschen dadurch künftig anders?">${esc(v.veraenderung)}</textarea>
             
           </div>
+          
+          <details class="sb-mehr" id="erzaehlungFeld"${String(v.erzaehlung || '').trim() || erzaehlungOffenId === v.id ? ' open' : ''}>
+            <summary>Erzählung</summary>
+            <textarea id="erzaehlung" data-id="${v.id}" data-feld="erzaehlung" rows="6" maxlength="2000" aria-label="Erzählung, freiwillig" aria-describedby="erzaehlungHilfe">${esc(v.erzaehlung || '')}</textarea>
+            <p class="feld-hilfe" id="erzaehlungHilfe">Sehen alle im Haus, sobald das Vorhaben im Leitungsportfolio ist.</p>
+          </details>
         </div>
       </div>
 
@@ -8413,18 +9773,6 @@
           ${v.ruhen === RUHEN[2] ? feldFolge(v, 'zusageKonkret', 'Welche politische Zusage, gegenüber wem und gegebenenfalls bis wann?', 'Politische Zusage ist noch nicht benannt.') : ''}
           ${v.ruhen === RUHEN[3] ? feldFolge(v, 'schadenKonkret', 'Welcher Schaden, und wen trifft er?', 'Schaden ist noch nicht benannt.') : ''}
           ${v.ruhen === RUHEN[6] ? feldFolge(v, 'klaerungKonkret', 'Was müsste geklärt werden, und wer kann das?', 'Die Regel gibt ohne Folgen keine Empfehlung; die Runde kann trotzdem entscheiden.', true) : ''}
-          
-          <div class="feld">
-            <div class="haken-reihe">
-              <label class="koav-zeile" for="koav"><input type="checkbox" id="koav" data-haken="koav" data-id="${v.id}" ${v.koav ? 'checked' : ''}> Bestandteil des Koalitionsvertrags (KoaV)</label>
-              <label class="koav-zeile" for="gesetz"><input type="checkbox" id="gesetz" data-haken="gesetz" data-id="${v.id}" ${v.gesetz ? 'checked' : ''}> Gesetzesvorhaben</label>
-            </div>
-            <p class="feld-hilfe">Hilft dem Haus beim Überblick. Die Empfehlung bleibt gleich.</p>
-            <div class="koav-zeile-feld${v.koav ? '' : ' verborgen'}" id="koavZeileFeld">
-              <label for="koavZeile">Zeile im Koalitionsvertrag</label>
-              <input type="text" id="koavZeile" data-id="${v.id}" data-feld="koavZeile" maxlength="40" placeholder="z. B. 1234 oder 1234 bis 1240" value="${esc(v.koavZeile || '')}">
-            </div>
-          </div>
         </div>
       </div>
 
@@ -8523,8 +9871,29 @@
         </div>
       </div>
 
+      
       <div class="block">
         <span class="block-nr">7</span>
+        <div>
+          <span class="frage">Wozu gehört das Vorhaben?</span>
+          <div class="feld feld-erstes">
+            <div class="haken-reihe">
+              <label class="koav-zeile" for="koav"><input type="checkbox" id="koav" data-haken="koav" data-id="${v.id}" ${v.koav ? 'checked' : ''}> Bestandteil des Koalitionsvertrags (KoaV)</label>
+              <label class="koav-zeile" for="gesetz"><input type="checkbox" id="gesetz" data-haken="gesetz" data-id="${v.id}" ${v.gesetz ? 'checked' : ''}> Gesetzesvorhaben</label>
+              <label class="koav-zeile" for="modaBund"><input type="checkbox" id="modaBund" data-haken="modaBund" data-id="${v.id}" ${v.modaBund ? 'checked' : ''}> ModA Bund</label>
+              <label class="koav-zeile" for="modaFoederal"><input type="checkbox" id="modaFoederal" data-haken="modaFoederal" data-id="${v.id}" ${v.modaFoederal ? 'checked' : ''}> ModA Föderal</label>
+            </div>
+            <p class="feld-hilfe">Hilft dem Haus beim Überblick. Die Empfehlung bleibt gleich.</p>
+            <div class="koav-zeile-feld${v.koav ? '' : ' verborgen'}" id="koavZeileFeld">
+              <label for="koavZeile">Zeile im Koalitionsvertrag</label>
+              <input type="text" id="koavZeile" data-id="${v.id}" data-feld="koavZeile" maxlength="40" placeholder="z. B. 1234 oder 1234 bis 1240" value="${esc(v.koavZeile || '')}">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <span class="block-nr">8</span>
         <div>
           <span class="frage">Was ist für die Entscheidung noch wichtig?</span>
           <div class="feld">
@@ -8582,7 +9951,11 @@
       speichern();
       renderErfassen();
     }));
-                                                                            
+    document.getElementById('erzaehlungFeld').addEventListener('toggle', event => {
+      if (event.target.open) erzaehlungOffenId = v.id;
+      else if (erzaehlungOffenId === v.id) erzaehlungOffenId = null;
+    });
+                                                                                           
                                                                          
                    
     wurzel.querySelectorAll('[data-haken]').forEach(el => el.addEventListener('change', event => {
@@ -9250,6 +10623,23 @@
                                                                        
                                                                                
                                                                       
+                                                                          
+                                                                 
+                                                                             
+                                                                       
+  const GESPRAECH_MARKE = { offen: 'offen aus dem Gespräch', besprechen: 'besprechen' };
+  function gespraechMarke(v) {
+    if (gespraechWerte(v).gespraechOffen) return 'offen';
+    return speicherArt === 'spiel' && gespraechMarken()[v.kennung] ? 'besprechen' : '';
+  }
+  function gespraechHinweisHtml(v, mitKnopf) {
+    if (!gespraechWerte(v).gespraechOffen) return '';
+    return `<div class="vs-zurueck" id="gespraechHinweis">
+        <p class="vs-zurueck-kopf">Offen aus dem Gespräch <span>vom ${esc(tagDeutsch(v.gespraechOffen.am).slice(0, 6))}</span></p>
+        ${mitKnopf ? '<button class="textbtn blau" type="button" id="gespraechGeklaert">Geklärt, bleibt so</button>' : ''}
+      </div>`;
+  }
+
   function kachel(v, ohneWiederholung) {
     const wahl = gewaehlt(v, bildVorhaben());
     const vzae = vzaeWert(v);
@@ -9278,14 +10668,17 @@
                                                                            
                                                       
     const weg = !!v.weg;
+    const marke = weg ? '' : gespraechMarke(v);
                                                                             
                                                                            
                                                                              
     return `<div class="pt-wrap${weg ? ' weg' : ''}">
-      <button class="pt ${wahl} ${nominiert ? 'lf' : ''} ${v.id === vorschauId ? 'aktiv' : ''}" type="button" data-kachel="${v.id}" title="${esc(v.name)} · ${esc(korb)}${pflicht ? ' · ' + OFFENE_PFLICHT[pflicht].kurz : ''}">
+      <button class="pt ${wahl} ${nominiert ? 'lf' : ''} ${v.id === vorschauId ? 'aktiv' : ''}${marke ? ' mit-ecke' : ''}" type="button" data-kachel="${v.id}" title="${esc(v.name)} · ${esc(korb)}${pflicht ? ' · ' + OFFENE_PFLICHT[pflicht].kurz : ''}${marke ? ' · ' + GESPRAECH_MARKE[marke] : ''}">
+        ${marke ? `<span class="pt-ecke${marke === 'offen' ? ' leer' : ''}" aria-hidden="true"></span>` : ''}
         <span class="pt-name">${esc(v.name)}${pflicht ? `<span class="nur-vorlesen">, ${esc(OFFENE_PFLICHT[pflicht].kurz)}</span>` : ''}</span>
         ${zentralHinweis ? `<span class="pt-hinweis">${esc(zentralHinweis)}</span>` : ''}
         ${nominiert ? '<span class="nur-vorlesen">Für Leitungsportfolio nominiert</span>' : ''}
+        ${marke ? `<span class="nur-vorlesen">${GESPRAECH_MARKE[marke]}</span>` : ''}
         ${ohneWiederholung ? '' : `<span class="pt-korb">${esc(korb)}</span>`}
         <span class="pt-foot">
           <span class="pt-foot-links">
@@ -9298,6 +10691,7 @@
       ${weg ? '' : `<button class="pt-lupe" type="button" data-vorschau="${v.id}" aria-label="${esc(v.name)} kurz ansehen" title="Kurz ansehen">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 5 5"></path></svg>
       </button>`}
+      ${speicherArt === 'spiel' && !weg && marke !== 'offen' ? `<button class="pt-merken" type="button" data-merken="${v.id}" aria-pressed="${marke === 'besprechen'}" aria-label="${esc(v.name)} besprechen" title="${marke === 'besprechen' ? 'Markierung wegnehmen' : 'Besprechen'}"></button>` : ''}
     </div>`;
   }
 
@@ -9449,6 +10843,7 @@
         ziel: v.ziel,
         merk: [v.koav ? koavText(v) : '', v.gesetz ? 'Gesetzesvorhaben' : ''].filter(Boolean)
       })}
+      ${gespraechModus ? '' : gespraechHinweisHtml(v, !(speicherArt === 'liste' && spListe && !spListe.schreiben))}
       ${zurueckstellungBlockHtml(v)}
       ${themenStatusHtml(v)}
       ${erstKlaeren ? `<p class="vs-erstklaeren">Erst klären: ${esc(luecken(v).join(', '))}</p>` : ''}
@@ -9471,6 +10866,12 @@
         <p class="vs-start">${bedarf ? esc(deckungText(v) || 'Personaldeckung noch nicht angegeben.') : 'Personalbedarf noch nicht angegeben.'}</p>
       </section>
       
+      ${speicherArt === 'spiel' ? `<section class="vs-block" id="vorschauGespraech">
+        <h3>Gespräch</h3>
+        <div class="wahl"><button type="button" data-besprechen aria-pressed="${!!gespraechMarken()[v.kennung]}">Besprechen</button>${gespraechModus
+          ? `<button type="button" data-gespraech-offen aria-pressed="${gespraechWerte(v).gespraechOffen}">Offen aus dem Gespräch<small>bleibt, wo es am Anfang war</small></button>` : ''}</div>
+        ${gespraechModus ? gespraechAnfangHtml(v) : ''}
+      </section>` : ''}
       <section class="vs-block vs-entscheid">
         <h3>Entscheidung der Abteilung</h3>
         ${zentralHinweis}
@@ -9487,13 +10888,14 @@
           ${nominierungKnoepfeHtml(v, nominierungGesperrt)}
           ${nominierungGesperrt ? '<p class="vs-gesperrt">Nominiert werden kann nur, was eingeplant ist.</p>' : ''}
         </div>
-        ${abweichend ? `<div class="vs-feld">
+        ${gespraechModus ? gespraechSatzHtml(v, wahl) : abweichend ? `<div class="vs-feld">
           <label for="begruendung">${esc(OFFENE_PFLICHT.begruendung.frage)}<span class="pflichtzeichen" aria-hidden="true">*</span></label>
           <textarea rows="2" id="begruendung" data-res="begruendung" required aria-required="true">${esc(v.begruendung)}</textarea>
           ${v.begruendung.trim() ? '' : '<p class="fehlt">Begründung fehlt noch.</p>'}
           <p class="vs-auto">Änderungen werden automatisch gespeichert.</p>
-        </div>` : ''}
-        ${wahl === 'wartet' ? `<div class="vs-feld">
+        </div>` : v.begruendung.trim() ? `
+        <p class="vs-landet" id="vorschauBegruendung">Begründung: „${esc(v.begruendung.trim())}“</p>` : ''}
+        ${wahl === 'wartet' && !gespraechModus ? `<div class="vs-feld">
           <label for="bedingung">${esc(OFFENE_PFLICHT.bedingung.frage)}<span class="pflichtzeichen" aria-hidden="true">*</span></label>
           <textarea rows="2" id="bedingung" data-res="bedingung" required aria-required="true">${esc(v.bedingung)}</textarea>
           ${v.bedingung.trim() ? '' : '<p class="fehlt">Die Bedingung für den Start fehlt noch.</p>'}
@@ -9502,13 +10904,13 @@
         ${v.hinweis.trim() ? `<p class="vs-landet">Hinweis der Erfassung: ${esc(v.hinweis)}</p>` : ''}
         ${linkSicher(v.link) || arbeitsstandLinkHtml(v) ? `<p class="vs-landet vs-link">${linkSicher(v.link) ? `<a href="${esc(linkSicher(v.link))}" target="_blank" rel="noopener">Ablage oder PM Flex öffnen</a>` : ''}${arbeitsstandLinkHtml(v)}</p>` : ''}
       </section>
-      ${themenBlockHtml(v)}
+      ${gespraechModus ? '' : themenBlockHtml(v)}
       ${rueckverweise(v).length ? `<section class="vs-block">
         <h3>${rueckverweise(v).length > 1 ? 'Verknüpfungen aus anderen Abteilungen' : 'Verknüpfung aus anderer Abteilung'}</h3>
         ${rueckverweise(v).map(x => `<p>${esc(rueckverweisSatz(x))}</p>`).join('')}
       </section>` : ''}
       ${verlaufHtml(v)}
-      <div class="vs-fuss"><button class="btn primary" type="button" id="vorschauSteckbrief">Steckbrief öffnen</button></div>
+      ${gespraechModus ? '' : '<div class="vs-fuss"><button class="btn primary" type="button" id="vorschauSteckbrief">Steckbrief öffnen</button></div>'}
     </div>`;
                                                                          
                                                                               
@@ -9539,6 +10941,33 @@
       renderBriefingAll();
       renderQuittung();
     }));
+    const besprechen = wurzel.querySelector('[data-besprechen]');
+    if (besprechen) besprechen.addEventListener('click', () => {
+      gespraechMarkieren(v, !gespraechMarken()[v.kennung]);
+      renderPriorisieren();
+      vorschauOeffnen(v.id);
+    });
+                                                            
+    const imGespraech = (wahlKnopf, tun) => {
+      const el = wurzel.querySelector(wahlKnopf);
+      if (el) el.addEventListener('click', () => {
+        tun(v);
+        speichern();
+        renderPriorisieren();
+        vorschauOeffnen(v.id);
+      });
+    };
+    imGespraech('[data-gespraech-offen]', gespraechOffenSchalten);
+    imGespraech('#gespraechAufAnfang', gespraechAufAnfang);
+                                                                        
+                                                    
+    const geklaert = wurzel.querySelector('#gespraechGeklaert');
+    if (geklaert) geklaert.addEventListener('click', () => {
+      delete v.gespraechOffen;
+      speichern();
+      renderPriorisieren();
+      vorschauOeffnen(v.id);
+    });
                                                                            
                                                                         
     const themaFertig = () => {
@@ -9562,7 +10991,8 @@
       if (neu) neu.focus();
     });
     wurzel.querySelector('.vs-schliessen').addEventListener('click', () => dialog.close());
-    document.getElementById('vorschauSteckbrief').addEventListener('click', () => {
+    const zumSteckbrief = document.getElementById('vorschauSteckbrief');
+    if (zumSteckbrief) zumSteckbrief.addEventListener('click', () => {
       dialog.close();
       offenId = v.id;
       wechsle('erfassen');
@@ -9599,6 +11029,10 @@
   const LINSE_LEER = 'Anzeigen';
                                                                     
   let pfThemen = [];
+                                                                             
+                                                                    
+  let pfBesprechen = false;
+  const zuBesprechen = v => !!(v && gespraechMarken()[v.kennung]);
   function imThema(v) {
     if (!pfThemen.length) return true;
     if (!v) return false;
@@ -9873,6 +11307,7 @@
                                                                            
     const imReferat = id => {
       const v = nachId(id);
+      if (pfBesprechen && !zuBesprechen(v)) return false;
       if (!pfReferate.length) return pfThemen.length ? imThema(v) : true;
       if (!v) return false;
       return pfReferate.includes(v.referat.trim()) && imThema(v);
@@ -9881,7 +11316,7 @@
                                                                       
                                       
     const tg = wurzel.querySelector('.tg-wrap');
-    if (tg) tg.classList.toggle('abh-zurueck', !!fokus || pfReferate.length > 0 || pfThemen.length > 0);
+    if (tg) tg.classList.toggle('abh-zurueck', !!fokus || pfReferate.length > 0 || pfThemen.length > 0 || pfBesprechen);
     wurzel.querySelectorAll('[data-kachel]').forEach(el => {
       const verbunden = !!fokus && fokus.verbunden.has(el.dataset.kachel);
       const karte = el.closest('.pt-wrap') || el;
@@ -9982,6 +11417,80 @@
     if (tg) tg.classList.add('abh-zurueck');
   }
 
+                                                                   
+                                                                          
+                                                                             
+                                                                           
+                                                                          
+                                                                         
+                                                                           
+                                                                      
+                                                                      
+                                             
+  const mobilWahl = { abteilung: 'prio', haus: '' };
+  function mobilUebersicht(art) {
+    const koerper = document.getElementById(art === 'haus' ? 'hausKoerper' : 'bildKoerper');
+    if (!koerper) return;
+    let gruppen = [];
+    if (art === 'haus') {
+      gruppen = [...koerper.querySelectorAll('.haus-zeile[data-abt]')].map(zeile => {
+        const name = zeile.querySelector('.haus-abt');
+        return { schluessel: zeile.dataset.abt, name: name && name.firstChild ? name.firstChild.textContent.trim() : zeile.dataset.abt,
+          teile: [zeile], kacheln: [...zeile.querySelectorAll('.pt')], unter: hausNurNominierte && !hausOffen[zeile.dataset.abt] ? 'nominiert' : 'Vorhaben' };
+      });
+    } else {
+      const matrix = koerper.querySelector('.matrix.pf');
+      if (!matrix) return;
+      const koepfe = matrix.querySelectorAll('.mx-reihe:first-child > .mx-kopf');
+      const inhalt = [matrix.querySelector('.mx-zelle[data-wahl="nicht"]'), matrix.querySelector('.mx-zelle[data-wahl="wartet"]'), matrix.querySelector('.pf-stapel')];
+                                                                     
+                                                                                
+      const kopfZahl = kopf => { const z = kopf && kopf.querySelector('.pf-vzae'); return z ? parseInt(z.textContent, 10) : NaN; };
+      gruppen = ['nicht', 'wartet', 'prio'].map((wahl, i) => ({ schluessel: wahl, name: ENTSCHEIDUNG[wahl], anzahl: kopfZahl(koepfe[i]),
+        teile: [koepfe[i], inhalt[i]].filter(Boolean), kacheln: inhalt[i] ? [...inhalt[i].querySelectorAll('.pt')] : [], unter: '' }));
+    }
+    if (!gruppen.length) return;
+    if (!gruppen.some(g => g.schluessel === mobilWahl[art])) mobilWahl[art] = gruppen[0].schluessel;
+                                                                         
+                                                           
+    const kaestchen = g => g.kacheln.map(k => {
+      const art = k.classList.contains('tg-karte') ? 'tg'
+        : k.classList.contains('nicht') ? 'nicht' : k.classList.contains('wartet') ? 'wartet' : '';
+      return `<i class="${art}${k.classList.contains('lf') ? ' lf' : ''}"></i>`;
+    }).join('');
+    const zahl = g => Number.isFinite(g.anzahl) ? g.anzahl : g.kacheln.filter(k => !k.classList.contains('tg-karte')).length;
+    koerper.insertAdjacentHTML('afterbegin', `<div class="mobil-uebersicht" style="display:none" role="group" aria-label="Übersicht">
+      ${gruppen.map(g => `<button type="button" class="mu-zeile" data-mobil-gruppe="${esc(g.schluessel)}">
+        <span class="mu-name">${esc(g.name)}</span><span class="mu-kaestchen" aria-hidden="true">${kaestchen(g)}</span>
+        <span class="mu-zahl">${zahl(g)}${g.unter ? `<small>${esc(g.unter)}</small>` : ''}</span></button>`).join('')}
+    </div>`);
+    const zeige = schluessel => {
+      mobilWahl[art] = schluessel;
+      gruppen.forEach(g => g.teile.forEach(el => el.classList.toggle('mobil-aus', g.schluessel !== schluessel)));
+      koerper.querySelectorAll('.mu-zeile').forEach(knopf => knopf.setAttribute('aria-pressed', String(knopf.dataset.mobilGruppe === schluessel)));
+    };
+    koerper.querySelectorAll('.mu-zeile').forEach(knopf => knopf.addEventListener('click', ev => {
+      ev.stopPropagation();
+      zeige(knopf.dataset.mobilGruppe);
+    }));
+    zeige(mobilWahl[art]);
+  }
+
+                                                                           
+                                                                             
+                                                                        
+  {
+    const knopf = document.getElementById('menueKnopf');
+    const kopf = knopf && knopf.closest('header.top');
+    if (knopf && kopf) {
+      const setze = auf => { kopf.classList.toggle('menue-offen', auf); knopf.setAttribute('aria-expanded', String(auf)); };
+      knopf.addEventListener('click', ev => { ev.stopPropagation(); setze(!kopf.classList.contains('menue-offen')); });
+      kopf.addEventListener('click', ev => { if (ev.target.closest('.schritt, .schritt-haus, .top-link, .brand')) setze(false); });
+      document.addEventListener('click', ev => { if (!kopf.contains(ev.target)) setze(false); });
+      document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && kopf.classList.contains('menue-offen')) setze(false); });
+    }
+  }
+
   function renderPortfolio() {
     let fokus = abhaengigkeitsFokus(abhAktivId);
     if (abhAktivId && !fokus) abhAktivId = null;
@@ -10014,11 +11523,14 @@
                                                                         
                                                                        
                                                                               
-    const linseLeer = !seitAn && !pfReferate.length && !pfThemen.length;
+    const besprechenZahl = speicherArt === 'spiel' ? bildVorhaben().filter(zuBesprechen).length : 0;
+    if (!besprechenZahl) pfBesprechen = false;
+    const linseLeer = !seitAn && !pfReferate.length && !pfThemen.length && !pfBesprechen;
     const linseTeile = [];
     if (pfReferate.length) linseTeile.push(pfReferate.length <= 2 ? pfReferate.join(', ') : pfReferate.length + ' Referate');
     if (pfThemen.length) linseTeile.push(pfThemen.length === 1 ? pfThemen[0] : pfThemen.length + ' Themen');
-    if (seitAn) linseTeile.push(pfReferate.length || pfThemen.length ? 'Veränderung' : seitWahl);
+    if (pfBesprechen) linseTeile.push('Zu besprechen');
+    if (seitAn) linseTeile.push(linseTeile.length ? 'Veränderung' : seitWahl);
     const linseText = linseLeer ? LINSE_LEER : linseTeile.join(' · ');
                                                                             
                                                          
@@ -10032,7 +11544,8 @@
               ? `<label class="linse-haken"><input type="checkbox" data-linse-seit ${seitAn ? 'checked' : ''}>${esc(seitWahl)}</label>`
                                                                               
                                                                                
-              : '<label class="linse-haken gesperrt"><input type="checkbox" data-linse-seit disabled>Veränderung seit letztem Stand <span class="linse-hinweis">noch kein Stand</span></label>'}</div>
+              : '<label class="linse-haken gesperrt"><input type="checkbox" data-linse-seit disabled>Veränderung seit letztem Stand <span class="linse-hinweis">noch kein Stand</span></label>'}${besprechenZahl
+              ? `<label class="linse-haken"><input type="checkbox" data-linse-besprechen ${pfBesprechen ? 'checked' : ''}>Zu besprechen (${besprechenZahl})</label>` : ''}</div>
             ${referate.length ? `<div class="linse-gruppe">${referate.map(r => `<label class="linse-haken"><input type="checkbox" data-linse-referat="${esc(r)}" ${pfReferate.includes(r) ? 'checked' : ''}>${esc(r)}</label>`).join('')}</div>` : ''}
             ${themen.length ? `<div class="linse-gruppe"><p class="linse-titel">Themen</p>${themen.map(t => `<label class="linse-haken"><input type="checkbox" data-linse-thema="${esc(t)}" ${pfThemen.includes(t) ? 'checked' : ''}>${esc(t)}</label>`).join('')}</div>` : ''}
           </div>
@@ -10088,7 +11601,10 @@
                                                                              
                                                                            
                                                                            
-      const anzahl = bildVorhaben().filter(v => gewaehlt(v, bildVorhaben()) === spalte.wahl).length;
+                                                                            
+                                                                           
+                                                                       
+      const anzahl = bildVorhaben().filter(v => portfolio(v, bildVorhaben()).wert !== 'offen' && gewaehlt(v, bildVorhaben()) === spalte.wahl).length;
                                                                                
                                                                               
                                                                              
@@ -10128,6 +11644,7 @@
       menue.querySelectorAll('[data-linse]').forEach(el => el.addEventListener('click', () => {
         pfReferate = [];
         pfThemen = [];
+        pfBesprechen = false;
         linseOffen = false;
         seitSchalten(false);
         const knopf = document.getElementById('pfReferat');
@@ -10137,6 +11654,13 @@
       if (seitHaken) seitHaken.addEventListener('change', () => {
         seitSchalten(seitHaken.checked);
         const wieder = document.querySelector('#linseMenue [data-linse-seit]');
+        if (wieder) wieder.focus();
+      });
+      const besprechenHaken = menue.querySelector('[data-linse-besprechen]');
+      if (besprechenHaken) besprechenHaken.addEventListener('change', () => {
+        pfBesprechen = besprechenHaken.checked;
+        renderBild();
+        const wieder = document.querySelector('#linseMenue [data-linse-besprechen]');
         if (wieder) wieder.focus();
       });
       menue.querySelectorAll('[data-linse-referat]').forEach(el => el.addEventListener('change', () => {
@@ -10171,20 +11695,22 @@
                                                                           
                                                                         
                                                        
-    const linseAn = seitAn || pfReferate.length > 0 || pfThemen.length > 0;
+    const linseAn = seitAn || pfReferate.length > 0 || pfThemen.length > 0 || pfBesprechen;
     const treffer = !linseAn ? -1 : bildVorhaben().filter(v =>
       (!pfReferate.length || pfReferate.includes(v.referat.trim()))
       && imThema(v)
+      && (!pfBesprechen || zuBesprechen(v))
       && (!seitAn || !!seitText(seitStand, v, bildVorhaben()))).length;
     const standName = seitStand ? (seitStand.name || standDatumText(seitStand.zeitpunkt)) : '';
     const leerSatz = treffer !== 0 ? ''
-      : !seitAn ? 'Kein Vorhaben passt zu dieser Auswahl.'
+      : !seitAn || pfBesprechen ? 'Kein Vorhaben passt zu dieser Auswahl.'
       : pfReferate.length && seitAn ? `Bei ${pfReferate.join(', ')} hat sich seit „${standName}“ nichts verändert.`
       : `Seit „${standName}“ hat sich nichts verändert.`;
                                                                            
                                                                              
                                                                     
     bildLeisteSetzen(fokus ? '' : leerSatz, false);
+    mobilUebersicht('abteilung');
   }
 
   function bildLeisteSetzen(satz) {
@@ -10250,7 +11776,11 @@
     const marken = [];
     for (let m = versatz; m < LZ_MONATE; m += 3) {
       const abs = h0 + m;
-      marken.push(`<span class="lz-q" style="left:${(m / LZ_MONATE * 100).toFixed(3)}%">Q${Math.floor((abs % 12) / 3) + 1} ${Math.floor(abs / 12)}</span>`);
+                                                                             
+                                                                             
+                                       
+      const jahr = String(Math.floor(abs / 12));
+      marken.push(`<span class="lz-q" style="left:${(m / LZ_MONATE * 100).toFixed(3)}%">Q${Math.floor((abs % 12) / 3) + 1} <span class="lz-jahr">${jahr.slice(0, 2)}</span>${jahr.slice(2)}</span>`);
     }
     return {
       marken,
@@ -10410,6 +11940,17 @@
       event.stopPropagation();
       vorschauOeffnen(el.dataset.vorschau);
     }));
+                                                                               
+                                                  
+    document.getElementById('bildKoerper').querySelectorAll('[data-merken]').forEach(el => el.addEventListener('click', event => {
+      event.stopPropagation();
+      const v = nachId(el.dataset.merken);
+      if (!v) return;
+      gespraechMarkieren(v, !gespraechMarken()[v.kennung]);
+      renderBild();
+      const wieder = document.querySelector(`#bildKoerper [data-merken="${v.id}"]`);
+      if (wieder) wieder.focus({ preventScroll: true });
+    }));
     document.getElementById('bildKoerper').querySelectorAll('[data-tg-vorschau]').forEach(el => el.addEventListener('click', event => {
       event.stopPropagation();
       tgVorschauOeffnen();
@@ -10465,18 +12006,22 @@
     const koerper = document.getElementById('bildKoerper');
     const markiere = wahl => koerper.querySelectorAll('.mx-zelle').forEach(z =>
       z.classList.toggle('drop-ziel', z.dataset.wahl === wahl));
-    koerper.querySelectorAll('[data-kachel]').forEach(el => {
-      el.setAttribute('draggable', 'true');
-      el.addEventListener('dragstart', e => {
+                                                                       
+                                                    
+    koerper.querySelectorAll('[data-kachel], [data-merken]').forEach(griff => {
+      const el = griff.dataset.merken ? griff.closest('.pt-wrap').querySelector('[data-kachel]') : griff;
+      griff.setAttribute('draggable', 'true');
+      griff.addEventListener('dragstart', e => {
         ziehId = el.dataset.kachel;
         klickNachZugId = el.dataset.kachel;
         el.classList.add('zieht');
         if (e.dataTransfer) {
           e.dataTransfer.effectAllowed = 'move';
+          if (griff !== el) e.dataTransfer.setDragImage(el, 8, 8);
           try { e.dataTransfer.setData('text/plain', ziehId); } catch (fehler) {                                      }
         }
       });
-      el.addEventListener('dragend', () => {
+      griff.addEventListener('dragend', () => {
         ziehId = null;
         el.classList.remove('zieht');
         markiere(null);
@@ -10832,12 +12377,15 @@
     if (!box) return;
     const v = quittung ? nachId(quittung) : null;
     if (!v || sicht !== 'portfolio') { box.innerHTML = ''; return; }
-    const pflicht = offenePflicht(v, S.vorhaben);
+                                                                          
+                                                                     
+    const satzFeld = { wartet: 'bedingung', nicht: 'begruendung' }[gewaehlt(v, S.vorhaben)];
+    const pflicht = !gespraechModus ? offenePflicht(v, S.vorhaben) : satzFeld && !v[satzFeld].trim() ? satzFeld : null;
                                                                             
                                                             
     box.innerHTML = `<p class="quittung">
       <span class="qt-satz"><strong>${esc(v.name)}</strong> steht jetzt auf ${esc(ENTSCHEIDUNG[gewaehlt(v, S.vorhaben)])}${wirksamNominiert(v) && gewaehlt(v, S.vorhaben) === 'prio' ? ' und ist für Leitungsportfolio nominiert' : ''}.</span>
-      ${pflicht ? `<button class="textbtn blau qt-tun" type="button" data-quittung="${v.id}" data-pflicht="${pflicht}">${esc(OFFENE_PFLICHT[pflicht].kurz.replace(' fehlt', ' ergänzen'))}</button>` : ''}
+      ${pflicht ? `<button class="textbtn blau qt-tun" type="button" data-quittung="${v.id}" data-pflicht="${pflicht}">${gespraechModus ? 'Satz ergänzen' : esc(OFFENE_PFLICHT[pflicht].kurz.replace(' fehlt', ' ergänzen'))}</button>` : ''}
     </p>`;
     const knopf = box.querySelector('[data-quittung]');
                                                                            
@@ -11000,6 +12548,7 @@
       <tbody><tr><td>${inhalt}</td></tr></tbody></table>` + fuss;
   }
   function abteilungDrucken() {
+    if (gespraechModus) { gespraechDrucken(); return; }
     const flaeche = document.getElementById('vbDruck');
     flaeche.innerHTML = abteilungDruckHtml();
     vbAnsichtOeffnen(flaeche);
@@ -11018,17 +12567,20 @@
                                                                              
                                                                           
                                                                         
-  const HAUS_DATEIEN = (spielModus ? SPIEL : SPEICHER) + '-haus-dateien';
-  const HAUS_AUSWAHL = (spielModus ? SPIEL : SPEICHER) + '-haus-auswahl';
-  const HAUS_SICHT = (spielModus ? SPIEL : SPEICHER) + '-haus-sicht';
+  const HAUS_DATEIEN = (spielModus || gespraechModus ? SPIEL : SPEICHER) + '-haus-dateien';
+  const HAUS_AUSWAHL = (spielModus || gespraechModus ? SPIEL : SPEICHER) + '-haus-auswahl';
+  const HAUS_SICHT = (spielModus || gespraechModus ? SPIEL : SPEICHER) + '-haus-sicht';
   const HAUS_OEFFNEN = SPEICHER + '-haus-oeffnen';                                                              
   const HAUS_REITER = ['portfolio', 'ziele', 'laufzeiten', 'liste', 'veraenderung'];
 
   let H = null;
   let hausReiter = 'portfolio', hausNurNominierte = true, hausAbteilungen = [], hausLinseOffen = false;
-                                                                            
-                                                                     
-  let hausNur = { koav: false, gesetz: false };
+                                                                           
+                                                                              
+                                 
+  const HAUS_NUR_LEER = { koav: false, gesetz: false, modaBund: false, modaFoederal: false };
+  let hausNur = Object.assign({}, HAUS_NUR_LEER);
+  const hausNurWahl = nurNominierte => ({ nurNominierte, abteilung: 'alle', nurKoav: hausNur.koav, nurGesetz: hausNur.gesetz, nurModaBund: hausNur.modaBund, nurModaFoederal: hausNur.modaFoederal });
                                                                         
                                                      
   let hausArbeitsstandAn = false;
@@ -11077,7 +12629,7 @@
     else if (typeof sicht.abteilung === 'string' && sicht.abteilung !== 'alle') hausAbteilungen = [sicht.abteilung];
     if (sicht.offen && typeof sicht.offen === 'object') hausOffen = sicht.offen;
     if (sicht.offenZiele && typeof sicht.offenZiele === 'object') hausOffenZiele = sicht.offenZiele;
-    if (sicht.nur && typeof sicht.nur === 'object') hausNur = { koav: !!sicht.nur.koav, gesetz: !!sicht.nur.gesetz };
+    if (sicht.nur && typeof sicht.nur === 'object') hausNur = { koav: !!sicht.nur.koav, gesetz: !!sicht.nur.gesetz, modaBund: !!sicht.nur.modaBund, modaFoederal: !!sicht.nur.modaFoederal };
     if (sicht.arbeitsstand === true) hausArbeitsstandAn = true;
   }
   function hausSichtSichern() {
@@ -11136,6 +12688,7 @@
                                                                              
                                                     
   function hausVerfuegbar() {
+    if (gespraechModus) return false;
     if (speicherArt === 'liste') return spListen.length >= 2;
     return true;
   }
@@ -11360,12 +12913,12 @@
                                                                          
                                                                             
                                                                        
-      sichtbar: hausFilter(alle, { nurNominierte: hausNurNominierte, abteilung: 'alle', nurKoav: hausNur.koav, nurGesetz: hausNur.gesetz }).filter(e => hausAbtGewaehlt(e.kuerzel)).filter(hausSuchTreffer),
+      sichtbar: hausFilter(alle, hausNurWahl(hausNurNominierte)).filter(e => hausAbtGewaehlt(e.kuerzel)).filter(hausSuchTreffer),
                                                                             
-                                                                            
+                                                                       
                                                                               
                 
-      alleGefiltert: hausFilter(alle, { nurNominierte: false, abteilung: 'alle', nurKoav: hausNur.koav, nurGesetz: hausNur.gesetz }).filter(e => hausAbtGewaehlt(e.kuerzel)).filter(hausSuchTreffer),
+      alleGefiltert: hausFilter(alle, hausNurWahl(false)).filter(e => hausAbtGewaehlt(e.kuerzel)).filter(hausSuchTreffer),
       zaehler: hausZaehler(abteilungen, alle)
     };
   }
@@ -11389,10 +12942,10 @@
     ].filter(Boolean).join(' · ');
                                                                           
                                                                             
+                                                                  
                                                                            
-                                                                          
-                                                                              
-                  
+                                                                           
+                                                                               
                                                                       
                                                        
     const neuLaden = speicherArt === 'liste'
@@ -11413,9 +12966,7 @@
       `<span class="haus-lage-zahlen">${esc(zahlen)}</span>${neuLaden}`
       + (hausHinweis ? `<span class="haus-lage-zahlen">${esc(hausHinweis)}</span>` : '');
     document.getElementById('hausBefehl').innerHTML = darf
-      ? '<button type="button" id="hausAbschluss">Entscheidung festhalten</button>' : '';
-    document.getElementById('hausFussSpiel').innerHTML = darf
-      ? '<button class="textbtn blau" type="button" id="hausSpielOeffnen">Sandbox öffnen</button>' : '';
+      ? '<button type="button" id="hausSpielOeffnen">Sandbox öffnen</button><button type="button" id="hausAbschluss">Entscheidung festhalten</button>' : '';
     document.getElementById('hausFussLinks').innerHTML = einlesen + demoHinweis;
     const kuerzel = bau.abteilungen.slice(0, 3).map(a => a.kuerzel);
     while (kuerzel.length < 3) kuerzel.push('');
@@ -11487,6 +13038,8 @@
     if (lpAn) teile.push('Veränderung');
     if (hausNur.koav) teile.push('KoaV');
     if (hausNur.gesetz) teile.push('Gesetze');
+    if (hausNur.modaBund) teile.push('ModA Bund');
+    if (hausNur.modaFoederal) teile.push('ModA Föderal');
     if (hausArbeitsstandZeigen()) teile.push('Arbeitsstand');
     const leer = !teile.length;
     document.getElementById('hausSteuer').innerHTML = `
@@ -11504,6 +13057,8 @@
             <div class="linse-gruppe">
               <label class="linse-haken"><input type="checkbox" data-haus-nur="koav" ${hausNur.koav ? 'checked' : ''}>nur KoaV-Vorhaben</label>
               <label class="linse-haken"><input type="checkbox" data-haus-nur="gesetz" ${hausNur.gesetz ? 'checked' : ''}>nur Gesetzesvorhaben</label>
+              <label class="linse-haken"><input type="checkbox" data-haus-nur="modaBund" ${hausNur.modaBund ? 'checked' : ''}>nur ModA Bund</label>
+              <label class="linse-haken"><input type="checkbox" data-haus-nur="modaFoederal" ${hausNur.modaFoederal ? 'checked' : ''}>nur ModA Föderal</label>
             </div>${arbeitsstandDa() ? `
             <div class="linse-gruppe">
               <label class="linse-haken"><input type="checkbox" data-haus-arbeitsstand ${hausArbeitsstandAn ? 'checked' : ''}>Arbeitsstand zeigen</label>
@@ -11519,7 +13074,7 @@
     const nachWahl = () => { const knopf = document.getElementById('hausAnzeigen'); if (knopf) knopf.focus(); };
     document.querySelector('#hausAnzeigenMenue [data-haus-anzeigen="alle"]').addEventListener('click', () => {
       hausAbteilungen = [];
-      hausNur = { koav: false, gesetz: false };
+      hausNur = Object.assign({}, HAUS_NUR_LEER);
       hausArbeitsstandAn = false;
       seitSetzen(false);
       hausAktiv = null;
@@ -11858,7 +13413,7 @@
         <p class="haus-abt">${esc(a.name)}${klappe}${wandelZahl}</p>
         ${a.fehler
           ? '<p class="haus-meta">konnte nicht gelesen werden</p>'
-          : `<p class="haus-meta">${z.nominiert} nominiert · ${z.gesamt} Vorhaben</p>`}
+          : `<p class="haus-meta">${z.nominiert} nominiert · ${z.gesamt} Vorhaben${z.gespraechOffen ? ` · ${z.gespraechOffen} offen aus dem Gespräch` : ''}</p>`}
         ${a.quelle === 'datei' ? `<button class="textbtn haus-entfernen" type="button" data-haus-entfernen="${esc(a.name)}">entfernen</button>` : ''}
       </div>`;
       const flaeche = spalten
@@ -11875,7 +13430,7 @@
       const ablage = speicherArt === 'spiel' && !offen && !spalten && !a.fehler && meine.length
         ? '<div class="haus-ablage verborgen" data-haus-ablage data-haus-korb="fach">Ins Abteilungsportfolio zurückstellen</div>'
         : '';
-      return `<div class="haus-zeile${offen ? ' offen' : ''}${spalten ? ' lp-spalten' : ''}">${kopf}${flaeche}${ablage}</div>`;
+      return `<div class="haus-zeile${offen ? ' offen' : ''}${spalten ? ' lp-spalten' : ''}" data-abt="${esc(a.kuerzel)}">${kopf}${flaeche}${ablage}</div>`;
     }).join('');
                                                                              
                                                                                 
@@ -11890,6 +13445,7 @@
       ${koepfe}
       <div class="haus-zeilen">${zeilen || '<p class="haus-leer">Keine Abteilung geladen.</p>'}</div>`;
     hausMarkieren(bau);
+    mobilUebersicht('haus');
   }
 
   function renderHausZiele(bau) {
@@ -12006,7 +13562,7 @@
   function hausSuchTreffer(eintrag) {
     const suche = hausSuche.trim().toLowerCase();
     if (!suche) return true;
-    return [eintrag.v.name, eintrag.v.referat, eintrag.ziel, eintrag.v.zielBisher || '', eintrag.v.bmWarum, eintrag.v.koav ? 'koav koalitionsvertrag ' + String(eintrag.v.koavZeile || '') : '', eintrag.v.gesetz ? 'gesetz gesetzesvorhaben' : '', themenListe(eintrag.v).join(' ')]
+    return [eintrag.v.name, eintrag.v.referat, eintrag.ziel, eintrag.v.zielBisher || '', eintrag.v.bmWarum, eintrag.v.koav ? 'koav koalitionsvertrag ' + String(eintrag.v.koavZeile || '') : '', eintrag.v.gesetz ? 'gesetz gesetzesvorhaben' : '', eintrag.v.modaBund ? 'moda bund' : '', eintrag.v.modaFoederal ? 'moda föderal' : '', themenListe(eintrag.v).join(' ')]
       .join(' ').toLowerCase().indexOf(suche) >= 0;
   }
 
@@ -12459,7 +14015,8 @@
                                                                    
     const fehlerBlock = stand.fehlende ? `<section class="vs-block ab-fehler" role="alert">
         <p><strong>Nicht vollständig abgelegt.</strong> Stand „${esc(stand.name)}“ liegt in ${stand.geschafft} von ${stand.gesamt} Abteilungen. Nicht geschrieben: ${esc(stand.fehlende.join(', '))}.</p>
-        <p>Mögliche Ursachen: Die Liste wurde umbenannt oder gelöscht, das Schreibrecht fehlt, oder die Verbindung war weg. „Erneut versuchen“ schreibt nur die fehlenden Abteilungen; die übrigen sind schon abgelegt.</p>
+        <p>Mögliche Ursachen: Die Liste wurde umbenannt oder gelöscht, das Schreibrecht fehlt, oder die Verbindung war weg. „Erneut versuchen“ schreibt nur die fehlenden Abteilungen; die übrigen sind schon abgelegt.</p>${stand.lpSatz ? `
+        <p>${esc(stand.lpSatz)}</p>` : ''}
       </section>` : '';
     wurzel.innerHTML = `<div class="vs-inhalt">
       <div class="vs-kopf">
@@ -12537,6 +14094,9 @@
     const abteilungen = ((H && H.abteilungen) || []).filter(a => kuerzel.indexOf(a.kuerzel) >= 0);
     const zeitpunkt = new Date().toISOString();
     const fehlende = [];
+                                                                            
+                               
+    const festgehalten = [];
     let fertig = 0;
     const melde = () => {
       if (fortschritt) fortschritt.textContent = fertig + ' von ' + abteilungen.length + ' ...';
@@ -12547,9 +14107,11 @@
       kette = kette.then(() => {
         const eingefroren = standEinfrieren(a.stand, zeitpunkt, meta);
         if (a.quelle === 'eigene') {
-          standAblegen(S, standEinfrieren(S, zeitpunkt, meta));
+          const eigener = standEinfrieren(S, zeitpunkt, meta);
+          standAblegen(S, eigener);
           rundeStartLoeschen();
           speichern();
+          festgehalten.push({ kuerzel: a.kuerzel, stand: eigener });
           return true;
         }
         if (speicherArt !== 'liste') {
@@ -12565,7 +14127,10 @@
         return hausTypHolen(liste.titel)
           .then(typ => spDigestSichern()
             .then(digest => sonderStandAblegen(spHole, spSite, liste.titel, digest, typ, eingefroren)))
-          .then(erg => !!(erg && erg.ok));
+          .then(erg => {
+            if (erg && erg.ok) festgehalten.push({ kuerzel: a.kuerzel, stand: eingefroren });
+            return !!(erg && erg.ok);
+          });
       }).then(gut => {
         fertig += 1;
         if (!gut) fehlende.push(a.kuerzel);
@@ -12577,13 +14142,25 @@
       });
     });
     return kette.then(() => {
+                                                                             
+      if (speicherArt !== 'liste' || meta.art !== 'runde') return 0;
+      const anderswo = [];
+      ((H && H.abteilungen) || []).filter(a => !festgehalten.some(f => f.kuerzel === a.kuerzel)).forEach(a => {
+        ((a.quelle === 'eigene' ? S : a.stand).vorhaben || []).forEach(v => { if (v.kennung) anderswo.push(v.kennung); });
+      });
+      return lpFesthalten(spHole, spSite, festgehalten, anderswo, spDigestSichern, (n, von) => {
+        if (fortschritt) fortschritt.textContent = 'Liste „' + LP_LISTE + '“: ' + n + ' von ' + von + ' ...';
+      });
+    }).then(offen => {
+      const lpSatz = lpOffenSatz(offen);
       const geschafft = abteilungen.length - fehlende.length;
       hausHinweis = fehlende.length
         ? `Stand „${meta.name}“ in ${geschafft} von ${abteilungen.length} Abteilungen abgelegt. ${fehlende.join(', ')}: konnte nicht geschrieben werden, bitte erneut versuchen.`
         : `Stand „${meta.name}“ in ${geschafft} ${geschafft === 1 ? 'Abteilung' : 'Abteilungen'} abgelegt.`;
+      if (lpSatz) hausHinweis += ' ' + lpSatz;
       const dialog = document.getElementById('hausAbschlussDialog');
       if (fehlende.length) {
-        hausAbschlussOeffnen({ art: meta.art, name: meta.name, fehlende: fehlende, geschafft: geschafft, gesamt: abteilungen.length });
+        hausAbschlussOeffnen({ art: meta.art, name: meta.name, fehlende: fehlende, geschafft: geschafft, gesamt: abteilungen.length, lpSatz: lpSatz });
       } else if (dialog && dialog.open) {
                                                                              
                                                                            
@@ -12962,6 +14539,7 @@
         ziel: eintrag.ziel,
         merk: [v.koav ? koavText(v) : '', v.gesetz ? 'Gesetzesvorhaben' : ''].filter(Boolean)
       })}
+      ${gespraechHinweisHtml(v, false)}
       ${eintrag.zurueckgestellt ? zurueckstellungBlockHtml(v, ruecknahmeMoeglich) : ''}
       ${themenStatusHtml(v)}
       <section class="vs-block">
@@ -13092,6 +14670,7 @@
       if (eintrag.quelle === 'spiel') {
         spielAktivSetzen(eintrag.kuerzel);
         spielAblegen();
+        spielLeisteZeigen();
         seitZustandLaden();
         spMarkeSetzen();
         spListenWahlZeigen();
@@ -13419,6 +14998,8 @@
   };
 
   function wechsle(neu, ohneAnker) {
+                                                                           
+    if (gespraechModus) neu = 'priorisieren';
                                                                             
                                                                         
     if (speicherArt === 'liste') spSchreiben();
@@ -13485,6 +15066,7 @@
                                                          
   function neuFormOeffnen() {
     const knopf = document.getElementById('neuZeigen');
+    if (gespraechModus) return;
     if (!knopf || (knopf.classList.contains('verborgen') && document.getElementById('neuForm').classList.contains('verborgen'))) return;
     if (offenId) { offenId = null; renderErfassen(); }
     knopf.classList.add('verborgen');
@@ -13523,13 +15105,38 @@
     }
                                                                     
                                                                       
-    if (spielModus) spielLokalStarten(); else laden();
+    if (gespraechModus) gespraechLokalStarten(); else if (spielModus) spielLokalStarten(); else laden();
     startWeiter();
+  }
+
+                                                                       
+                                                                             
+                                                                     
+  function spielLinkFolgen() {
+    if (speicherArt !== 'spiel' || !spiel || !spielLink) return false;
+    const ziel = spiel.abteilungen.find(a => a.kuerzel.toLowerCase() === spielLink.toLowerCase());
+    if (!ziel) {
+      syncHinweisZeigen('Abteilung ' + spielLink + ' gibt es in der Sandbox nicht, oder du darfst ihre Liste nicht lesen.', 12000);
+      return false;
+    }
+    let neuGeladen = false;
+    try {
+      const fenster = location.protocol === 'about:' ? window.parent : window;
+      const eintrag = fenster.performance.getEntriesByType('navigation')[0];
+      neuGeladen = !!eintrag && eintrag.type === 'reload';
+    } catch (fehler) {                          }
+    if (!neuGeladen && spiel.aktiv !== ziel.kuerzel) {
+      spielAktivSetzen(ziel.kuerzel);
+      spielAblegen();
+      spielLeisteZeigen();
+    }
+    return true;
   }
 
   function startWeiter() {
                                                                              
     if (spielGesperrt) return;
+    const spielDirekt = spielLinkFolgen();
                                                                             
                                                                              
                                                                             
@@ -13546,6 +15153,8 @@
       window.__hausDateien = hausDateienUebernehmen;
                                                                         
       window.__spielDatei = spielDateiUebernehmen;
+                                                                       
+      window.__gespraechDatei = gespraechDateiUebernehmen;
     }
                                                                          
                                                                            
@@ -13736,12 +15345,16 @@
                                                                              
                                                                              
                                 
-    if (location.hash === '#haus' && hausVerfuegbar()) {
+    if (gespraechModus) {
+      wechsle('priorisieren', true);
+      gespraechStartZeigen();
+    } else if (location.hash === '#haus' && hausVerfuegbar()) {
       wechsle('haus');
                                                                           
                                          
+                                                            
     } else if (speicherArt === 'spiel' && !location.hash) {
-      wechsle('haus');
+      wechsle(spielDirekt ? 'priorisieren' : 'haus');
     } else if (location.hash in sprung) {
       if (briefingSichtDeepLink) sicht = 'briefing';
       else if (sprung[location.hash]) sicht = sprung[location.hash];
@@ -13778,6 +15391,18 @@
         if (el) el.classList.add('verborgen');
       });
       einfrierenSichtbarkeit();
+      if (gespraechModus) {
+                                                                    
+        const papier = document.getElementById('abteilungDruck');
+        papier.innerHTML = papier.querySelector('svg').outerHTML + 'Papier zum Gespräch';
+        document.getElementById('menueKnopf').remove();
+        document.getElementById('fussSpeicher').textContent = 'Das Gespräch ist in diesem Browser gespeichert.';
+                                                                         
+                                        
+        document.addEventListener('focusin', event => {
+          if (event.target.matches && event.target.matches('#verfuegbar, [data-rollen]')) event.target.readOnly = true;
+        });
+      }
       return;
     }
     if (speicherArt !== 'liste') return;
